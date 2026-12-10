@@ -2,7 +2,7 @@
 layout: page
 title: About this blog
 description: the about page
-feature_image: Chimpanzee.png
+feature_image: images/Chimpanzee.png
 ---
 
 TheDevilWearsPrADA is the name of this unique group. Through thorough analysis as well
