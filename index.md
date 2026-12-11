@@ -88,45 +88,70 @@ Investment advice is full of simple rules: buy what has been rising, buy what is
 
 ## Part 2: Is it all real? Survivorship bias
 
-*To be written: our data only contains firms that still existed in 2020, so the firms that went bankrupt are missing. Why this can make both the monkeys and the rules look better than they really were.*
+Our dataset has a blind spot: it only contains companies that were **still listed in April 2020**. Lehman Brothers, Enron or Blockbuster are simply not there. Every firm that went bankrupt, was delisted or was bought before 2020 has vanished from the data, and with it every bad ending. Both the monkeys and the rules only ever pick among the survivors.
 
-> **Plot (static): two lines with a shaded gap**
->
-> **Shows:** how many firms are missing from our data.
->
-> **Axes:** x = year (1980 to 2020), y = number of firms. Grey line = all US firms (Ken French data), purple line = firms in our dataset. Shaded gap = firms that died before 2020.
+How much does this flatter the results of Part 1? To find out, we need a dataset that *did* keep the dead firms. Kenneth French publishes monthly portfolio returns built from all US stocks (NYSE, AMEX and NASDAQ), dead ones included. We rebuilt exactly the same portfolios with our survivors-only data: the gap between the two versions is the survivorship bias.
 
-> **Plot (interactive): dumbbell chart**
->
-> **Shows:** which kind of stocks is inflated the most by the bias.
->
-> **Axes:** x = momentum decile (from past losers to past winners), y = average monthly return. Grey dot = all firms (French), purple dot = our dataset. The length between the two dots = the bias.
->
-> **Interaction:** hover to see both returns and the gap with its confidence interval.
+### The companies that vanished
 
-> **Plot (interactive): line chart**
->
-> **Shows:** whether the bias is bigger in the past.
->
-> **Axes:** x = decade, y = gap between our data and French (% per month). One line for past winners, one for past losers, one for all stocks.
->
-> **Interaction:** click the legend to show or hide a line, hover for the values.
+{% include plotly.html file="survivorship_firms.html" height=500 title="Going back in time, our data loses most of the market" %}
 
-> **Plot (static): forest plot**
->
-> **Shows:** whether the rules are more biased than the monkeys. Only this difference can change our verdict.
->
-> **Axes:** x = extra return due to the bias (% per year), y = monkeys and the three rules. Dot = estimate, line = confidence interval.
+In 1990, French's data counts 5,357 US firms. Ours has only 905 stocks for that year: **at most 17% of the market**. The real market peaked at about 6,650 firms at the end of 1997, then lost half of them by 2020: the dot-com crash, the 2008 crisis, mergers and fewer new listings. None of the firms that disappeared along the way are in our data. Our count, on the other hand, grows steadily towards 2020, because survivors accumulate.
 
-> **Plot (interactive): verdict tracker (moving dots)**
->
-> **Shows:** whether the verdict of Part 1 survives the bias.
->
-> **Axes:** x = share of purchase dates where the rule beats 90% of the monkeys, y = rule. Open dot = raw result, filled dot = result in the chosen scenario. Dashed line at 10% = luck.
->
-> **Interaction:** buttons "Raw", "Bias-corrected" and "2010–2019 only" (years with little bias). The dots move to the new value.
+### Where the missing firms hide
 
-*To be written: the answer to Part 2, and the limits of the correction.*
+Not all stocks are affected equally. Each month, we rank stocks into ten groups (deciles), either by their return over the past year or by how much their price moves (volatility), and compare the average return of each group in both datasets.
+
+{% include plotly.html file="survivorship_deciles.html" height=500 title="Survivors look richer than the market really was" %}
+
+The bias sits at the **extremes**. Among last year's losers, survivors earn 14.0% per year against 3.8% for all firms: **+10 points**. Among last year's winners, 25.8% against 15.3%: **+11 points**. In the middle deciles, the two datasets differ by only 0 to 2 points. This makes sense: the firms that crash and disappear are mostly found among the big losers, and many past stars later fall and vanish too.
+
+Switch to volatility and the most volatile stocks show the largest gap of all (+13 points). The calmest stocks are the only group where survivors do *worse* than the full market (−3 points).
+
+### The further back, the bigger the problem
+
+{% include plotly.html file="survivorship_start_year.html" height=510 title="The further back we start, the bigger the survivorship bias" %}
+
+The filter "still listed in 2020" is harsh for 1990 and almost harmless for 2015. Start investing in 1990 and survivors inflate the returns of past losers and past winners by about 10 points per year until 2020. Start in 2010 and the gap falls to about 5 points for losers and 2 points for winners.
+
+### Our rules shop exactly where the bias is
+
+{% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" %}
+
+Look at the first column. Momentum spends 83% of its time in the winners decile, buy-the-dip 89% in the losers decile, and low volatility 94% in the calmest decile. The monkeys spread evenly, about 10% in each decile. So momentum and buy-the-dip sit right where the bias is largest, while low volatility sits in the only decile where it is negative.
+
+Now move right. The longer a portfolio is held, the more its stocks drift back towards the middle: after 36 months, momentum spends only 29% of its time among the winners and buy-the-dip 39% among the losers. Low volatility barely moves: calm stocks stay calm.
+
+The numbers in each panel give the resulting bias per year. Held for 6 months, momentum and buy-the-dip get about **+8.5% per year** from survivorship, three times more than the monkeys (+2.9%). Low volatility gets −2.3%.
+
+### So, does the verdict survive?
+
+We now remove from every portfolio, rules and monkeys alike, the extra return its stocks owe to survivorship, and rank each rule among the 1000 monkeys again.
+
+{% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" %}
+
+- **Buy-the-dip falls the most.** Held 6 months, it went from beating 61% of the monkeys to only 20%. Held 36 months, from 88% to 73%. That last result was the only one of Part 1 clearly above the median monkey (95% confidence interval: 68 to 98). Once corrected, the interval becomes 28 to 93: it could be luck.
+- **Momentum gets even worse**, beating only 17%, 4% and 6% of the monkeys (6, 12 and 36 months).
+- **Low volatility climbs back** towards the median monkey: 51%, 48% and 38%. Its poor raw result was partly caused by the survivorship bias working *against* it.
+
+The monkeys are not spared either: their stocks are survivors too. Corrected, the median monkey earns about two points less per year.
+
+| Holding period | Median monkey, raw | Median monkey, corrected |
+|---|---|---|
+| 6 months | 17.2% per year | 15.2% per year |
+| 12 months | 15.3% per year | 13.0% per year |
+| 36 months | 13.8% per year | 11.4% per year |
+
+### Can we trust this correction?
+
+> **Our correction gives the order of magnitude of the bias, not an exact measure.**
+>
+> + **French's portfolios are not our rules.** They hold all stocks of a decile and change them every month, while our rules hold 25 stocks for months. We use the bias of the deciles our rules buy as an estimate of their own.
+> + **The two datasets do not contain exactly the same securities.** French only keeps ordinary shares; our data also has ADRs, preferred shares and other securities, and very few stocks before the 1990s.
+> + **We cap absurd monthly returns** (above +100%) caused by errors in the data. This may also remove a few genuine rebounds, mostly among past losers.
+> + **The uncertainty is large.** We have about 70 purchase dates, and the holding periods overlap. Thirty years sound like a lot, but they only contain about ten independent 3-year bets: not enough to tell a skilled rule from a lucky monkey.
+
+**In short:** buy-the-dip looked like the best rule, but much of its edge came from buying the losers that happened to survive. Once the dead firms are taken into account, no rule clearly beats the monkeys.
 
 ## Part 3: When do the rules win?
 

@@ -1,0 +1,6 @@
+<figure class="plotly-figure">
+  <iframe src="{{ '/assets/figures/' | append: include.file | relative_url }}"
+          title="{{ include.title }}" width="100%" height="{{ include.height | default: 500 }}"
+          loading="lazy" scrolling="no" style="border: 0;"></iframe>
+  {% if include.caption %}<figcaption class="caption-text">{{ include.caption }}</figcaption>{% endif %}
+</figure>
