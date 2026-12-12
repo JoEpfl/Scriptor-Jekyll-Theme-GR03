@@ -14,9 +14,33 @@ Investment advice is full of simple rules: buy what has been rising, buy what is
 
 *To be written: the three questions of the story (do the rules beat the monkeys, does survivorship bias change the answer, when do the rules win) and what the reader will discover.*
 
+The first question is: Can simple stock-picking rules (momentum, low volatility, buy-the-dip) beat random portfolios ("monkeys") drawn from the same universe, and over which holding periods? 
+Multiple random portfolio have been drawn at a fixed date, as well as 3 portfolios with the 3 strategies, then were held for a fixed amount of time, and then compared.
+This was done at different picking dates, as well as different holding duration.
+
+The second question is: How much of what we observe is caused by survivorship bias in the dataset, and which strategy does it inflate most? 
+
+The final reasearch question is how and when do the strategies outperfom the monkeys. Indeed, monkeys might win in some scenarios, while the strategies might outperfom the monkeys in other situations.
+
 ## The game
 
 *To be written: the dataset (daily prices of US stocks up to April 2020), how a monkey and a rule build a portfolio, and the holding periods we test.*
+
+The monkey's process to construct a portfolio is very straight forward: On the given date, put all the stocks available on a wall, the throw a dart blindfolded on the wall, and pick the stock on which the dart landed. He repeats this until he picked enough stocks for his porfolio. 
+Of course, we do not possess a monkey, therefore this was done with a computer, which randomly draws a fixed number of stocks among the available ones. A picked stock cannot be picked again.
+
+For the financial professionals, they apply one of the following strategy:
+- The momentum strategy: Over the year preceeding the picking date, calculate and find the stocks with the highest return, and pick them.
+- The Low-volatility strategy: Over the last year, compute and find the stocks for which the daily return fluctuates the least, then pick the stocks for which the volatility varies the least.
+- The buy-the-dip strategy: Pick the stocks that over the last year, had the lowest historical return. This strategy is based on the assumption that the market might overeact to bad news, but the stocks is going to go up again.
+
+Which parameters have been chosen ? 
+- Dates on which to pick a porfolio: every 5 month, starting beginning of 1990
+- Holding periods of 6, 12 and 36 months
+- Number of different assets (stocks) to choose: 25
+- A one year period to compute statistics for the strategies
+
+So, are monkey better ? Let's find out.
 
 > **Plot (static): line chart**
 >
