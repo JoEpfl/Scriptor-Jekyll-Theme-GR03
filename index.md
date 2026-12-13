@@ -4,11 +4,13 @@ title: "Can a monkey beat Wall Street?"
 description: "Simple stock-picking rules against a thousand random monkeys"
 permalink: /
 body_class: jungle
+feature_image: images/Chimpanzee.png
 ---
+
 
 > "A blindfolded monkey throwing darts at a newspaper's financial pages could select a portfolio that would do just as well as one carefully selected by experts." <cite>Burton Malkiel, A Random Walk Down Wall Street (1973)</cite>
 
-## Introduction
+## Introduction 
 
 Investment advice is full of simple rules: buy what has been rising, buy what is calm, buy what has just fallen. We put three of these rules against a thousand monkeys that pick stocks at random. A rule only shows skill if it ends up in the upper tail of what pure chance produces.
 
