@@ -68,7 +68,7 @@ So, are monkey better ? Let's find out.
 >
 > **Axes:** x = return of each portfolio over the holding period, y = number of monkeys. Grey bars = monkeys, one coloured vertical line per rule.
 >
-> **Interaction:** slider to change the purchase date, dropdown to change the holding period (3, 6 or 12 months). The legend shows the percentile of each rule.
+> **Interaction:** slider to change the purchase date, dropdown to change the holding period (6, 12, 36 months). The legend shows the percentile of each rule.
 
 > **Plot (interactive): forest plot (dot + confidence interval)**
 >
@@ -90,7 +90,7 @@ So, are monkey better ? Let's find out.
 >
 > **Shows:** whether holding the stocks longer helps a rule.
 >
-> **Axes:** x = holding period (3, 6, 12 months), y = median percentile among the monkeys. One line per rule with a confidence band, dashed line at 50 = median monkey.
+> **Axes:** x = holding period (6, 12, 36 months), y = median percentile among the monkeys. One line per rule with a confidence band, dashed line at 50 = median monkey.
 >
 > **Interaction:** hover, click the legend to hide a rule.
 
@@ -112,11 +112,47 @@ So, are monkey better ? Let's find out.
 
 *To be written: the answer to Part 1.*
 
-## Part 2: Is it all real? Survivorship bias
+## Part 2: When do the rules win?
+
+*To be written: the rules do not win or lose all the time. Does it depend on what the market is doing?*
+
+> **Plot (interactive): heatmap timeline**
+>
+> **Shows:** when each rule beats the monkeys.
+>
+> **Axes:** x = purchase date, y = rule (one row each). Colour = percentile among the monkeys (darker = beats more monkeys). Red bands = crashes, market line on top.
+>
+> **Interaction:** hover a cell to see the date, the percentile and the market return.
+
+> **Plot (interactive): scatter with trend line (one panel per rule)**
+>
+> **Shows:** whether the direction of the market explains the result.
+>
+> **Axes:** x = market return during the holding period, y = percentile of the rule among the monkeys. One dot per purchase date. A rising cloud = the rule wins when the market goes up.
+>
+> **Interaction:** dropdown to choose the rule, hover to see the date. Spearman correlation shown on the plot.
+
+> **Plot (interactive): raincloud plot (half violin + dots)**
+>
+> **Shows:** which rule wins in bull markets, bear markets and crises.
+>
+> **Axes:** x = market regime (bull, bear, crisis), y = percentile among the monkeys. One half violin and one dot per purchase date for each rule.
+>
+> **Interaction:** hover a dot to see the date.
+
+> **Plot (interactive): animated line chart (small multiples)**
+>
+> **Shows:** what happens to each rule during a crash.
+>
+> **Axes:** x = months since the start of the crash, y = portfolio value. One panel per crash (dot-com, 2008, Covid), one line per rule, grey band = monkeys.
+>
+> **Interaction:** play button to animate month by month, menu to choose the crash.
+
+## Part 3: Is it all real? Survivorship bias
 
 Our dataset has a blind spot: it only contains companies that were **still listed in April 2020**. Lehman Brothers, Enron or Blockbuster are simply not there. Every firm that went bankrupt, was delisted or was bought before 2020 has vanished from the data, and with it every bad ending. Both the monkeys and the rules only ever pick among the survivors.
 
-How much does this flatter the results of Part 1? To find out, we need a dataset that *did* keep the dead firms. Kenneth French publishes monthly portfolio returns built from all US stocks (NYSE, AMEX and NASDAQ), dead ones included. We rebuilt exactly the same portfolios with our survivors-only data: the gap between the two versions is the survivorship bias.
+How much does this flatter How much does this flatter the returns of monkeys and strategies?? To find out, we need a dataset that *did* keep the dead firms. Kenneth French publishes monthly portfolio returns built from all US stocks (NYSE, AMEX and NASDAQ), dead ones included. We rebuilt exactly the same portfolios with our survivors-only data: the gap between the two versions is the survivorship bias.
 
 ### The companies that vanished
 
@@ -179,42 +215,6 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 
 **In short:** buy-the-dip looked like the best rule, but much of its edge came from buying the losers that happened to survive. Once the dead firms are taken into account, no rule clearly beats the monkeys.
 
-## Part 3: When do the rules win?
-
-*To be written: the rules do not win or lose all the time. Does it depend on what the market is doing?*
-
-> **Plot (interactive): heatmap timeline**
->
-> **Shows:** when each rule beats the monkeys.
->
-> **Axes:** x = purchase date, y = rule (one row each). Colour = percentile among the monkeys (darker = beats more monkeys). Red bands = crashes, market line on top.
->
-> **Interaction:** hover a cell to see the date, the percentile and the market return.
-
-> **Plot (interactive): scatter with trend line (one panel per rule)**
->
-> **Shows:** whether the direction of the market explains the result.
->
-> **Axes:** x = market return during the holding period, y = percentile of the rule among the monkeys. One dot per purchase date. A rising cloud = the rule wins when the market goes up.
->
-> **Interaction:** dropdown to choose the rule, hover to see the date. Spearman correlation shown on the plot.
-
-> **Plot (interactive): raincloud plot (half violin + dots)**
->
-> **Shows:** which rule wins in bull markets, bear markets and crises.
->
-> **Axes:** x = market regime (bull, bear, crisis), y = percentile among the monkeys. One half violin and one dot per purchase date for each rule.
->
-> **Interaction:** hover a dot to see the date.
-
-> **Plot (interactive): animated line chart (small multiples)**
->
-> **Shows:** what happens to each rule during a crash.
->
-> **Axes:** x = months since the start of the crash, y = portfolio value. One panel per crash (dot-com, 2008, Covid), one line per rule, grey band = monkeys.
->
-> **Interaction:** play button to animate month by month, menu to choose the crash.
-
 *To be written: the answer to Part 3.*
 
 ## Conclusion: so, can a monkey beat Wall Street?
@@ -224,6 +224,7 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 > **Shows:** the whole story in one picture.
 >
 > **Axes:** rows = rules, columns = questions (beats the monkeys? after risk? after the bias? in bull markets? in bear markets?). Blue = the rule beats the monkeys, red = it loses, intensity = by how much.
+
 
 *To be written: the take-home message.*
 
