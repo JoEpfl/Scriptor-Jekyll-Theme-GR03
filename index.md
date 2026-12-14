@@ -114,7 +114,15 @@ So, are monkey better ? Let's find out.
 
 ## Part 2: When do the rules win?
 
-*To be written: the rules do not win or lose all the time. Does it depend on what the market is doing?*
+First of all, real-life events can cause the market to move strongly in one direction for a prolonged period. During these periods, the choice of strategy can make a substantial difference to performance. We can therefore look for windows in which our monkeys are clearly beaten by one strategy while outperforming another.
+
+One of the clearest examples in our data concerns investment windows overlapping the 2008 market crash. In these windows, our momentum strategy was beaten by almost all the monkeys on average. One possible explanation is that this strategy selects assets based on their strong past performance, leaving it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
+
+On the other hand, low volatility performed very well relative to the monkeys. This is consistent with a more defensive portfolio whose assets may have suffered smaller losses during the crash. But strong relative performance does not necessarily mean that the portfolio made a profit.
+
+This suggest that the competitiveness of random selection is sensitive to the investment window but also the strategy it is compared with.
+
+{% include plotly.html file="momentum_low_votalility_timeline.html" height=500 title="Going back in time, our data loses most of the market" %}
 
 > **Plot (interactive): heatmap timeline**
 >
