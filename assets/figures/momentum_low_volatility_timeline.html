@@ -22,13 +22,16 @@
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; background: transparent; color: var(--ink); }
+    html, body { height: 100%; }
     body { -webkit-font-smoothing: antialiased; }
     button { font: inherit; -webkit-tap-highlight-color: transparent; }
     button:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; }
     .figure {
       width: 100%; margin: 0; padding: 24px 26px 18px;
+      height: min(100vh, 720px); display: flex; flex-direction: column;
       background: var(--paper); border: 1px solid var(--grid); border-radius: 12px;
     }
+    .figure > header, .controls, .coverage, .footer { flex-shrink: 0; }
     .heading { margin: 0 0 5px; color: var(--forest); font: 400 25px/1.25 "Noto Serif", Georgia, "Times New Roman", serif; }
     .subtitle { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
     .controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 20px; margin: 22px 0 0; }
@@ -53,7 +56,7 @@
     .legend-toggle[aria-pressed="false"] .legend-name { text-decoration: line-through; }
     .legend-toggle svg { width: 32px; height: 15px; overflow: visible; }
     .coverage { min-height: 18px; margin: 11px 0 1px; font-size: 12px; color: var(--muted); line-height: 1.5; }
-    #chart { width: 100%; height: 420px; }
+    #chart { width: 100%; flex: 1 1 0%; min-height: 140px; }
     .footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 22px; padding-top: 12px; border-top: 1px solid var(--grid); }
     .caption { margin: 0; max-width: 780px; font-size: 12px; line-height: 1.65; color: var(--ink); }
     .caption strong { font-weight: 600; color: var(--forest); }
@@ -62,7 +65,6 @@
     .reset:hover { background: var(--soft); border-color: var(--sage); }
     .error { padding: 24px; border: 1px solid var(--grid); border-radius: 6px; color: var(--terracotta); font-size: 14px; line-height: 1.5; }
     [hidden] { display: none !important; }
-    @media (min-width: 1450px) { #chart { height: 460px; } }
     @media (max-width: 700px) {
       .figure { padding: 20px 14px 16px; border-radius: 9px; }
       .heading { font-size: 22px; }
@@ -70,7 +72,6 @@
       .controls { margin-top: 17px; gap: 10px; }
       .legend { width: 100%; gap: 21px; }
       .coverage { margin-top: 7px; }
-      #chart { height: 375px; }
       .footer { gap: 10px; flex-wrap: wrap; }
     }
     @media (max-width: 380px) {
@@ -78,8 +79,26 @@
       .period { padding-left: 11px; padding-right: 11px; }
       .heading { font-size: 20px; }
     }
+    @media (max-height: 560px) {
+      .figure { padding: 15px 16px 12px; }
+      .heading { font-size: 21px; }
+      .subtitle { font-size: 12px; line-height: 1.5; }
+      .controls { margin-top: 12px; gap: 7px 14px; }
+      .coverage { margin-top: 6px; margin-bottom: 0; font-size: 11px; }
+      .footer { padding-top: 8px; gap: 10px; flex-wrap: nowrap; }
+      .caption { font-size: 11px; line-height: 1.5; }
+      .interaction-note, .caption br { display: none; }
+      .reset { font-size: 11px; padding: 4px 7px; min-height: 28px; }
+    }
+    @media (max-height: 560px) and (max-width: 480px) {
+      .figure { padding: 12px 10px 10px; }
+      .heading { font-size: 19px; }
+      .legend { gap: 15px; }
+      .legend-toggle { min-height: 28px; font-size: 12px; }
+      .period { min-height: 30px; padding: 6px 10px; font-size: 12px; }
+    }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-    @media print { .figure { border: 0; } .reset { display: none; } }
+    @media print { .figure { border: 0; height: 680px; } .reset { display: none; } }
   </style>
 </head>
 <body>
@@ -3781,7 +3800,8 @@ return Plotly;
     function layout() {
       const compact = chart.clientWidth < 600;
       return {
-        autosize: true, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        autosize: true, width: chart.clientWidth, height: Math.max(140, chart.clientHeight),
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
         font: {family: sans, size: 13, color: '#4d5d50'},
         margin: {t: 14, b: 61, l: compact ? 57 : 65, r: compact ? 13 : 22},
         showlegend: false, hovermode: 'x unified', hoverdistance: 45, dragmode: 'zoom',

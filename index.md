@@ -122,7 +122,7 @@ On the other hand, low volatility performed very well relative to the monkeys. T
 
 This suggest that the competitiveness of random selection is sensitive to the investment window but also the strategy it is compared with.
 
-{% include plotly.html file="momentum_low_volatility_timeline.html" height=500 %}
+{% include plotly.html file="momentum_low_volatility_timeline.html" height=600 %}
 
 > **Plot (interactive): heatmap timeline**
 >
