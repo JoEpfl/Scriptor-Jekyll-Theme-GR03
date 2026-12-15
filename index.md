@@ -115,7 +115,8 @@ So, are monkey better ? Let's find out.
 ## Part 2: When do the rules win?
 
 ## What does  the market look like ?
-As we can see on the plot below, the market has a general upward trend, with more bull (rising) periods than bear (falling) periods. We computed, for each  date on which we pick a portfolio, if the holding period results in a bull period or a bear period.
+As we can see on the plot below, the market has a general upward trend, with more bull (rising) periods than bear (falling) periods. 
+
 <iframe
     src="{{ '/assets/figures/market.html' | relative_url }}"
     width="100%"
@@ -123,6 +124,9 @@ As we can see on the plot below, the market has a general upward trend, with mor
     style="border: none;"
     loading="lazy">
 </iframe>
+
+We computed, for each  date on which we pick a portfolio, if the holding period results in a bull period or a bear period (showed in the table below).
+As shown on the graph, there are much more bull (upward) holding periods.
 
 | Holding period | Bear | Bull |
 |:---------------|:----:|:----:|
@@ -163,6 +167,8 @@ As we can see on the plot below, the market has a general upward trend, with mor
   style="border:none;"
   loading="lazy">
 </iframe>
+
+## How do the portfolios do in specific crisis ?
 
 First of all, real-life events can cause the market to move strongly in one direction for a prolonged period. During these periods, the choice of strategy can make a substantial difference to performance. We can therefore look for windows in which our monkeys are clearly beaten by one strategy while outperforming another. 
 
