@@ -114,7 +114,15 @@ So, are monkey better ? Let's find out.
 
 ## Part 2: When do the rules win?
 
-First of all, real-life events can cause the market to move strongly in one direction for a prolonged period. During these periods, the choice of strategy can make a substantial difference to performance. We can therefore look for windows in which our monkeys are clearly beaten by one strategy while outperforming another.
+First of all, real-life events can cause the market to move strongly in one direction for a prolonged period. During these periods, the choice of strategy can make a substantial difference to performance. We can therefore look for windows in which our monkeys are clearly beaten by one strategy while outperforming another. 
+As we can see on the plot below, the market has a general upward trend, with more bull (rising) periods than bear (falling) periods. Let's investigate if this has an influence.
+<iframe
+    src="{{ '/assets/figures/market.html' | relative_url }}"
+    width="100%"
+    height="500"
+    style="border: none;"
+    loading="lazy">
+</iframe>
 
 One of the clearest examples in our data concerns investment windows overlapping the 2008 market crash. In these windows, our momentum strategy was beaten by almost all the monkeys on average. One possible explanation is that this strategy selects assets based on their strong past performance, leaving it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
 
