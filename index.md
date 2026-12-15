@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: story
 title: "Can a monkey beat Wall Street?"
 description: "Simple stock-picking rules against a thousand random monkeys"
 permalink: /

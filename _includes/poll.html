@@ -1,0 +1,21 @@
+{%- comment -%}
+Guess-then-reveal poll. Nothing is sent anywhere: the answer stays in the reader's browser.
+Usage:
+  {% include poll.html id="unique-id" question="Which rule gains most from survivorship?"
+     options="Momentum|Low volatility|Buy-the-dip" answer="3" reveal="Buy-the-dip: ..." %}
+answer = number of the right option (1, 2, 3...). Leave it out for a bet with no right answer.
+reveal = text shown after the click (Markdown allowed). Only use facts already written in the text.
+{%- endcomment -%}
+{%- assign opts = include.options -%}
+{%- if opts contains "|" -%}{%- assign opts = opts | split: "|" -%}{%- endif -%}
+<div class="poll{% if include.variant %} poll-{{ include.variant }}{% endif %}" data-poll="{{ include.id }}"{% if include.answer %} data-answer="{{ include.answer }}"{% endif %}>
+  <p class="poll-q" id="poll-{{ include.id }}-q"><img src="{{ '/assets/img/pixel/banana.svg' | relative_url }}" alt="" width="22" height="20">{{ include.question }}</p>
+  <div class="poll-options" role="group" aria-labelledby="poll-{{ include.id }}-q">
+    {%- for o in opts %}
+    <button class="poll-option" type="button" data-index="{{ forloop.index }}" aria-pressed="false" disabled>{{ o | strip }}</button>
+    {%- endfor %}
+  </div>
+  <div class="poll-reveal" hidden>{{ include.reveal | markdownify }}</div>
+  <p class="poll-status visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><details class="poll-noscript"><summary>Show the answer</summary>{{ include.reveal | markdownify }}</details></noscript>
+</div>

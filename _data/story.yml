@@ -1,0 +1,52 @@
+# Content of the story's hero and ticker (used by _layouts/story.html).
+# Only put numbers here that are written in index.md.
+
+ticker:
+  - trend: down
+    label: "Firms in 1990"
+    value: "905 in our data vs 5,357 in the market"
+  - trend: up
+    label: "Past losers"
+    value: "survivors 14.0% vs all firms 3.8% a year"
+  - trend: up
+    label: "Past winners"
+    value: "survivors 25.8% vs all firms 15.3% a year"
+  - trend: down
+    label: "Buy-the-dip, 6 months"
+    value: "beats 61% → 20% of monkeys once corrected"
+  - trend: up
+    label: "Low volatility, 6 months"
+    value: "climbs back to 51% once corrected"
+  - trend: down
+    label: "Momentum, 12 months"
+    value: "beats only 4% of monkeys once corrected"
+  - trend: down
+    label: "Median monkey, 6 months"
+    value: "17.2% → 15.2% a year once corrected"
+
+# The players, with the three rules as worded in the introduction.
+cast:
+  - led: "1000"
+    name: "Random monkeys"
+    rule: "Pick stocks at random."
+    monkey: true
+  - led: "RULE 1"
+    name: "Momentum"
+    rule: "Buy what has been rising."
+  - led: "RULE 2"
+    name: "Low volatility"
+    rule: "Buy what is calm."
+  - led: "RULE 3"
+    name: "Buy-the-dip"
+    rule: "Buy what has just fallen."
+
+# Opening poll. The reader's answer is kept in the browser and can be
+# recalled later with {% include poll-recall.html id="opening-bet" %}.
+opening_poll:
+  id: "opening-bet"
+  question: "Place your bet: will the monkeys beat the finance bros?"
+  options:
+    - "Yes, the monkeys win"
+    - "No, the finance bros win"
+    - "It's all luck anyway"
+  reveal: "Bet placed. Scroll down, the answer is in the data."

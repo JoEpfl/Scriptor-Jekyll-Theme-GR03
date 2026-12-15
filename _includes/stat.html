@@ -1,0 +1,10 @@
+{%- comment -%}
+Key number in glowing LED digits. Put several inside <div class="stats"> ... </div>.
+Usage: {% include stat.html value="+10 pts" trend="up" label="Past losers:" text="survivors earn 14.0% a year, all firms 3.8%." %}
+trend: up (green), down (red) or flat (banana yellow). Only use numbers already written in the text.
+{%- endcomment -%}
+{%- assign trend = include.trend | default: "flat" -%}
+<div class="stat stat-{{ trend }}">
+  <p class="stat-value">{% if trend == "up" or trend == "down" %}<img src="{{ '/assets/img/pixel/' | append: trend | append: '.svg' | relative_url }}" alt="{{ trend }}" width="20" height="12">{% endif %}<span>{{ include.value }}</span></p>
+  <p class="stat-text">{% if include.label %}<b>{{ include.label }}</b> {% endif %}{{ include.text }}</p>
+</div>

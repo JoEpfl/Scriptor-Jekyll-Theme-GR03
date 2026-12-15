@@ -1,0 +1,5 @@
+{%- comment -%}
+Shows what the reader answered to an earlier poll (nothing if they did not answer).
+Usage: {% include poll-recall.html id="opening-bet" text="At the start, you bet:" %}
+{%- endcomment -%}
+<p class="poll-recall" data-recall="{{ include.id }}" hidden>{{ include.text | default: "Your answer:" }} <b></b></p>
