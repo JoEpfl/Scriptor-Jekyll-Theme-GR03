@@ -17,19 +17,19 @@ PAL = {
     "E": "#0b0f0c",  # eye
     "W": "#eef0e6",  # shirt
     "w": "#c9cfc0",  # shirt shadow
-    "T": "#ffd23f",  # tie (banana yellow)
-    "t": "#c99a12",  # tie shadow
+    "T": "#f0e442",  # tie (banana yellow, Okabe-Ito)
+    "t": "#b8ab1e",  # tie shadow
     "M": "#c8d0c8",  # metal
-    "R": "#ff5a52",  # red flight
+    "R": "#d55e00",  # vermilion flight
     "D": "#d9b36a",  # dart shaft
-    "Y": "#ffd23f",  # banana
-    "y": "#c99a12",  # banana shade
+    "Y": "#f0e442",  # banana
+    "y": "#b8ab1e",  # banana shade
     "N": "#3a2a10",  # banana tip
-    "G": "#2f8f4e",  # leaf
-    "g": "#7fd28f",  # leaf vein
-    "H": "#1d5c32",  # leaf dark
-    "U": "#3dff7a",  # LED green
-    "V": "#ff5a52",  # LED red
+    "G": "#009e73",  # leaf (Okabe-Ito bluish green)
+    "g": "#6fd3b4",  # leaf vein
+    "H": "#005c43",  # leaf dark
+    "U": "#56b4e9",  # LED up (sky blue)
+    "V": "#e69f00",  # LED down (orange)
 }
 
 MONKEY = """

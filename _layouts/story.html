@@ -21,14 +21,28 @@
 {%- comment -%} Table of contents: one link per h2 of the page. {%- endcomment -%}
 {%- assign chunks = content | split: '<h2 id="' -%}
 
-{%- comment -%} Light-touch markup: "Part N:" becomes an LED tag, plot placeholders get a class, tables scroll on phones. {%- endcomment -%}
+{%- comment -%} Light-touch markup: "Part N:" is dropped from the titles (the chapter number replaces it), plot placeholders get a class, tables scroll on phones. {%- endcomment -%}
 {%- assign body = content -%}
 {%- for n in (1..6) -%}
   {%- capture from -%}">Part {{ n }}: {%- endcapture -%}
-  {%- capture to -%}"><span class="part">Part {{ n }}</span> {%- endcapture -%}
-  {%- assign body = body | replace: from, to -%}
+  {%- assign body = body | replace: from, '">' -%}
 {%- endfor -%}
 {%- assign body = body | replace: '<p><strong>Plot (', '<p class="plot-tag"><strong>Plot (' | replace: '<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>' | replace: '</table>', '</table></div>' -%}
+
+{%- comment -%} Chapters: each h2 gets its number (CSS) and the one-line kicker from _data/story.yml. {%- endcomment -%}
+{%- assign parts = body | split: '<h2 id="' -%}
+{%- capture body -%}
+{{ parts[0] }}
+{%- for chunk in parts offset: 1 -%}
+  {%- assign hid = chunk | split: '"' | first -%}
+  {%- assign head = chunk | split: '</h2>' | first -%}
+  {%- assign tail = chunk | remove_first: head | remove_first: '</h2>' -%}
+  {%- assign ch = story.chapters | where: "id", hid | first -%}
+<h2 id="{{ head }}</h2>
+  {%- if ch.kicker %}<p class="kicker">{{ ch.kicker }}</p>{% endif -%}
+{{ tail }}
+{%- endfor -%}
+{%- endcapture -%}
 
 <a class="skip-link" href="#story">Skip to the story</a>
 
@@ -40,9 +54,12 @@
         {%- for chunk in chunks offset: 1 -%}
           {%- assign hid = chunk | split: '"' | first -%}
           {%- assign htext = chunk | split: '</h2>' | first | split: '">' | last | strip_html | strip -%}
-          {%- assign short = htext | split: ':' | first | strip | replace: 'Introduction', 'Intro' -%}
-        <li><a href="#{{ hid }}" title="{{ htext | escape }}">{{ short }}</a></li>
+          {%- assign ch = story.chapters | where: "id", hid | first -%}
+          {%- assign short = ch.nav | default: htext | split: ':' | first | strip -%}
+        <li><a href="#{{ hid }}" title="{{ htext | escape }}"><span class="toc-no">{{ forloop.index }}</span>{{ short }}</a></li>
         {%- endfor -%}
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#team">Team</a></li>
       </ol>
     </nav>
   </div>
@@ -92,7 +109,7 @@
 
     <ul class="cast" aria-label="The players">
       {%- for p in story.cast -%}
-      <li class="seat{% if p.monkey %} seat-monkey{% endif %}"><span class="seat-led">{{ p.led }}</span><b class="seat-name">{{ p.name }}</b><span class="seat-rule">{{ p.rule }}</span></li>
+      <li class="seat seat-{{ p.key }}{% if p.monkey %} seat-monkey{% endif %}"><span class="seat-led">{{ p.led }}</span><b class="seat-name">{{ p.name }}</b><span class="seat-rule">{{ p.rule }}</span></li>
       {%- endfor -%}
     </ul>
   </div>
@@ -102,11 +119,60 @@
 {{ body }}
 </main>
 
+{%- comment -%} Behind the story: notebooks, repository and sources, from _data/story.yml. {%- endcomment -%}
+<section class="backstage" id="sources" aria-labelledby="sources-title">
+  <div class="backstage-in">
+    <p class="eyebrow">The research behind the numbers</p>
+    <h2 id="sources-title">Behind the story</h2>
+    <p class="backstage-lede">Curious about the code, the statistical tests or the papers behind the rules? Everything is here.</p>
+    <ul class="backstage-links">
+      {%- for nb in story.notebooks %}
+      <li><a href="{{ story.repo }}/blob/main/{{ nb.file }}">{{ nb.label }}<span aria-hidden="true"> ↗</span></a></li>
+      {%- endfor %}
+      <li><a href="{{ story.repo }}">GitHub repository<span aria-hidden="true"> ↗</span></a></li>
+    </ul>
+    <div class="source-groups">
+      {%- for g in story.sources %}
+      <details class="source-group"{% if forloop.first %} open{% endif %}>
+        <summary>{{ g.group }} <span class="source-count">{{ g.items | size }}</span></summary>
+        <ol>
+          {%- for it in g.items %}
+          <li>{{ it.text }}{% if it.url %} <a href="{{ it.url }}">{{ it.url | remove: 'https://' | truncate: 48 }}</a>{% endif %}</li>
+          {%- endfor %}
+        </ol>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- comment -%} The team, from _data/story.yml. {%- endcomment -%}
+<section class="team" id="team" aria-labelledby="team-title">
+  <div class="team-in">
+    <p class="eyebrow">The people behind the numbers</p>
+    <h2 id="team-title">Meet the monkeys</h2>
+    <p class="team-lede">Five students, one dartboard, no financial advice.</p>
+    <ul class="team-grid">
+      {%- for m in story.team %}
+      <li class="member">
+        <div class="member-photo">
+          {%- if m.photo %}<img src="{{ m.photo | relative_url }}" alt="" width="160" height="160" loading="lazy">
+          {%- else %}<img class="member-pixel" src="{{ pixel }}monkey.svg" alt="" width="96" height="93"><span class="member-initial" aria-hidden="true">{{ m.name | slice: 0 }}</span>{% endif -%}
+        </div>
+        <p class="member-name">{{ m.name }}</p>
+        {% if m.role %}<p class="member-role">{{ m.role }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="team-sign">{{ story.team_name }} · Applied Data Analysis · EPFL · 2026</p>
+  </div>
+</section>
+
 <footer class="story-footer">
   <div class="story-footer-in">
     <img src="{{ pixel }}monkey.svg" alt="" width="40" height="39">
     <div>{{ site.footer.content | markdownify }}</div>
-    <a href="{{ '/about/' | relative_url }}">About us</a>
+    <a href="{{ story.repo }}">GitHub repository</a>
     <a href="#top">Back to the top</a>
   </div>
 </footer>

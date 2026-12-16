@@ -36,11 +36,15 @@ For the financial professionals, they apply one of the following strategy:
 - The Low-volatility strategy: Over the last year, compute and find the stocks for which the daily return fluctuates the least, then pick the stocks for which the volatility varies the least.
 - The buy-the-dip strategy: Pick the stocks that over the last year, had the lowest historical return. This strategy is based on the assumption that the market might overeact to bad news, but the stocks is going to go up again.
 
-Which parameters have been chosen ? 
+<details class="behind" markdown="1">
+<summary><span class="behind-kind">Behind the maths</span> Which parameters have been chosen ?</summary>
+
 - Dates on which to pick a porfolio: every 5 month, starting beginning of 1990
 - Holding periods of 6, 12 and 36 months
 - Number of different assets (stocks) to choose: 25
 - A one year period to compute statistics for the strategies
+
+</details>
 
 So, are monkey better ? Let's find out.
 
@@ -114,16 +118,10 @@ So, are monkey better ? Let's find out.
 
 ## Part 2: When do the rules win?
 
-## What does  the market look like ?
+### What does  the market look like ?
 As we can see on the plot below, the market has a general upward trend, with more bull (rising) periods than bear (falling) periods. 
 
-<iframe
-    src="{{ '/assets/figures/market.html' | relative_url }}"
-    width="100%"
-    height="500"
-    style="border: none;"
-    loading="lazy">
-</iframe>
+{% include plotly.html file="market.html" height=500 title="US market growth over the simulation period" %}
 
 We computed, for each  date on which we pick a portfolio, if the holding period results in a bull period or a bear period (showed in the table below).
 As shown on the graph, there are much more bull (upward) holding periods.
@@ -134,41 +132,17 @@ As shown on the graph, there are much more bull (upward) holding periods.
 | 12 months      | 13   | 58   |
 | 36 months      | 10   | 56   |
 
-## So, does the market animal changes the affinity between monkey and humans ?
+### So, does the market animal changes the affinity between monkey and humans ?
 
-<iframe
-  src="{{ '/assets/figures/bull_bear_raincloud_horizontal.html' | relative_url }}"
-  width="100%"
-  height="570"
-  style="border:none;"
-  loading="lazy">
-</iframe>
+{% include plotly.html file="bull_bear_raincloud_horizontal.html" height=570 title="Total return ranks in bull and bear markets" %}
 
-<iframe
-  src="{{ '/assets/figures/bull_bear.html' | relative_url }}"
-  width="100%"
-  height="570"
-  style="border:none;"
-  loading="lazy">
-</iframe>
+{% include plotly.html file="bull_bear.html" height=570 title="Mean return ranks in rising and falling markets" %}
 
-<iframe
-  src="{{ '/assets/figures/sharpe.html' | relative_url }}"
-  width="100%"
-  height="570"
-  style="border:none;"
-  loading="lazy">
-</iframe>
+{% include plotly.html file="sharpe.html" height=570 title="Mean Sharpe ranks in rising and falling markets" %}
 
-<iframe
-  src="{{ '/assets/figures/market_scatter.html' | relative_url }}"
-  width="100%"
-  height="570"
-  style="border:none;"
-  loading="lazy">
-</iframe>
+{% include plotly.html file="market_scatter.html" height=570 title="Market return and strategy ranking" %}
 
-## How do the portfolios do in specific crisis ?
+### How do the portfolios do in specific crisis ?
 
 First of all, real-life events can cause the market to move strongly in one direction for a prolonged period. During these periods, the choice of strategy can make a substantial difference to performance. We can therefore look for windows in which our monkeys are clearly beaten by one strategy while outperforming another. 
 
@@ -220,7 +194,7 @@ How much does this flatter How much does this flatter the returns of monkeys and
 
 ### The companies that vanished
 
-{% include plotly.html file="survivorship_firms.html" height=500 title="Going back in time, our data loses most of the market" %}
+{% include plotly.html file="survivorship_firms.html" height=500 title="Going back in time, our data loses most of the market" source="results_RQ2_survivorship_bias.ipynb" section="6" %}
 
 In 1990, French's data counts 5,357 US firms. Ours has only 905 stocks for that year: **at most 17% of the market**. The real market peaked at about 6,650 firms at the end of 1997, then lost half of them by 2020: the dot-com crash, the 2008 crisis, mergers and fewer new listings. None of the firms that disappeared along the way are in our data. Our count, on the other hand, grows steadily towards 2020, because survivors accumulate.
 
@@ -228,7 +202,7 @@ In 1990, French's data counts 5,357 US firms. Ours has only 905 stocks for that 
 
 Not all stocks are affected equally. Each month, we rank stocks into ten groups (deciles), either by their return over the past year or by how much their price moves (volatility), and compare the average return of each group in both datasets.
 
-{% include plotly.html file="survivorship_deciles.html" height=500 title="Survivors look richer than the market really was" %}
+{% include plotly.html file="survivorship_deciles.html" height=500 title="Survivors look richer than the market really was" source="results_RQ2_survivorship_bias.ipynb" section="6.2" %}
 
 The bias sits at the **extremes**. Among last year's losers, survivors earn 14.0% per year against 3.8% for all firms: **+10 points**. Among last year's winners, 25.8% against 15.3%: **+11 points**. In the middle deciles, the two datasets differ by only 0 to 2 points. This makes sense: the firms that crash and disappear are mostly found among the big losers, and many past stars later fall and vanish too.
 
@@ -236,13 +210,13 @@ Switch to volatility and the most volatile stocks show the largest gap of all (+
 
 ### The further back, the bigger the problem
 
-{% include plotly.html file="survivorship_start_year.html" height=510 title="The further back we start, the bigger the survivorship bias" %}
+{% include plotly.html file="survivorship_start_year.html" height=510 title="The further back we start, the bigger the survivorship bias" source="results_RQ2_survivorship_bias.ipynb" section="6.3" %}
 
 The filter "still listed in 2020" is harsh for 1990 and almost harmless for 2015. Start investing in 1990 and survivors inflate the returns of past losers and past winners by about 10 points per year until 2020. Start in 2010 and the gap falls to about 5 points for losers and 2 points for winners.
 
 ### Our rules shop exactly where the bias is
 
-{% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" %}
+{% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" source="results_RQ2_survivorship_bias.ipynb" section="6.5" %}
 
 Look at the first column. Momentum spends 83% of its time in the winners decile, buy-the-dip 89% in the losers decile, and low volatility 94% in the calmest decile. The monkeys spread evenly, about 10% in each decile. So momentum and buy-the-dip sit right where the bias is largest, while low volatility sits in the only decile where it is negative.
 
@@ -254,7 +228,7 @@ The numbers in each panel give the resulting bias per year. Held for 6 months, m
 
 We now remove from every portfolio, rules and monkeys alike, the extra return its stocks owe to survivorship, and rank each rule among the 1000 monkeys again.
 
-{% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" %}
+{% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" source="results_RQ2_survivorship_bias.ipynb" section="6.6" %}
 
 - **Buy-the-dip falls the most.** Held 6 months, it went from beating 61% of the monkeys to only 20%. Held 36 months, from 88% to 73%. That last result was the only one of Part 1 clearly above the median monkey (95% confidence interval: 68 to 98). Once corrected, the interval becomes 28 to 93: it could be luck.
 - **Momentum gets even worse**, beating only 17%, 4% and 6% of the monkeys (6, 12 and 36 months).
@@ -268,14 +242,23 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 | 12 months | 15.3% per year | 13.0% per year |
 | 36 months | 13.8% per year | 11.4% per year |
 
-### Can we trust this correction?
+<details class="behind" markdown="1">
+<summary><span class="behind-kind">Behind the data</span> Can we trust this correction?</summary>
 
-> **Our correction gives the order of magnitude of the bias, not an exact measure.**
->
-> + **French's portfolios are not our rules.** They hold all stocks of a decile and change them every month, while our rules hold 25 stocks for months. We use the bias of the deciles our rules buy as an estimate of their own.
-> + **The two datasets do not contain exactly the same securities.** French only keeps ordinary shares; our data also has ADRs, preferred shares and other securities, and very few stocks before the 1990s.
-> + **We cap absurd monthly returns** (above +100%) caused by errors in the data. This may also remove a few genuine rebounds, mostly among past losers.
-> + **The uncertainty is large.** We have about 70 purchase dates, and the holding periods overlap. Thirty years sound like a lot, but they only contain about ten independent 3-year bets: not enough to tell a skilled rule from a lucky monkey.
+**Our correction gives the order of magnitude of the bias, not an exact measure.**
+
++ **French's portfolios are not our rules.** They hold all stocks of a decile and change them every month, while our rules hold 25 stocks for months. We use the bias of the deciles our rules buy as an estimate of their own.
++ **The two datasets do not contain exactly the same securities.** French only keeps ordinary shares; our data also has ADRs, preferred shares and other securities, and very few stocks before the 1990s.
++ **We cap absurd monthly returns** (above +100%) caused by errors in the data. This may also remove a few genuine rebounds, mostly among past losers.
++ **The uncertainty is large.** We have about 70 purchase dates, and the holding periods overlap. Thirty years sound like a lot, but they only contain about ten independent 3-year bets: not enough to tell a skilled rule from a lucky monkey.
+
+</details>
+
+<div class="findings">
+{% include finding.html n="01" value="+10 pts" trend="up" title="Survivors flatter the extremes." text="Among last year's losers, survivors earn 14.0% per year against 3.8% for all firms." %}
+{% include finding.html n="02" value="61% → 20%" trend="down" title="Buy-the-dip falls the most." text="Held 6 months, it beats only 20% of the monkeys once corrected, instead of 61%." %}
+{% include finding.html n="03" value="−2 pts" trend="down" title="The monkeys are not spared either." text="Corrected, the median monkey earns about two points less per year." %}
+</div>
 
 **In short:** buy-the-dip looked like the best rule, but much of its edge came from buying the losers that happened to survive. Once the dead firms are taken into account, no rule clearly beats the monkeys.
 

@@ -1,0 +1,14 @@
+{%- comment -%}
+Key finding card: a numbered LED board with one big number and one sentence.
+Usage:
+  {% include finding.html n="01" value="+10 pts" trend="up" title="Survivors flatter the extremes."
+     text="Among last year's losers, survivors earn 14.0% a year against 3.8% for all firms." %}
+trend: up (sky blue), down (orange) or flat (yellow). Only use numbers already written in the text.
+{%- endcomment -%}
+{%- assign trend = include.trend | default: "flat" -%}
+<aside class="finding finding-{{ trend }}" aria-label="Key finding {{ include.n }}">
+  <p class="finding-kicker">Key finding {{ include.n }}</p>
+  <p class="finding-value">{% if trend == "up" or trend == "down" %}<img src="{{ '/assets/img/pixel/' | append: trend | append: '.svg' | relative_url }}" alt="{{ trend }}" width="20" height="12">{% endif %}<span>{{ include.value }}</span></p>
+  <p class="finding-title">{{ include.title }}</p>
+  {% if include.text %}<p class="finding-text">{{ include.text }}</p>{% endif %}
+</aside>

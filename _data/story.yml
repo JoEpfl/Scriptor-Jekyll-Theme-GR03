@@ -29,16 +29,20 @@ cast:
   - led: "1000"
     name: "Random monkeys"
     rule: "Pick stocks at random."
+    key: monkey
     monkey: true
   - led: "RULE 1"
     name: "Momentum"
     rule: "Buy what has been rising."
+    key: momentum
   - led: "RULE 2"
     name: "Low volatility"
     rule: "Buy what is calm."
+    key: lowvol
   - led: "RULE 3"
     name: "Buy-the-dip"
     rule: "Buy what has just fallen."
+    key: dip
 
 # Opening poll. The reader's answer is kept in the browser and can be
 # recalled later with {% include poll-recall.html id="opening-bet" %}.
@@ -50,3 +54,85 @@ opening_poll:
     - "No, the finance bros win"
     - "It's all luck anyway"
   reveal: "Bet placed. Scroll down, the answer is in the data."
+
+# Chapters: one per "## " heading of index.md, matched by the heading id
+# (Jekyll makes it from the heading text: lower case, spaces become "-").
+# nav = short label in the top bar, kicker = one line under the title.
+# If you rename a heading, update its id here too.
+chapters:
+  - id: "introduction"
+    nav: "Intro"
+    kicker: "Three popular rules against a thousand monkeys."
+  - id: "the-game"
+    nav: "The game"
+    kicker: "How a monkey and a rule each build a portfolio."
+  - id: "part-1-can-simple-rules-beat-the-monkeys"
+    nav: "Skill or luck?"
+    kicker: "Where does each rule land among a thousand random portfolios?"
+  - id: "part-2-when-do-the-rules-win"
+    nav: "When rules win"
+    kicker: "Bull markets, bear markets and crashes."
+  - id: "part-3-is-it-all-real-survivorship-bias"
+    nav: "Survivorship"
+    kicker: "Our data only kept the firms that were still listed in 2020."
+  - id: "conclusion-so-can-a-monkey-beat-wall-street"
+    nav: "Verdict"
+    kicker: "What is left once luck and survivors are taken into account."
+
+# Links used by the figure sources and the "Behind the story" section.
+repo: "https://github.com/epfl-ada/ada2026-ada-2026-project-group-93"
+notebooks:
+  - label: "Results notebook"
+    file: "results.ipynb"
+  - label: "Survivorship bias notebook"
+    file: "results_RQ2_survivorship_bias.ipynb"
+
+# Sources, grouped by theme (all DOIs checked on Crossref).
+sources:
+  - group: "Data"
+    items:
+      - text: "Stock Market Dataset (daily prices of NASDAQ-traded stocks and ETFs, up to April 2020), Kaggle."
+        url: "https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset"
+      - text: "Kenneth R. French Data Library: monthly decile portfolios built from all US stocks, delisted firms included."
+        url: "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+  - group: "The monkey"
+    items:
+      - text: "Malkiel, B. G. (1973). A Random Walk Down Wall Street. W. W. Norton."
+      - text: "Arnott, R. D., Hsu, J., Kalesnik, V. & Tindall, P. (2013). The Surprising Alpha From Malkiel's Monkey and Upside-Down Strategies. Journal of Portfolio Management, 39(4), 91-105."
+        url: "https://doi.org/10.3905/jpm.2013.39.4.091"
+  - group: "The three rules"
+    items:
+      - text: "Momentum. Jegadeesh, N. & Titman, S. (1993). Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency. Journal of Finance, 48(1), 65-91."
+        url: "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x"
+      - text: "Buy-the-dip. De Bondt, W. F. M. & Thaler, R. (1985). Does the Stock Market Overreact? Journal of Finance, 40(3), 793-805."
+        url: "https://doi.org/10.1111/j.1540-6261.1985.tb05004.x"
+      - text: "Low volatility. Ang, A., Hodrick, R. J., Xing, Y. & Zhang, X. (2006). The Cross-Section of Volatility and Expected Returns. Journal of Finance, 61(1), 259-299."
+        url: "https://doi.org/10.1111/j.1540-6261.2006.00836.x"
+      - text: "Low volatility. Baker, M., Bradley, B. & Wurgler, J. (2011). Benchmarks as Limits to Arbitrage: Understanding the Low-Volatility Anomaly. Financial Analysts Journal, 67(1), 40-54."
+        url: "https://doi.org/10.2469/faj.v67.n1.4"
+  - group: "Survivorship bias"
+    items:
+      - text: "Brown, S. J., Goetzmann, W., Ibbotson, R. G. & Ross, S. A. (1992). Survivorship Bias in Performance Studies. Review of Financial Studies, 5(4), 553-580."
+        url: "https://doi.org/10.1093/rfs/5.4.553"
+      - text: "Shumway, T. (1997). The Delisting Bias in CRSP Data. Journal of Finance, 52(1), 327-340."
+        url: "https://doi.org/10.1111/j.1540-6261.1997.tb03818.x"
+  - group: "Statistics"
+    items:
+      - text: "Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics, 7(1), 1-26."
+        url: "https://doi.org/10.1214/aos/1176344552"
+
+# The team. Add a photo by putting it in assets/img/team/ and writing
+# photo: "assets/img/team/first-name.jpg"; without a photo, a pixel monkey is shown.
+# Roles come from the "Organisation within the team" table of the README: edit freely.
+team_name: "TheDevilWearsPrADA"
+team:
+  - name: "Jonathan"
+    role: "Liquidity filter, survivorship bias"
+  - name: "Lisa-Marie"
+    role: "Survivorship bias, data story design"
+  - name: "Ondřej"
+    role: "Liquidity filter, survivorship bias"
+  - name: "Sandro"
+    role: "Liquidity filter, simulation grid, bootstrap"
+  - name: "Tim"
+    role: "Simulation grid, bootstrap, heatmaps"

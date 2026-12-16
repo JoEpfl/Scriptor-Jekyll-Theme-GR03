@@ -11,11 +11,13 @@ How to use it (copy this file next to your notebook or into src/):
 Then in index.md:  {% include plotly.html file="my_plot.html" height=500 title="..." %}
 (use the same height as the figure, 500 px by default).
 
-Colour rules (checked for colour-blind readers and contrast on the dark background):
-- Each rule always keeps its colour (RULE_COLORS), in every figure.
+Colour rules (Okabe-Ito palette, safe for colour-blind readers, same as Jonathan's figures):
+- Each rule always keeps its colour (RULE_COLORS), in every figure:
+  momentum = vermilion, low volatility = blue, buy-the-dip = bluish green.
 - The monkeys are the grey baseline (MONKEY_COLOR, MONKEY_BAND for the 5-95% band).
-- Green/red (GAIN/LOSS) only for "up/down" meaning, always with a sign or label.
-- Percentiles among the monkeys: PERCENTILE_DIVERGING (red < 50 < blue)
+- Up/down (GAIN/LOSS) is sky blue vs orange, never green vs red,
+  always with a sign or label.
+- Percentiles among the monkeys: PERCENTILE_DIVERGING (orange < 50 < sky blue)
   or PERCENTILE_SEQUENTIAL (dark = few monkeys beaten, light = many).
 - Always keep a legend (or direct labels) so colour is never the only cue.
 """
@@ -32,13 +34,13 @@ GRID = "#2a382e"         # gridlines
 AXIS = "#3a4a3e"         # zero line and axis lines
 TEXT = "#e7ede4"         # titles, values (15:1 on SURFACE)
 TEXT_2 = "#a9b9ab"       # tick labels, notes (8.8:1)
-BANANA = "#ffd23f"       # highlight / annotations (12.6:1)
+BANANA = "#F0E442"       # highlight / annotations, Okabe-Ito yellow (13.7:1)
 
-# The three rules: fixed colours, validated as a set (all pairs, colour-blind safe).
+# The three rules: Okabe-Ito colours, as in Jonathan's figures (tests/resultQ3_V3.ipynb).
 RULE_COLORS = {
-    "Momentum": "#338ced",        # blue
-    "Low volatility": "#e76624",  # orange
-    "Buy-the-dip": "#00a888",     # aqua
+    "Momentum": "#D55E00",        # vermilion
+    "Low volatility": "#0072B2",  # blue
+    "Buy-the-dip": "#009E73",     # bluish green
 }
 
 # The monkeys: neutral grey, so the rules stand out against chance.
@@ -46,21 +48,21 @@ MONKEY_COLOR = "#8a978c"                 # median monkey line (6:1)
 MONKEY_BAND = "rgba(138, 151, 140, 0.22)"  # 5%-95% band fill
 
 # Up / down (returns, gains and losses). Pair with a +/- sign or a label.
-GAIN = "#3dff7a"
-LOSS = "#ff6a62"
+GAIN = "#56B4E9"   # sky blue
+LOSS = "#E69F00"   # orange
 
 # Percentile among the monkeys, 0-100. Midpoint 50 = the median monkey.
 PERCENTILE_DIVERGING = [
-    [0.0, "#eb6263"],   # loses to most monkeys
+    [0.0, "#E69F00"],   # loses to most monkeys (orange)
     [0.5, "#383838"],   # same as the median monkey
-    [1.0, "#338ced"],   # beats most monkeys
+    [1.0, "#56B4E9"],   # beats most monkeys (sky blue)
 ]
 PERCENTILE_SEQUENTIAL = [  # one hue, dark (low) to light (high) on a dark page
-    [0.0, "#0e3d7e"],
-    [0.25, "#1757ac"],
-    [0.5, "#257de0"],
-    [0.75, "#6aabf1"],
-    [1.0, "#cce3fd"],
+    [0.0, "#0b2a45"],
+    [0.25, "#0f4673"],
+    [0.5, "#0072B2"],
+    [0.75, "#56B4E9"],
+    [1.0, "#cde8f7"],
 ]
 
 FONT = '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif'

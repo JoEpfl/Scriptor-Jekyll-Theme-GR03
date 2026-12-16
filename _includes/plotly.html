@@ -1,7 +1,8 @@
 {%- comment -%}
 Interactive Plotly figure, framed like a screen on the trading floor.
 Usage: {% include plotly.html file="my_figure.html" height=500 title="What the figure shows" %}
-Optional: caption="One line under the figure".
+Optional: caption="One line under the figure",
+          source="results.ipynb" section="6.2" (link to the notebook that makes the figure).
 {%- endcomment -%}
 {%- capture fallback -%}Interactive figure: {{ include.file | remove: ".html" | replace: "_", " " }}{%- endcapture -%}
 <figure class="screen">
@@ -16,4 +17,5 @@ Optional: caption="One line under the figure".
             loading="lazy" style="--fig-h: {{ include.height | default: 500 }}px"></iframe>
   </div>
   {% if include.caption %}<p class="screen-caption">{{ include.caption }}</p>{% endif %}
+  {% if include.source %}<p class="screen-source">Data: <a href="{{ site.data.story.repo }}/blob/main/{{ include.source }}">{{ include.source }}{% if include.section %}, section {{ include.section }}{% endif %}</a></p>{% endif %}
 </figure>
