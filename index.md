@@ -205,13 +205,13 @@ For buy the dip, the average rank was lower in bear markets at all three horizon
 
 How far can we generalise the 36-month results? All ten bear windows overlapped either 2002 or 2008. Once we set those years aside, we had no falling 36-month windows left to compare.
 
-## How do the portfolios do in specific crisis ?
+## How did the portfolios react to the 2008 market crash ?
 
-First of all, real-life events can cause the market to move strongly in one direction for a prolonged period. During these periods, the choice of strategy can make a substantial difference to performance. We can therefore look for windows in which our monkeys are clearly beaten by one strategy while outperforming another. 
+Of those ten 36-month bear windows, six overlapped 2008. In those six, momentum beat just 5.4% of the monkeys on average, while low volatility beat 94.1%.
 
-One of the clearest examples in our data concerns investment windows overlapping the 2008 market crash. In these windows, our momentum strategy was beaten by almost all the monkeys on average. One possible explanation is that this strategy selects assets based on their strong past performance, leaving it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
+Why did momentum struggle so much? One possible explanation is that since this strategy selects assets based on their strong past performance, it leaves it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
 
-On the other hand, low volatility performed very well relative to the monkeys. This is consistent with a more defensive portfolio whose assets may have suffered smaller losses during the crash. But strong relative performance does not necessarily mean that the portfolio made a profit.
+Low volatility's stronger showing is consistent with a more defensive portfolio whose assets may have suffered smaller losses during the crash. But strong relative performance does not necessarily mean that the portfolio made a profit.
 
 This suggest that the competitiveness of random selection is sensitive to the investment window but also the strategy it is compared with.
 
