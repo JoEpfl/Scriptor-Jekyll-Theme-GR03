@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Do the rules rank higher in bull or bear markets?</title>
+<style>
+:root {
+  --forest:#233b2b; --text:#435747; --muted:#5e6d60; --soft:#f4f6f0;
+  --grid:#dfe6da; --darkline:#8a9986; --paper:#fff;
+  --label:clamp(115px,17%,170px); --duration:58px; --num:64px; --p:70px;
+  --type:Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font:14px/1.4 var(--type); color:var(--text); background:transparent;
+  font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
+}
+* {box-sizing:border-box}
+html,body {margin:0; height:100%}
+figure {
+  max-width:1150px; width:100%; margin:0 auto; padding:20px 22px 14px;
+  height:min(100vh,715px); min-height:520px; background:var(--paper);
+  border:1px solid var(--grid); border-radius:12px; display:flex; flex-direction:column;
+}
+h1,h2,p,figcaption {margin:0}
+h1 {font:400 24px/1.22 "Noto Serif",Georgia,"Times New Roman",serif; color:var(--forest)}
+header p {font-size:13.5px; line-height:1.45; margin-top:4px}
+button {font:inherit; font-variant-numeric:inherit; color:inherit; background:none; cursor:pointer; padding:0; border:0; -webkit-tap-highlight-color:transparent}
+button:focus-visible {outline:2px solid #985029; outline-offset:1px; z-index:5}
+.bar,.switch,.key,.key span {display:flex; align-items:center}
+.bar {justify-content:space-between; margin:14px 0 11px; gap:8px}
+.switch {background:var(--soft); padding:3px; gap:2px; border:1px solid var(--grid); border-radius:8px}
+.switch button {padding:7px 13px; font-size:13px; border-radius:5px; white-space:nowrap; min-height:32px}
+.switch button:hover {background:#e5ebdf}
+.switch button[aria-pressed=true] {background:var(--forest); color:white}
+.key {font-size:12px; color:var(--text); gap:14px}
+.key span {gap:6px}
+.key i {display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--forest); border:1.8px solid var(--forest)}
+.key .open {background:white}
+.block,.head,.scale {display:grid; grid-template-columns:var(--label) minmax(0,1fr); align-items:stretch}
+.columns {display:grid; grid-template-columns:var(--duration) minmax(0,1fr) var(--num) var(--p); align-items:center}
+.head {font-size:12px; color:var(--muted); font-weight:600; padding:4px 0 7px; border-bottom:1px solid var(--grid)}
+.head .rule {padding-left:5px; align-self:center}
+.time {text-align:center}
+.direction {display:flex; justify-content:space-between; color:var(--text); font-size:12px; gap:5px}
+.direction .brief {display:none}
+.gap,.prob {text-align:right; padding-right:5px}
+.graph {flex:1; min-height:200px; display:grid; grid-template-rows:repeat(3,minmax(0,1fr))}
+.block + .block {border-top:1px solid var(--grid)}
+h2 {display:flex; align-items:center; font-size:14px; line-height:1.15; font-weight:600; color:var(--color); padding:0 0 0 5px}
+.list {display:grid; grid-template-rows:repeat(3,minmax(0,1fr))}
+.row {width:100%; text-align:left; font-size:13.5px; position:relative; border-radius:4px; min-height:0}
+.row .time {color:var(--text)}
+.row[aria-pressed=true] {background:var(--tint)}
+.row:hover {background:var(--tint)}
+.row[aria-pressed=true] .time {font-weight:700; color:var(--color)}
+.row .gap {color:var(--color); font-weight:600}
+.row .prob {font-size:13px; color:var(--muted)}
+.row .hit {font-weight:700; color:var(--forest)}
+.track {height:100%; position:relative; display:block}
+.track b {position:absolute; inset-block:0; width:1px; background:var(--grid); pointer-events:none}
+.track b.middle {background:none; border-left:1px dashed var(--darkline)}
+.interval {position:absolute; top:50%; transform:translateY(-50%); height:2px; background:var(--color); border-radius:1px}
+.dot {position:absolute; width:11px; height:11px; border-radius:50%; top:50%; background:var(--color); border:1.9px solid var(--color); box-shadow:0 0 0 1px white; transform:translate(-50%,-50%)}
+.dot.empty {background:white}
+.row[aria-pressed=true] .dot:not(.sample) {width:13px; height:13px; box-shadow:0 0 0 1px white,0 0 0 4px var(--halo)}
+.interval.span {opacity:.36; height:1.5px}
+.dot.sample {width:8px; height:8px; border-width:0}
+.scale {border-top:1px solid var(--grid); height:28px}
+.scale .columns {grid-column:2}
+.ticks {grid-column:2; height:100%; position:relative; color:var(--muted); font-size:11.5px}
+.ticks span {position:absolute; top:4px; transform:translateX(-50%)}
+.readout {background:var(--soft); border-radius:7px; padding:10px 13px; font-size:13px; line-height:1.45}
+.read-top {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 7px}
+.read-top strong {font-size:14px; color:var(--forest)}
+.hint {font-size:11.5px; color:var(--muted)}
+.numbers {display:flex; flex-wrap:wrap; column-gap:18px; margin-top:3px}
+.numbers span {white-space:nowrap}
+.numbers b {color:var(--forest); font-weight:600}
+figcaption {font-size:12px; color:var(--muted); line-height:1.4; margin-top:9px}
+figcaption strong {color:var(--text); font-weight:600}
+header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
+@media(max-width:700px) {
+  :root {--label:103px; --duration:48px; --num:53px; --p:58px}
+  figure {padding:15px 13px 12px}
+  h1 {font-size:22px}
+  .switch button {font-size:12px; padding:6px 10px}
+  .key {gap:11px}
+  .direction {font-size:11px}
+  h2 {font-size:13px}
+  .numbers {column-gap:12px}
+}
+@media(max-width:565px) {
+  :root {--label:0px; --duration:43px; --num:49px; --p:55px}
+  figure {border-radius:9px; padding:13px 11px 11px}
+  h1 {font-size:21px}
+  header p {font-size:12.5px}
+  .bar {margin:10px 0 6px; gap:6px; align-items:flex-start; flex-direction:column}
+  .switch {width:100%}
+  .switch button {flex:1 0 auto; font-size:12.5px; padding:5px; min-height:29px}
+  .key {font-size:11.5px; padding-inline:3px; gap:16px}
+  .head {font-size:11px; padding:3px 0 5px}
+  .head .rule {display:none}
+  .columns {grid-column:2}
+  .direction .brief {display:inline}
+  .direction .full {display:none}
+  .gap,.prob {padding-right:2px}
+  .block {display:flex; flex-direction:column}
+  h2 {padding:5px 0 2px 2px; line-height:16px; font-size:13px}
+  .list {flex:1; grid-template-columns:0 minmax(0,1fr); min-height:0}
+  .row,.row .prob {font-size:12px}
+  .row[aria-pressed=true] .dot:not(.sample) {width:11px;height:11px}
+  .dot {width:9px; height:9px}
+  .dot.sample {width:7px; height:7px}
+  .ticks {font-size:10.5px}
+  .scale {height:23px}
+  .readout {padding:7px 9px; font-size:12px; line-height:1.35}
+  .read-top strong {font-size:13px}
+  .numbers {column-gap:11px; row-gap:2px}
+  .hint {display:none}
+  figcaption {font-size:11.5px; margin-top:6px; line-height:1.35}
+  .graph {min-height:255px}
+}
+@media(max-width:360px) {
+  :root {--duration:37px; --p:50px; --num:44px}
+  h1 {font-size:19px}
+  figure {padding:10px 8px}
+  .switch button,.readout {font-size:11.5px}
+  .time {font-size:11px}
+  .head .time {font-size:10px}
+  .row .prob {font-size:11px}
+  .numbers {column-gap:7px}
+}
+@media(max-height:565px) {
+  figure {padding-block:9px; min-height:0}
+  .bar {margin:6px 0; gap:4px}
+  h1 {font-size:20px}
+  header p {font-size:12px; margin-top:2px}
+  .graph {min-height:190px}
+  .readout {padding-block:6px}
+  figcaption {margin-top:5px; font-size:11px}
+}
+@media(max-height:565px) and (max-width:565px) {
+  .switch button {min-height:24px; padding-block:3px}
+  .key {font-size:11px}
+  h1 {font-size:18px}
+  h2 {padding-top:3px; font-size:12px; line-height:13px}
+  .scale {height:21px}
+}
+@media print {
+  figure{height:610px;border-color:white}
+  .hint{display:none}
+  * {-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<figure aria-labelledby="title" aria-describedby="note">
+  <header>
+    <h1 id="title">When do the rules rank higher?</h1>
+    <p>Share of monkeys beaten on total return · Bear minus bull, in percentage points.</p>
+  </header>
+  <div class="bar">
+    <div class="switch" role="group" aria-label="Choose a comparison">
+      <button type="button" aria-pressed="true" id="all">All windows</button>
+      <button type="button" aria-pressed="false" id="separate">Non-overlapping windows</button>
+    </div>
+    <div class="key" id="key"></div>
+  </div>
+  <div class="head" aria-hidden="true">
+    <div class="rule">Rule</div>
+    <div class="columns">
+      <span class="time">Months</span>
+      <div class="direction">
+        <span class="full">← Higher in bull markets</span><span class="full">Higher in bear markets →</span>
+        <span class="brief">← Bull</span><span class="brief">Bear →</span>
+      </div>
+      <span id="gap" class="gap">Gap</span><span id="prob" class="prob">Holm p</span>
+    </div>
+  </div>
+  <div id="graph" class="graph" role="group" aria-label="Rank differences by rule and holding period"></div>
+  <div class="scale" aria-hidden="true">
+    <div class="columns"><div class="ticks">
+      <span style="left:0%">−100</span><span style="left:25%">−50</span><span style="left:50%">0</span><span style="left:75%">+50</span><span style="left:100%">+100</span>
+    </div></div>
+  </div>
+  <div class="readout" role="status" aria-live="polite" aria-atomic="true">
+    <div class="read-top"><strong id="label"></strong><span class="hint">Hover or select a row for details</span></div>
+    <div id="numbers" class="numbers"></div>
+  </div>
+  <figcaption id="note"></figcaption>
+  <noscript>Please enable JavaScript to compare the nine rank differences.</noscript>
+</figure>
+<script type="application/json" id="results">[{"strategy":"low_volatility","months":6,"bullN":54,"bearN":18,"bull":24.72592592592593,"bear":84.2,"gap":59.47407407407407,"lo":45.555178300587045,"hi":73.39296984756109,"p":1.5974426795774112e-11,"significant":true,"lags":2,"schedules":[{"offset":0,"n":36,"bearN":8,"gap":64.51607142857144},{"offset":1,"n":36,"bearN":10,"gap":54.255384615384614}]},{"strategy":"low_volatility","months":12,"bullN":58,"bearN":13,"bull":26.087931034482757,"bear":87.53076923076922,"gap":61.44283819628646,"lo":48.6636668685739,"hi":74.22200952399902,"p":2.274062509678901e-13,"significant":true,"lags":3,"schedules":[{"offset":0,"n":24,"bearN":6,"gap":70.3111111111111},{"offset":1,"n":24,"bearN":3,"gap":49.028571428571425},{"offset":2,"n":23,"bearN":4,"gap":60.60131578947369}]},{"strategy":"low_volatility","months":36,"bullN":56,"bearN":10,"bull":13.373214285714285,"bear":79.76,"gap":66.38678571428571,"lo":45.06553255793263,"hi":87.70803887063879,"p":2.9691165148181625e-07,"significant":true,"lags":8,"schedules":[{"offset":0,"n":9,"bearN":2,"gap":77.39285714285714},{"offset":1,"n":9,"bearN":2,"gap":70.04285714285716},{"offset":2,"n":8,"bearN":2,"gap":51.583333333333336},{"offset":3,"n":8,"bearN":1,"gap":87.64285714285714},{"offset":4,"n":8,"bearN":0,"gap":null},{"offset":5,"n":8,"bearN":0,"gap":null},{"offset":6,"n":8,"bearN":1,"gap":57.98571428571428},{"offset":7,"n":8,"bearN":2,"gap":73.11666666666666}]},{"strategy":"momentum","months":6,"bullN":54,"bearN":18,"bull":51.16851851851852,"bear":25.47222222222222,"gap":-25.696296296296296,"lo":-45.62790459760977,"hi":-5.764687994982825,"p":0.05615994129109757,"significant":false,"lags":2,"schedules":[{"offset":0,"n":36,"bearN":8,"gap":-13.285714285714285},{"offset":1,"n":36,"bearN":10,"gap":-37.28846153846153}]},{"strategy":"momentum","months":12,"bullN":58,"bearN":13,"bull":41.72241379310345,"bear":12.584615384615384,"gap":-29.137798408488052,"lo":-51.44848752060725,"hi":-6.827109296368853,"p":0.05615994129109757,"significant":false,"lags":3,"schedules":[{"offset":0,"n":24,"bearN":6,"gap":-25.36111111111111},{"offset":1,"n":24,"bearN":3,"gap":-29.9047619047619},{"offset":2,"n":23,"bearN":4,"gap":-38.05263157894737}]},{"strategy":"momentum","months":36,"bullN":56,"bearN":10,"bull":39.23035714285714,"bear":3.2400000000000007,"gap":-35.99035714285713,"lo":-48.677512282364695,"hi":-23.30320200334956,"p":2.235709251035644e-06,"significant":true,"lags":8,"schedules":[{"offset":0,"n":9,"bearN":2,"gap":-24.90714285714286},{"offset":1,"n":9,"bearN":2,"gap":-13.742857142857142},{"offset":2,"n":8,"bearN":2,"gap":-27.733333333333334},{"offset":3,"n":8,"bearN":1,"gap":-63.214285714285715},{"offset":4,"n":8,"bearN":0,"gap":null},{"offset":5,"n":8,"bearN":0,"gap":null},{"offset":6,"n":8,"bearN":1,"gap":-7.128571428571423},{"offset":7,"n":8,"bearN":2,"gap":-54.21666666666667}]},{"strategy":"buy_the_dip","months":6,"bullN":54,"bearN":18,"bull":53.60740740740741,"bear":33.48888888888889,"gap":-20.11851851851852,"lo":-38.562229149386106,"hi":-1.6748078876509354,"p":0.09890430448701322,"significant":false,"lags":2,"schedules":[{"offset":0,"n":36,"bearN":8,"gap":-11.942857142857143},{"offset":1,"n":36,"bearN":10,"gap":-25.47230769230769}]},{"strategy":"buy_the_dip","months":12,"bullN":58,"bearN":13,"bull":55.43103448275862,"bear":46.084615384615375,"gap":-9.346419098143237,"lo":-36.744241621050946,"hi":18.05140342476447,"p":0.6396024321488596,"significant":false,"lags":3,"schedules":[{"offset":0,"n":24,"bearN":6,"gap":-7.69444444444445},{"offset":1,"n":24,"bearN":3,"gap":-13.476190476190474},{"offset":2,"n":23,"bearN":4,"gap":-8.611842105263158}]},{"strategy":"buy_the_dip","months":36,"bullN":56,"bearN":10,"bull":70.05178571428571,"bear":54.6,"gap":-15.451785714285704,"lo":-46.238404183826056,"hi":15.334832755254647,"p":0.6396024321488596,"significant":false,"lags":8,"schedules":[{"offset":0,"n":9,"bearN":2,"gap":-33.98571428571429},{"offset":1,"n":9,"bearN":2,"gap":-5.571428571428569},{"offset":2,"n":8,"bearN":2,"gap":17.28333333333334},{"offset":3,"n":8,"bearN":1,"gap":33.6857142857143},{"offset":4,"n":8,"bearN":0,"gap":null},{"offset":5,"n":8,"bearN":0,"gap":null},{"offset":6,"n":8,"bearN":1,"gap":-0.014285714285719564},{"offset":7,"n":8,"bearN":2,"gap":-88.75}]}]</script>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const data = JSON.parse(el('results').textContent);
+  const strategies = {
+    low_volatility: ['Low volatility', '#2e6b3f', '#eff5ee', '#cce3d3'],
+    momentum: ['Momentum', '#b94e27', '#fcf1ea', '#f2d1c1'],
+    buy_the_dip: ['Buy the dip', '#465f96', '#edf2fa', '#d1ddee']
+  };
+  const point = value => (value + 100) / 2;
+  const signed = x => Math.abs(x) < .05 ? '≈0' : (x > 0 ? '+' : '−') + Math.abs(x).toFixed(1);
+  const pValue = x => x < .001 ? '<0.001' : x.toFixed(3);
+  const valid = r => r.schedules.filter(s => s.gap !== null);
+  const limits = r => {
+    const gaps = valid(r).map(s => s.gap);
+    return [Math.min(...gaps),Math.max(...gaps)];
+  };
+  const marks = [0,25,50,75,100].map(n =>
+    '<b class="'+ (n===50?'middle':'') +'" style="left:'+n+'%"></b>').join('');
+  let separate = false, active = 1, buttons = [];
+  const change = (r) => {
+    const [label] = strategies[r.strategy];
+    el('label').textContent = label + ' · ' + r.months + ' months';
+    if (!separate) {
+      el('numbers').innerHTML =
+        '<span>Bull <b>'+r.bull.toFixed(1)+'%</b> ('+r.bullN+' windows)</span>'+
+        '<span>Bear <b>'+r.bear.toFixed(1)+'%</b> ('+r.bearN+' windows)</span>'+
+        '<span>95% interval <b>'+signed(r.lo)+' to '+signed(r.hi)+'</b> points</span>';
+    } else {
+      const count = valid(r).length, n = r.schedules.length, spacing = n*5;
+      const bears = r.schedules.map(s=>s.bearN);
+      el('numbers').innerHTML =
+        '<span>Starts every <b>'+spacing+' months</b></span>'+
+        '<span><b>'+count+' of '+n+'</b> schedules usable</span>'+
+        '<span><b>'+Math.min(...bears)+' to '+Math.max(...bears)+'</b> bear windows per schedule</span>';
+    }
+  };
+  function select(i) {
+    active = i;
+    buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+    change(data[i]);
+  }
+  // Separate nearby points vertically only when they would collide at the current width.
+  function spaceDots() {
+    if (!separate) return;
+    for (const button of buttons) {
+      const dots=Array.from(button.querySelectorAll('.sample'));
+      const width=button.querySelector('.track').clientWidth;
+      const diameter=dots[0].getBoundingClientRect().width;
+      const xs=dots.map(dot=>parseFloat(dot.style.left)*width/100);
+      const offsets=[];
+      dots.forEach((dot,j)=>{
+        const dy=[0,-diameter,diameter,-1.6*diameter,1.6*diameter].find(d=>
+          xs.slice(0,j).every((x,k)=>Math.hypot(xs[j]-x,d-offsets[k])>=diameter+.1)
+        ) || 0;
+        dot.style.top='calc(50% + '+dy+'px)';
+        offsets.push(dy);
+      });
+    }
+  }
+  window.addEventListener('resize',spaceDots);
+  function makeRow(r,i) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'columns row';
+    button.dataset.i = i;
+    const [lo,hi] = separate ? limits(r) : [r.lo,r.hi];
+    let ink = '<span class="interval'+(separate?' span':'')+'" style="left:'+point(lo)+'%;width:'+(hi-lo)/2+'%"></span>';
+    let desc = strategies[r.strategy][0]+', '+r.months+' months. ';
+    if (!separate) {
+      ink += '<span class="dot'+(r.significant?'':' empty')+'" style="left:'+point(r.gap)+'%"></span>';
+      desc += 'Bear minus bull '+signed(r.gap)+' percentage points. Individual 95% interval '+signed(lo)+' to '+signed(hi)+'. Holm p '+pValue(r.p)+'. '+(r.significant?'Significant.':'Inconclusive.');
+    } else {
+      const points = valid(r).map(s=>s.gap).sort((a,b)=>a-b);
+      points.forEach(x=>{
+        ink += '<span class="dot sample" style="left:'+point(x)+'%"></span>';
+      });
+      desc += 'Across '+points.length+' usable schedules the gaps are '+points.map(signed).join(', ')+' percentage points.';
+    }
+    button.setAttribute('aria-label',desc);
+    function textSpan(cls,val) {
+      const span=document.createElement('span');
+      span.className=cls;
+      span.textContent=val;
+      button.appendChild(span);
+    }
+    textSpan('time',r.months);
+    const track=document.createElement('span');
+    track.className='track';
+    track.setAttribute('aria-hidden','true');
+    track.innerHTML=marks+ink;
+    button.appendChild(track);
+    textSpan('gap',signed(separate?lo:r.gap));
+    textSpan('prob'+(!separate && r.significant?' hit':''),separate?signed(hi):pValue(r.p));
+    button.addEventListener('mouseenter',()=>select(i));
+    button.addEventListener('focus',()=>select(i));
+    button.addEventListener('click',()=>select(i));
+    button.addEventListener('keydown',e=>{
+      let target;
+      if (e.key==='ArrowUp') target=(i+buttons.length-1)%buttons.length;
+      if (e.key==='ArrowDown') target=(i+1)%buttons.length;
+      if (e.key==='Home') target=0;
+      if (e.key==='End') target=buttons.length-1;
+      if (target!==undefined) {e.preventDefault();buttons[target].focus();}
+    });
+    buttons.push(button);
+    return button;
+  }
+  function draw(mode) {
+    separate=mode;
+    el('all').setAttribute('aria-pressed',String(!mode));
+    el('separate').setAttribute('aria-pressed',String(mode));
+    el('gap').textContent=mode?'Min':'Gap';
+    el('prob').textContent=mode?'Max':'Holm p';
+    el('key').innerHTML=mode?'<span><i></i> One start schedule</span>':
+      '<span><i></i> Significant</span><span><i class="open"></i> Inconclusive</span>';
+    el('note').innerHTML=mode
+      ? 'Each schedule starts on a different date and skips enough purchases to avoid overlap. Lines show the range of gaps for schedules with both bull and bear windows.'
+      : 'Lines show individual 95% confidence intervals. <strong>Filled dots</strong> mark gaps with a Holm-adjusted p-value ≤ 0.05.';
+    const graph=el('graph');
+    graph.replaceChildren();
+    buttons=[];
+    Object.entries(strategies).forEach(([strategy,[label,color,tint,halo]])=>{
+      const group=document.createElement('div');
+      group.className='block';
+      group.style.setProperty('--color',color);
+      group.style.setProperty('--tint',tint);
+      group.style.setProperty('--halo',halo);
+      const name=document.createElement('h2');
+      name.textContent=label;
+      group.appendChild(name);
+      const list=document.createElement('div');
+      list.className='list';
+      data.forEach((r,i)=>{if(r.strategy===strategy)list.appendChild(makeRow(r,i));});
+      group.appendChild(list);
+      graph.appendChild(group);
+    });
+    spaceDots();
+    select(active);
+  }
+  el('all').addEventListener('click',()=>draw(false));
+  el('separate').addEventListener('click',()=>draw(true));
+  draw(false);
+})();
+</script>
+</body>
+</html>

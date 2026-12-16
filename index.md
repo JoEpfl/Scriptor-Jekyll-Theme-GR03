@@ -182,7 +182,28 @@ Also here, it seems that the 2 other strategies do not really do better than mon
 
 Let us now look at the graph above. The $\rho$ value is the spearman correlation. As disscussed previously, the low-volatilty strategy is negatively corellated with the market. Interstingly, it seems that the buy-the-dip strategy is either doing very good or very bad, few points are in the middle. This suggests that it is a risky strategy, and not very reliable in this simulation.
 
-## Is it statiscally significant ?
+## Is it statistically significant ?
+
+A thousand monkeys help us measure how well a rule did on one purchase date. They can't give us a thousand different versions of 2008. We picked new portfolios every five months, so consecutive 12-month windows share seven months of market history. One crash can affect several results.
+
+For each rule and holding period, we compared the average share of monkeys beaten on total return in bear and bull markets. We used Newey–West standard errors to account for overlapping windows and Holm's correction for testing nine differences at once. Four of the nine differences were statistically significant at the 5% level.
+<iframe
+  src="{{ '/assets/figures/bull_bear_significance.html' | relative_url }}"
+  title="Differences in the share of monkeys beaten in bear and bull markets, by rule and holding period"
+  width="100%"
+  height="620"
+  style="border:none; display:block;"
+  loading="lazy">
+</iframe>
+Low volatility ranked significantly higher in bear markets at all three horizons. Over 12 months, it beat 87.5% of the monkeys on average when the market fell, compared with 26.1% when it rose. That's a gap of 61.4 percentage points.
+
+Does the gap survive if we remove the overlap? Switch to Non-overlapping windows. By keeping every third purchase date, we spaced our 12-month portfolios 15 months apart. Across the three possible starting dates, the gap for low volatility ranged from 49.0 to 70.3 points.
+
+Momentum ranked lower in bear markets. Only the 36-month gap of −36.0 points was significant in our main test. At 6 and 12 months, both adjusted p-values were 0.056, just above 0.05. Those two results were sensitive to how many neighbouring windows we included in the uncertainty estimate.
+
+For buy the dip, the average rank was lower in bear markets at all three horizons, but none of the differences was statistically significant.
+
+How far can we generalise the 36-month results? All ten bear windows overlapped either 2002 or 2008. Once we set those years aside, we had no falling 36-month windows left to compare.
 
 ## How do the portfolios do in specific crisis ?
 
