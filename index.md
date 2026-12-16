@@ -136,19 +136,56 @@ As shown on the graph, there are much more bull (upward) holding periods.
 
 {% include plotly.html file="bull_bear_raincloud_horizontal.html" height=570 title="Total return ranks in bull and bear markets" %}
 
+From the graph above, we can see that during bear periods, the low-volatility strategy outperforms all the others.
+
 {% include plotly.html file="bull_bear.html" height=570 title="Mean return ranks in rising and falling markets" %}
+
+Looking at the graph above, some interesting results arise. First of all, buy-the-dip strategy and momentum strategy work better in bull market, regardless of the holding period. When grouping them by strategy, the buy-the-dip performs better when the holding period increases, which is the exact opposite of the momentum porfolio. This can be explained by the fact that buy-the-dip relies on the fact that the assets will rise again, which can take some time and so since the market is globally rising, the more time we hold onto the assets, the more chances we have that it will rise. 
+On the contrary, momentum is based on currently well performing stocks, which the longer you hold, the bigger the risk is that those stocks perform as good as at the beginning.
+
+Now, we see that low-volatility strategy actually performs much better in bear markets, and the difference between a bull market and bear market is big. This strategy, in a bear market, is actually the only case where, regardless of the holding time, the strategy substantially outperforms the monkeys. From this, we can see that the when the market is not doing well, having a defensive strategy is better than random picking. 
+
+Lastly, it seems that the momentum strategy is quite bad compared to random picking, as in no scenario except one (and barely) is it doing better than the monkeys.
 
 {% include plotly.html file="sharpe.html" height=570 title="Mean Sharpe ranks in rising and falling markets" %}
 
+Let us now look at the sharpe ratio metrics instead of the return. The Sharpe ratio, intuitively, measures how much excess return an investment generates per unit of risk taken. So by looking at the plot and grouping by strategies, we clearly see that the low-volatility strategy is outpoerforms the monkeys as well as the other strategies, and it still performs better when the market is falling over the period (bear period). This tells us that when accounting for the risk taken, monkey's portfolios are worse than the ones made with the low-volatility strategy.
+Also here, it seems that the 2 other strategies do not really do better than monkeys.
+
 {% include plotly.html file="market_scatter.html" height=570 title="Market return and strategy ranking" %}
 
-### How do the portfolios do in specific crisis ?
+Let us now look at the graph above. The $\rho$ value is the spearman correlation. As disscussed previously, the low-volatilty strategy is negatively corellated with the market. Interstingly, it seems that the buy-the-dip strategy is either doing very good or very bad, few points are in the middle. This suggests that it is a risky strategy, and not very reliable in this simulation.
 
-First of all, real-life events can cause the market to move strongly in one direction for a prolonged period. During these periods, the choice of strategy can make a substantial difference to performance. We can therefore look for windows in which our monkeys are clearly beaten by one strategy while outperforming another. 
+## Is it statistically significant ?
 
-One of the clearest examples in our data concerns investment windows overlapping the 2008 market crash. In these windows, our momentum strategy was beaten by almost all the monkeys on average. One possible explanation is that this strategy selects assets based on their strong past performance, leaving it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
+A thousand monkeys help us measure how well a rule did on one purchase date. They can't give us a thousand different versions of 2008. We picked new portfolios every five months, so consecutive 12-month windows share seven months of market history. One crash can affect several results.
 
-On the other hand, low volatility performed very well relative to the monkeys. This is consistent with a more defensive portfolio whose assets may have suffered smaller losses during the crash. But strong relative performance does not necessarily mean that the portfolio made a profit.
+For each rule and holding period, we compared the average share of monkeys beaten on total return in bear and bull markets. We used Newey–West standard errors to account for overlapping windows and Holm's correction for testing nine differences at once. Four of the nine differences were statistically significant at the 5% level.
+<iframe
+  src="{{ '/assets/figures/bull_bear_significance.html' | relative_url }}"
+  title="Differences in the share of monkeys beaten in bear and bull markets, by rule and holding period"
+  width="100%"
+  height="620"
+  style="border:none; display:block;"
+  loading="lazy">
+</iframe>
+Low volatility ranked significantly higher in bear markets at all three horizons. Over 12 months, it beat 87.5% of the monkeys on average when the market fell, compared with 26.1% when it rose. That's a gap of 61.4 percentage points.
+
+Does the gap survive if we remove the overlap? Switch to Non-overlapping windows. By keeping every third purchase date, we spaced our 12-month portfolios 15 months apart. Across the three possible starting dates, the gap for low volatility ranged from 49.0 to 70.3 points.
+
+Momentum ranked lower in bear markets. Only the 36-month gap of −36.0 points was significant in our main test. At 6 and 12 months, both adjusted p-values were 0.056, just above 0.05. Those two results were sensitive to how many neighbouring windows we included in the uncertainty estimate.
+
+For buy the dip, the average rank was lower in bear markets at all three horizons, but none of the differences was statistically significant.
+
+How far can we generalise the 36-month results? All ten bear windows overlapped either 2002 or 2008. Once we set those years aside, we had no falling 36-month windows left to compare.
+
+## How did the portfolios react to the 2008 market crash ?
+
+Of those ten 36-month bear windows, six overlapped 2008. In those six, momentum beat just 5.4% of the monkeys on average, while low volatility beat 94.1%.
+
+Why did momentum struggle so much? One possible explanation is that since this strategy selects assets based on their strong past performance, it leaves it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
+
+Low volatility's stronger showing is consistent with a more defensive portfolio whose assets may have suffered smaller losses during the crash. But strong relative performance does not necessarily mean that the portfolio made a profit.
 
 This suggest that the competitiveness of random selection is sensitive to the investment window but also the strategy it is compared with.
 
