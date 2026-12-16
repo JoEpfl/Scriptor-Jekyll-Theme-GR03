@@ -144,6 +144,8 @@ As shown on the graph, there are much more bull (upward) holding periods.
   loading="lazy">
 </iframe>
 
+From the graph above, we can see that during bear periods, the low-volatility strategy outperforms all the others.
+
 <iframe
   src="{{ '/assets/figures/bull_bear.html' | relative_url }}"
   width="100%"
@@ -151,6 +153,13 @@ As shown on the graph, there are much more bull (upward) holding periods.
   style="border:none;"
   loading="lazy">
 </iframe>
+
+Looking at the graph above, some interesting results arise. First of all, buy-the-dip strategy and momentum strategy work better in bull market, regardless of the holding period. When grouping them by strategy, the buy-the-dip performs better when the holding period increases, which is the exact opposite of the momentum porfolio. This can be explained by the fact that buy-the-dip relies on the fact that the assets will rise again, which can take some time and so since the market is globally rising, the more time we hold onto the assets, the more chances we have that it will rise. 
+On the contrary, momentum is based on currently well performing stocks, which the longer you hold, the bigger the risk is that those stocks perform as good as at the beginning.
+
+Now, we see that low-volatility strategy actually performs much better in bear markets, and the difference between a bull market and bear market is big. This strategy, in a bear market, is actually the only case where, regardless of the holding time, the strategy substantially outperforms the monkeys. From this, we can see that the when the market is not doing well, having a defensive strategy is better than random picking. 
+
+Lastly, it seems that the momentum strategy is quite bad compared to random picking, as in no scenario except one (and barely) is it doing better than the monkeys.
 
 <iframe
   src="{{ '/assets/figures/sharpe.html' | relative_url }}"
@@ -160,6 +169,9 @@ As shown on the graph, there are much more bull (upward) holding periods.
   loading="lazy">
 </iframe>
 
+Let us now look at the sharpe ratio metrics instead of the return. The Sharpe ratio, intuitively, measures how much excess return an investment generates per unit of risk taken. So by looking at the plot and grouping by strategies, we clearly see that the low-volatility strategy is outpoerforms the monkeys as well as the other strategies, and it still performs better when the market is falling over the period (bear period). This tells us that when accounting for the risk taken, monkey's portfolios are worse than the ones made with the low-volatility strategy.
+Also here, it seems that the 2 other strategies do not really do better than monkeys.
+
 <iframe
   src="{{ '/assets/figures/market_scatter.html' | relative_url }}"
   width="100%"
@@ -167,6 +179,10 @@ As shown on the graph, there are much more bull (upward) holding periods.
   style="border:none;"
   loading="lazy">
 </iframe>
+
+Let us now look at the graph above. The $\rho$ value is the spearman correlation. As disscussed previously, the low-volatilty strategy is negatively corellated with the market. Interstingly, it seems that the buy-the-dip strategy is either doing very good or very bad, few points are in the middle. This suggests that it is a risky strategy, and not very reliable in this simulation.
+
+## Is it statiscally significant ?
 
 ## How do the portfolios do in specific crisis ?
 
