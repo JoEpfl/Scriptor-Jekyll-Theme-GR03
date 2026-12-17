@@ -138,7 +138,7 @@ The following plot shows us how often each strategy beats 90% of the monkeys, co
 ### What does  the market look like ?
 As we can see on the plot below, the market has a general upward trend, with more bull (rising) periods than bear (falling) periods. 
 
-{% include plotly.html file="market.html" height=500 title="US market growth over the simulation period" %}
+{% include plotly.html file="market.html" height=420 title="How did the US market change?" caption="The index starts at 100. Hover over the line to see the market level on a trading day." %}
 
 We computed, for each  date on which we pick a portfolio, if the holding period results in a bull period or a bear period (showed in the table below).
 As shown on the graph, there are much more bull (upward) holding periods.
@@ -151,11 +151,11 @@ As shown on the graph, there are much more bull (upward) holding periods.
 
 ### So, does the market animal changes the affinity between monkey and humans ?
 
-{% include plotly.html file="bull_bear_raincloud_horizontal.html" height=570 title="Total return ranks in bull and bear markets" %}
+{% include plotly.html file="bull_bear_raincloud_horizontal.html" height=572 title="How often did each rule beat the monkeys?" caption="Each dot represents one purchase date. A rank of 75% means the rule beat three quarters of the random portfolios. Use the menu to change the holding period." %}
 
 From the graph above, we can see that during bear periods, the low-volatility strategy outperforms all the others.
 
-{% include plotly.html file="bull_bear.html" height=570 title="Mean return ranks in rising and falling markets" %}
+{% include plotly.html file="bull_bear.html" height=630 title="Which rules gained ground in bear markets?" caption="Read across each row to compare bull and bear markets. Choose By strategy to see how each rule performed over 6, 12 and 36 months." %}
 
 Looking at the graph above, some interesting results arise. First of all, buy-the-dip strategy and momentum strategy work better in bull market, regardless of the holding period. When grouping them by strategy, the buy-the-dip performs better when the holding period increases, which is the exact opposite of the momentum porfolio. This can be explained by the fact that buy-the-dip relies on the fact that the assets will rise again, which can take some time and so since the market is globally rising, the more time we hold onto the assets, the more chances we have that it will rise. 
 On the contrary, momentum is based on currently well performing stocks, which the longer you hold, the bigger the risk is that those stocks perform as good as at the beginning.
@@ -169,7 +169,7 @@ Lastly, it seems that the momentum strategy is quite bad compared to random pick
 Let us now look at the sharpe ratio metrics instead of the return. The Sharpe ratio, intuitively, measures how much excess return an investment generates per unit of risk taken. So by looking at the plot and grouping by strategies, we clearly see that the low-volatility strategy is outpoerforms the monkeys as well as the other strategies, and it still performs better when the market is falling over the period (bear period). This tells us that when accounting for the risk taken, monkey's portfolios are worse than the ones made with the low-volatility strategy.
 Also here, it seems that the 2 other strategies do not really do better than monkeys.
 
-{% include plotly.html file="market_scatter.html" height=570 title="Market return and strategy ranking" %}
+{% include plotly.html file="market_scatter.html" height=520 title="How closely did each rule’s rank track the market?" caption="Each point pairs the market return with the share of monkeys beaten over the same period. Select a single rule for a closer look." %}
 
 Let us now look at the graph above. The $\rho$ value is the spearman correlation. As disscussed previously, the low-volatilty strategy is negatively corellated with the market. Interstingly, it seems that the buy-the-dip strategy is either doing very good or very bad, few points are in the middle. This suggests that it is a risky strategy, and not very reliable in this simulation.
 
