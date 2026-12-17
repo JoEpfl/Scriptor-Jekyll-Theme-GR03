@@ -3,96 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Do the rules rank higher in bull or bear markets?</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<title>Do the rules rank differently in bear markets?</title>
 <style>
 :root {
-  --forest:#233b2b; --text:#435747; --muted:#5e6d60; --soft:#f4f6f0;
-  --grid:#dfe6da; --darkline:#8a9986; --paper:#fff;
-  --label:clamp(115px,17%,170px); --duration:58px; --num:64px; --p:70px;
-  --type:Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --paper:#111712; --ground:#0a0e0b; --grid:#2a382e; --axis:#3a4a3e;
+  --text:#e7ede4; --muted:#a9b9ab; --zero:#66776a; --gold:#F0E442;
+  --label:clamp(120px,17%,180px); --duration:58px; --num:68px; --p:78px;
+  --type:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
   font:14px/1.4 var(--type); color:var(--text); background:transparent;
   font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
 }
 * {box-sizing:border-box}
-html,body {margin:0; height:100%}
+html,body {margin:0; height:100%; background:var(--paper)}
 figure {
-  max-width:1150px; width:100%; margin:0 auto; padding:20px 22px 14px;
-  height:min(100vh,715px); min-height:520px; background:var(--paper);
-  border:1px solid var(--grid); border-radius:12px; display:flex; flex-direction:column;
+  max-width:1150px; width:100%; margin:0 auto; padding:16px 20px 12px;
+  height:min(100vh,715px); background:var(--paper);
+  display:flex; flex-direction:column;
 }
 h1,h2,p,figcaption {margin:0}
-h1 {font:400 24px/1.22 "Noto Serif",Georgia,"Times New Roman",serif; color:var(--forest)}
-header p {font-size:13.5px; line-height:1.45; margin-top:4px}
+h1 {font:400 19px/1.25 var(--type); color:var(--text)}
+header p {color:var(--muted); font-size:13.5px; line-height:1.45; margin-top:4px}
 button {font:inherit; font-variant-numeric:inherit; color:inherit; background:none; cursor:pointer; padding:0; border:0; -webkit-tap-highlight-color:transparent}
-button:focus-visible {outline:2px solid #985029; outline-offset:1px; z-index:5}
+button:focus-visible {outline:2px solid var(--gold); outline-offset:-2px; z-index:5}
 .bar,.switch,.key,.key span {display:flex; align-items:center}
-.bar {justify-content:space-between; margin:14px 0 11px; gap:8px}
-.switch {background:var(--soft); padding:3px; gap:2px; border:1px solid var(--grid); border-radius:8px}
-.switch button {padding:7px 13px; font-size:13px; border-radius:5px; white-space:nowrap; min-height:32px}
-.switch button:hover {background:#e5ebdf}
-.switch button[aria-pressed=true] {background:var(--forest); color:white}
-.key {font-size:12px; color:var(--text); gap:14px}
+.bar {justify-content:space-between; margin:13px 0 10px; gap:8px}
+.switch {gap:3px}
+.switch button {padding:7px 12px; font-size:13px; border:1px solid var(--axis); background:var(--ground); border-radius:4px; white-space:nowrap; min-height:32px}
+.switch button:hover {background:var(--grid)}
+.switch button[aria-pressed=true] {background:var(--axis); border-color:var(--gold)}
+.key {font-size:12.5px; color:var(--muted); gap:14px}
 .key span {gap:6px}
-.key i {display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--forest); border:1.8px solid var(--forest)}
-.key .open {background:white}
+.key i {display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--text); border:1.8px solid var(--text)}
+.key .open {background:transparent}
 .block,.head,.scale {display:grid; grid-template-columns:var(--label) minmax(0,1fr); align-items:stretch}
 .columns {display:grid; grid-template-columns:var(--duration) minmax(0,1fr) var(--num) var(--p); align-items:center}
-.head {font-size:12px; color:var(--muted); font-weight:600; padding:4px 0 7px; border-bottom:1px solid var(--grid)}
+.head {font-size:12px; color:var(--muted); font-weight:700; padding:4px 0 7px; border-bottom:1px solid var(--grid)}
 .head .rule {padding-left:5px; align-self:center}
 .time {text-align:center}
-.direction {display:flex; justify-content:space-between; color:var(--text); font-size:12px; gap:5px}
+figure.separate .row .prob {color:var(--text);font-weight:700}
+.direction {display:flex; justify-content:space-between; padding-inline:7px 3px; color:var(--muted); font-size:12px; gap:5px}
 .direction .brief {display:none}
 .gap,.prob {text-align:right; padding-right:5px}
 .graph {flex:1; min-height:200px; display:grid; grid-template-rows:repeat(3,minmax(0,1fr))}
 .block + .block {border-top:1px solid var(--grid)}
-h2 {display:flex; align-items:center; font-size:14px; line-height:1.15; font-weight:600; color:var(--color); padding:0 0 0 5px}
+h2 {display:flex; align-items:center; font-size:14px; line-height:1.15; font-weight:700; color:var(--text); padding:0 2px 0 5px; gap:8px}
+h2::before {content:""; display:block; flex:0 0 4px; height:1.25em; background:var(--color); border-radius:1px}
 .list {display:grid; grid-template-rows:repeat(3,minmax(0,1fr))}
 .row {width:100%; text-align:left; font-size:13.5px; position:relative; border-radius:4px; min-height:0}
 .row .time {color:var(--text)}
 .row[aria-pressed=true] {background:var(--tint)}
 .row:hover {background:var(--tint)}
-.row[aria-pressed=true] .time {font-weight:700; color:var(--color)}
-.row .gap {color:var(--color); font-weight:600}
+.row[aria-pressed=true] .time {font-weight:700; color:var(--text)}
+.row .gap {color:var(--text); font-weight:700}
 .row .prob {font-size:13px; color:var(--muted)}
-.row .hit {font-weight:700; color:var(--forest)}
+.row .hit {font-weight:700; color:var(--gold)}
 .track {height:100%; position:relative; display:block}
 .track b {position:absolute; inset-block:0; width:1px; background:var(--grid); pointer-events:none}
-.track b.middle {background:none; border-left:1px dashed var(--darkline)}
-.interval {position:absolute; top:50%; transform:translateY(-50%); height:2px; background:var(--color); border-radius:1px}
-.dot {position:absolute; width:11px; height:11px; border-radius:50%; top:50%; background:var(--color); border:1.9px solid var(--color); box-shadow:0 0 0 1px white; transform:translate(-50%,-50%)}
-.dot.empty {background:white}
-.row[aria-pressed=true] .dot:not(.sample) {width:13px; height:13px; box-shadow:0 0 0 1px white,0 0 0 4px var(--halo)}
-.interval.span {opacity:.36; height:1.5px}
+.track b.middle {background:none; border-left:1px dashed var(--zero)}
+.interval {position:absolute; top:50%; transform:translateY(-50%); height:3px; background:var(--color); border-radius:1px}
+.dot {position:absolute; width:11px; height:11px; border-radius:50%; top:50%; background:var(--color); border:2px solid var(--color); box-shadow:0 0 0 1px var(--paper); transform:translate(-50%,-50%)}
+.dot.empty {background:var(--paper)}
+.row[aria-pressed=true] .dot:not(.sample) {width:13px; height:13px; box-shadow:0 0 0 1px var(--paper),0 0 0 4px var(--halo)}
+.interval.span {opacity:.55; height:1.5px}
 .dot.sample {width:8px; height:8px; border-width:0}
 .scale {border-top:1px solid var(--grid); height:28px}
 .scale .columns {grid-column:2}
 .ticks {grid-column:2; height:100%; position:relative; color:var(--muted); font-size:11.5px}
 .ticks span {position:absolute; top:4px; transform:translateX(-50%)}
-.readout {background:var(--soft); border-radius:7px; padding:10px 13px; font-size:13px; line-height:1.45}
+.readout {background:var(--ground); border:1px solid var(--grid); border-radius:5px; padding:9px 12px; font-size:13px; line-height:1.45; color:var(--muted)}
 .read-top {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 7px}
-.read-top strong {font-size:14px; color:var(--forest)}
+.read-top strong {font-size:14px; color:var(--text)}
 .hint {font-size:11.5px; color:var(--muted)}
 .numbers {display:flex; flex-wrap:wrap; column-gap:18px; margin-top:3px}
 .numbers span {white-space:nowrap}
-.numbers b {color:var(--forest); font-weight:600}
+.numbers b {color:var(--text); font-weight:700}
 figcaption {font-size:12px; color:var(--muted); line-height:1.4; margin-top:9px}
-figcaption strong {color:var(--text); font-weight:600}
+figcaption strong {color:var(--text); font-weight:700}
 header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
-@media(max-width:700px) {
-  :root {--label:103px; --duration:48px; --num:53px; --p:58px}
+@media(max-width:740px) {
+  :root {--label:112px; --duration:50px; --num:53px; --p:58px}
   figure {padding:15px 13px 12px}
-  h1 {font-size:22px}
+  h1 {font-size:19px}
   .switch button {font-size:12px; padding:6px 10px}
   .key {gap:11px}
-  .direction {font-size:11px}
+  .direction {font-size:11px; padding-inline:9px 3px;}
+  .direction .brief {display:inline}
+  .direction .full {display:none}
+  .numbers {font-size:12px}
   h2 {font-size:13px}
   .numbers {column-gap:12px}
 }
 @media(max-width:565px) {
   :root {--label:0px; --duration:43px; --num:49px; --p:55px}
-  figure {border-radius:9px; padding:13px 11px 11px}
-  h1 {font-size:21px}
+  figure {padding:13px 11px 11px}
+  h1 {font-size:18px}
   header p {font-size:12.5px}
   .bar {margin:10px 0 6px; gap:6px; align-items:flex-start; flex-direction:column}
   .switch {width:100%}
@@ -122,7 +128,7 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
 }
 @media(max-width:360px) {
   :root {--duration:37px; --p:50px; --num:44px}
-  h1 {font-size:19px}
+  h1 {font-size:17px}
   figure {padding:10px 8px}
   .switch button,.readout {font-size:11.5px}
   .time {font-size:11px}
@@ -146,6 +152,15 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
   h2 {padding-top:3px; font-size:12px; line-height:13px}
   .scale {height:21px}
 }
+@media(max-width:635px) and (min-width:566px) {
+  .key {gap:8px; font-size:11.5px}
+  .switch button {padding:6px 8px}
+}
+@media(max-width:360px) {
+  .numbers {font-size:11.5px}
+  .readout {padding:6px}
+  .direction {padding-inline:9px 2px}
+}
 @media print {
   figure{height:610px;border-color:white}
   .hint{display:none}
@@ -156,8 +171,8 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
 <body>
 <figure aria-labelledby="title" aria-describedby="note">
   <header>
-    <h1 id="title">When do the rules rank higher?</h1>
-    <p>Share of monkeys beaten on total return · Bear minus bull, in percentage points.</p>
+    <h1 id="title">Do the rules rank differently in bear markets?</h1>
+    <p>Mean rank in bear markets minus mean rank in bull markets, in percentage points</p>
   </header>
   <div class="bar">
     <div class="switch" role="group" aria-label="Choose a comparison">
@@ -184,7 +199,7 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
     </div></div>
   </div>
   <div class="readout" role="status" aria-live="polite" aria-atomic="true">
-    <div class="read-top"><strong id="label"></strong><span class="hint">Hover or select a row for details</span></div>
+    <div class="read-top"><strong id="label"></strong><span class="hint">Hover or tap a row for details</span></div>
     <div id="numbers" class="numbers"></div>
   </div>
   <figcaption id="note"></figcaption>
@@ -197,9 +212,9 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
   const el = id => document.getElementById(id);
   const data = JSON.parse(el('results').textContent);
   const strategies = {
-    low_volatility: ['Low volatility', '#2e6b3f', '#eff5ee', '#cce3d3'],
-    momentum: ['Momentum', '#b94e27', '#fcf1ea', '#f2d1c1'],
-    buy_the_dip: ['Buy the dip', '#465f96', '#edf2fa', '#d1ddee']
+    low_volatility: ['Low volatility', '#0072B2'],
+    momentum: ['Momentum', '#D55E00'],
+    buy_the_dip: ['Buy the dip', '#009E73']
   };
   const point = value => (value + 100) / 2;
   const signed = x => Math.abs(x) < .05 ? '≈0' : (x > 0 ? '+' : '−') + Math.abs(x).toFixed(1);
@@ -240,11 +255,12 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
     for (const button of buttons) {
       const dots=Array.from(button.querySelectorAll('.sample'));
       const width=button.querySelector('.track').clientWidth;
+      if (!dots.length) continue;
       const diameter=dots[0].getBoundingClientRect().width;
       const xs=dots.map(dot=>parseFloat(dot.style.left)*width/100);
       const offsets=[];
       dots.forEach((dot,j)=>{
-        const dy=[0,-diameter,diameter,-1.6*diameter,1.6*diameter].find(d=>
+        const dy=[0,-diameter-0.2,diameter+0.2,-1.6*diameter,1.6*diameter].find(d=>
           xs.slice(0,j).every((x,k)=>Math.hypot(xs[j]-x,d-offsets[k])>=diameter+.1)
         ) || 0;
         dot.style.top='calc(50% + '+dy+'px)';
@@ -253,6 +269,7 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
     }
   }
   window.addEventListener('resize',spaceDots);
+  if (document.fonts) document.fonts.ready.then(spaceDots);
   function makeRow(r,i) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -302,24 +319,25 @@ header,.bar,.head,.scale,.readout,figcaption {flex-shrink:0}
   }
   function draw(mode) {
     separate=mode;
+    document.querySelector('figure').classList.toggle('separate',mode);
     el('all').setAttribute('aria-pressed',String(!mode));
     el('separate').setAttribute('aria-pressed',String(mode));
     el('gap').textContent=mode?'Min':'Gap';
     el('prob').textContent=mode?'Max':'Holm p';
-    el('key').innerHTML=mode?'<span><i></i> One start schedule</span>':
+    el('key').innerHTML=mode?'<span><i></i> One starting schedule</span>':
       '<span><i></i> Significant</span><span><i class="open"></i> Inconclusive</span>';
     el('note').innerHTML=mode
-      ? 'Each schedule starts on a different date and skips enough purchases to avoid overlap. Lines show the range of gaps for schedules with both bull and bear windows.'
-      : 'Lines show individual 95% confidence intervals. <strong>Filled dots</strong> mark gaps with a Holm-adjusted p-value ≤ 0.05.';
+      ? 'Each dot represents a different starting schedule. Lines span the gaps for schedules with both bull and bear windows.'
+      : 'Lines show individual 95% confidence intervals. Filled dots mark Holm-adjusted p-values of 0.05 or less.';
     const graph=el('graph');
     graph.replaceChildren();
     buttons=[];
-    Object.entries(strategies).forEach(([strategy,[label,color,tint,halo]])=>{
+    Object.entries(strategies).forEach(([strategy,[label,color]])=>{
       const group=document.createElement('div');
       group.className='block';
       group.style.setProperty('--color',color);
-      group.style.setProperty('--tint',tint);
-      group.style.setProperty('--halo',halo);
+      group.style.setProperty('--tint',color+'22');
+      group.style.setProperty('--halo',color+'48');
       const name=document.createElement('h2');
       name.textContent=label;
       group.appendChild(name);
