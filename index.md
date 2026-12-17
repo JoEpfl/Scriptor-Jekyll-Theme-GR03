@@ -282,7 +282,7 @@ How much does this flatter How much does this flatter the returns of monkeys and
 
 ### The companies that vanished
 
-{% include plotly.html file="survivorship_firms.html" height=500 title="Going back in time, our data loses most of the market" source="results_RQ2_survivorship_bias.ipynb" section="6" %}
+{% include plotly.html file="survivorship_firms.html" height=500 title="Going back in time, our data loses most of the market" source="results_RQ3_survivorship_bias.ipynb" section="1" %}
 
 In 1990, French's data counts 5,357 US firms. Ours has only 905 stocks for that year: **at most 17% of the market**. The real market peaked at about 6,650 firms at the end of 1997, then lost half of them by 2020: the dot-com crash, the 2008 crisis, mergers and fewer new listings. None of the firms that disappeared along the way are in our data. Our count, on the other hand, grows steadily towards 2020, because survivors accumulate.
 
@@ -290,7 +290,7 @@ In 1990, French's data counts 5,357 US firms. Ours has only 905 stocks for that 
 
 Not all stocks are affected equally. Each month, we rank stocks into ten groups (deciles), either by their return over the past year or by how much their price moves (volatility), and compare the average return of each group in both datasets.
 
-{% include plotly.html file="survivorship_deciles.html" height=500 title="Survivors look richer than the market really was" source="results_RQ2_survivorship_bias.ipynb" section="6.2" %}
+{% include plotly.html file="survivorship_deciles.html" height=500 title="Survivors look richer than the market really was" source="results_RQ3_survivorship_bias.ipynb" section="1" %}
 
 The bias sits at the **extremes**. Among last year's losers, survivors earn 14.0% per year against 3.8% for all firms: **+10 points**. Among last year's winners, 25.8% against 15.3%: **+11 points**. In the middle deciles, the two datasets differ by only 0 to 2 points. This makes sense: the firms that crash and disappear are mostly found among the big losers, and many past stars later fall and vanish too.
 
@@ -298,13 +298,13 @@ Switch to volatility and the most volatile stocks show the largest gap of all (+
 
 ### The further back, the bigger the problem
 
-{% include plotly.html file="survivorship_start_year.html" height=510 title="The further back we start, the bigger the survivorship bias" source="results_RQ2_survivorship_bias.ipynb" section="6.3" %}
+{% include plotly.html file="survivorship_start_year.html" height=510 title="The further back we start, the bigger the survivorship bias" source="results_RQ3_survivorship_bias.ipynb" section="2" %}
 
 The filter "still listed in 2020" is harsh for 1990 and almost harmless for 2015. Start investing in 1990 and survivors inflate the returns of past losers and past winners by about 10 points per year until 2020. Start in 2010 and the gap falls to about 5 points for losers and 2 points for winners.
 
 ### Our rules shop exactly where the bias is
 
-{% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" source="results_RQ2_survivorship_bias.ipynb" section="6.5" %}
+{% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" source="results_RQ3_survivorship_bias.ipynb" section="5" %}
 
 Look at the first column. Momentum spends 83% of its time in the winners decile, buy-the-dip 89% in the losers decile, and low volatility 94% in the calmest decile. The monkeys spread evenly, about 10% in each decile. So momentum and buy-the-dip sit right where the bias is largest, while low volatility sits in the only decile where it is negative.
 
@@ -316,7 +316,7 @@ The numbers in each panel give the resulting bias per year. Held for 6 months, m
 
 We now remove from every portfolio, rules and monkeys alike, the extra return its stocks owe to survivorship, and rank each rule among the 1000 monkeys again.
 
-{% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" source="results_RQ2_survivorship_bias.ipynb" section="6.6" %}
+{% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" source="results_RQ3_survivorship_bias.ipynb" section="6" %}
 
 - **Buy-the-dip falls the most.** Held 6 months, it went from beating 61% of the monkeys to only 20%. Held 36 months, from 88% to 73%. That last result was the only one of Part 1 clearly above the median monkey (95% confidence interval: 68 to 98). Once corrected, the interval becomes 28 to 93: it could be luck.
 - **Momentum gets even worse**, beating only 17%, 4% and 6% of the monkeys (6, 12 and 36 months).
@@ -350,17 +350,17 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 
 **In short:** buy-the-dip looked like the best rule, but much of its edge came from buying the losers that happened to survive. Once the dead firms are taken into account, no rule clearly beats the monkeys.
 
-*To be written: the answer to Part 3.*
 
 ## Conclusion: so, can a monkey beat Wall Street?
 
-At first glance, some rules seemed to work: buy-the-dip and momentum beat most monkeys over short holds, while low volatility did not. Yet none of them landed clearly in the upper tail of what pure chance produces, the bar we set for real skill.
+At first glance, some rules seemed to work: buy-the-dip and momentum beat most monkeys over short holds, while low volatility did not. Yet none of them landed clearly in the upper tail of what pure chance produces, the bar we set for real skill. 
 
 Looking closer, success depended less on the rule than on the market it met. Low volatility turned out to be a bear-market strategy: over 12-month holds it beat 87.5% of the monkeys when the market fell, but only 26.1% when it rose. Momentum behaved the opposite way and collapsed in long downturns. But since our long bear markets come from just two crises, these patterns may say more about the dot-com crash and 2008 than about downturns in general.
 
 The results of the strategies got even worse we corrected for this survivorship bias. Buy-the-dip dropped from beating 61% of the monkeys to only 20% at 6 months, momentum fell to between 4% and 17%, and low volatility stayed near the middle of the pack. The only edge left, buy-the-dip over 36 months, has a confidence interval so wide that it could easily be luck.
 
-**So, can a monkey beat Wall Street?** Against these three rules, it at least holds its own. None of them clearly beats random picking once failed companies are included. What a rule really gives you is not skill but a bet on a certain kind of market: low volatility protects you in a crash, and momentum rides a rising market. The biggest lesson may be about the data rather than the strategies. A backtest can only be as honest as its dataset, and a dataset that forgets the companies that failed will always make investing look easier than it is.
+**So, can a monkey beat Wall Street?** Against these three rules, it at least holds its own. None of the three strategies clearly beats random picking once failed companies are included. What a rule really gives you is not skill but a bet on a certain kind of market: low volatility protects you in a crash, and momentum rides a rising market. The biggest lesson may be about the data rather than the strategies. A backtest can only be as honest as its dataset, and a dataset that forgets the companies that failed will always make investing look easier than it is.
+
 
 > **Plot (static): verdict heatmap**
 >
@@ -368,7 +368,5 @@ The results of the strategies got even worse we corrected for this survivorship 
 >
 > **Axes:** rows = rules, columns = questions (beats the monkeys? after risk? after the bias? in bull markets? in bear markets?). Blue = the rule beats the monkeys, red = it loses, intensity = by how much.
 
-
-*To be written: the take-home message.*
 
 *Curious about the methods? Everything (code, statistical tests, details) is in our [GitHub repository](https://github.com/epfl-ada/ada2026-ada-2026-project-group-93).*
