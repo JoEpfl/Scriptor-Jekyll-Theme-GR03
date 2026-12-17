@@ -66,21 +66,38 @@ So, are monkey better ? Let's find out.
 
 *To be written: what "beating the monkeys" means (the percentile of a rule among the 1000 monkeys) and what we expect by pure luck.*
 
-> **Plot (interactive): histogram with vertical lines**
->
-> **Shows:** where each rule lands among the 1000 monkeys on one purchase date.
->
-> **Axes:** x = return of each portfolio over the holding period, y = number of monkeys. Grey bars = monkeys, one coloured vertical line per rule.
->
-> **Interaction:** slider to change the purchase date, dropdown to change the holding period (6, 12, 36 months). The legend shows the percentile of each rule.
+### Histograms of monkeys with strategy results** 
+Hopes you are a indiana jones fans, there gonna be a lots of hats ! 
+#### On the total return
+As we can see on this plots, the total return of the monkeys follows a hat shape on most of time period, relatively Gaussian. 
+It's a great new ! It's show us the signature of pure luck in stock picking. Witch is the objective of the the portfolio of monkeys. 
 
-> **Plot (interactive): forest plot (dot + confidence interval)**
->
-> **Shows:** how often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives.
->
-> **Axes:** x = share of purchase dates where the rule beats 90% of the monkeys, y = rule (one dot per holding period). Dashed line at 10%.
->
-> **Interaction:** hover to see the exact value, the confidence interval and the binomial test p-value.
+
+We the only times we see a non hat curve is around crisis period, dot com bubble in 2000 and subprime in 2008. Buy the dip strategy also has very good results in those period. But keep head cool, were going to talk about it later... 
+
+
+{% include plotly.html file="hist_monkey_total_return.html" height=500 title="Total return of strategy and monkeys over periods" %}
+
+### On the sharp ratio
+
+The values are the luck distribution of risk-adjusted performance, meaning return per unit of volatility. A rule far to the right didn't just earn more, it earned more for the risk it took.
+
+
+Also the distribution is more wider with longer holding periods. Meaning the noise shrinks with larger holding periods. And the distribution is more symmetrical than the return as the sharp ratio average the mean return with standard deviation of returns.
+
+
+{% include plotly.html file="hist_monkey_sharp.html" height=500 title="Sharp of strategy and monkeys over periods" %}
+
+### How often strategy wins 
+The following plot shows us how often each strategy beats 90% of the monkeys, compared with the 10% that pure luck gives. The remarkable points are :
+- The 36-month intervals are very wide, so the data can't say much at that horizon.
+- Buy the dip is clearly a good strategy for now, but we will talk about his bias later. 
+- Momentum and low volatility works better with small holdings periods. 
+- Low volatility don't really beat the monkeys. 
+
+
+{% include plotly.html file="beat_rate_forest.html" height=500 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
+
 
 > **Plot (interactive): ECDF (cumulative distribution)**
 >
