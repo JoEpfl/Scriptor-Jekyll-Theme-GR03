@@ -76,7 +76,7 @@ It's a great new ! It's show us the signature of pure luck in stock picking. Wit
 We the only times we see a non hat curve is around crisis period, dot com bubble in 2000 and subprime in 2008. Buy the dip strategy also has very good results in those period. But keep head cool, were going to talk about it later... 
 
 
-{% include plotly.html file="hist_monkey_total_return.html" height=500 title="Total return of strategy and monkeys over periods" %}
+{% include plotly.html file="hist_monkey_total_return.html" height=560 title="Total return of strategy and monkeys over periods" %}
 
 ### On the sharp ratio
 
@@ -86,7 +86,7 @@ The values are the luck distribution of risk-adjusted performance, meaning retur
 Also the distribution is more wider with longer holding periods. Meaning the noise shrinks with larger holding periods. And the distribution is more symmetrical than the return as the sharp ratio average the mean return with standard deviation of returns.
 
 
-{% include plotly.html file="hist_monkey_sharp.html" height=500 title="Sharp of strategy and monkeys over periods" %}
+{% include plotly.html file="hist_monkey_sharp.html" height=560 title="Sharp of strategy and monkeys over periods" %}
 
 ### How often strategy wins 
 The following plot shows us how often each strategy beats 90% of the monkeys, compared with the 10% that pure luck gives. The remarkable points are :
@@ -96,7 +96,7 @@ The following plot shows us how often each strategy beats 90% of the monkeys, co
 - Low volatility don't really beat the monkeys. 
 
 
-{% include plotly.html file="beat_rate_forest.html" height=500 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
+{% include plotly.html file="beat_rate_forest.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
 
 
 > **Plot (interactive): ECDF (cumulative distribution)**
