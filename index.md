@@ -10,26 +10,31 @@ feature_image: images/Chimpanzee.png
 
 > "A blindfolded monkey throwing darts at a newspaper's financial pages could select a portfolio that would do just as well as one carefully selected by experts." <cite>Burton Malkiel, A Random Walk Down Wall Street (1973)</cite>
 
-## Introduction 
+## Introduction  
 
-Investment advice is full of simple rules: buy what has been rising, buy what is calm, buy what has just fallen. We put three of these rules against a thousand monkeys that pick stocks at random. A rule only shows skill if it ends up in the upper tail of what pure chance produces.
+Investment advice is full of simple rules: buy what has been rising, buy what is calm, buy what has just fallen. To test whether any of them actually work, we pit three such rules against a thousand monkeys picking stocks at random. A rule only shows real skill if it lands in the upper tail of what pure chance produces.
 
-*To be written: the three questions of the story (do the rules beat the monkeys, does survivorship bias change the answer, when do the rules win) and what the reader will discover.*
+Our analysis follows three questions:
 
-The first question is: Can simple stock-picking rules (momentum, low volatility, buy-the-dip) beat random portfolios ("monkeys") drawn from the same universe, and over which holding periods? 
-Multiple random portfolio have been drawn at a fixed date, as well as 3 portfolios with the 3 strategies, then were held for a fixed amount of time, and then compared.
-This was done at different picking dates, as well as different holding duration.
+1. **Can simple rules beat the monkeys?** We compare each strategy's performance with the full distribution of random portfolios.
+2. **When and why do they win or lose?** A strategy may beat chance in some market conditions and fall behind it in others, so we look at where each one's advantage comes from.
+3. **Is it all real?** Our dataset contains only stocks that survived, which can make some strategies look better than they are. We estimate how large this survivorship bias is and which strategy it inflates the most.
 
-The second question is: How much of what we observe is caused by survivorship bias in the dataset, and which strategy does it inflate most? 
+### Exploring the playground
+Monkeys and rules all shop in the same market: the Kaggle *Stock Market Dataset*, daily Yahoo Finance prices of the stocks and ETFs traded on NASDAQ, up to April 2020. We only use the stocks: 5,884 of them, some going back to 1962, about 24 million stock-days in total.
 
-The final reasearch question is how and when do the strategies outperfom the monkeys. Indeed, monkeys might win in some scenarios, while the strategies might outperfom the monkeys in other situations.
+Before the game starts, we cleaned the data. Missing or impossible prices and one-day spikes that vanish the next day were removed (0.12% of the rows). So were a few absurd daily returns, often from two different companies glued together under a reused ticker: "NET" jumps from $4.74 to $37,100 in a few days, because the old NET and Cloudflare share one price history. Left in, such jumps would be exactly what a momentum rule buys.
 
-## The game
+Although some prices go back to 1962, the dataset holds too few stocks before the 1980s to draw many different portfolios. To give both monkeys and the rules enough stocks to pick from, we decided to limit the dataset from 1990 on, so that the pool has at least about 550 stocks to choose from.
 
-*To be written: the dataset (daily prices of US stocks up to April 2020), how a monkey and a rule build a portfolio, and the holding periods we test.*
+One thing no cleaning can fix: 99.9% of the stocks in the dataset are still listed in April 2020. Firms that went bankrupt or disappeared are simply not there, so a monkey picking stocks in 1995 can only pick future survivors. We come back to this in "Is it all real?".
+
+
+### The game
 
 The monkey's process to construct a portfolio is very straight forward: On the given date, put all the stocks available on a wall, the throw a dart blindfolded on the wall, and pick the stock on which the dart landed. He repeats this until he picked enough stocks for his porfolio. 
 Of course, we do not possess a monkey, therefore this was done with a computer, which randomly draws a fixed number of stocks among the available ones. A picked stock cannot be picked again.
+
 
 For the financial professionals, they apply one of the following strategy:
 - The momentum strategy: Over the year preceeding the picking date, calculate and find the stocks with the highest return, and pick them.
