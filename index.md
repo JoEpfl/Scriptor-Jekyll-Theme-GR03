@@ -23,8 +23,6 @@ Our analysis follows three questions:
 ### Exploring the playground
 Monkeys and rules all shop in the same market: the Kaggle *Stock Market Dataset*, daily Yahoo Finance prices of the stocks and ETFs traded on NASDAQ, up to April 2020. We only use the stocks: 5,884 of them, some going back to 1962, about 24 million stock-days in total.
 
-Before the game starts, we cleaned the data. Missing or impossible prices and one-day spikes that vanish the next day were removed (0.12% of the rows). So were a few absurd daily returns, often from two different companies glued together under a reused ticker: "NET" jumps from $4.74 to $37,100 in a few days, because the old NET and Cloudflare share one price history. Left in, such jumps would be exactly what a momentum rule buys.
-
 Although some prices go back to 1962, the dataset holds too few stocks before the 1980s to draw many different portfolios. To give both monkeys and the rules enough stocks to pick from, we decided to limit the dataset from 1990 on, so that the pool has at least about 550 stocks to choose from.
 
 One thing no cleaning can fix: 99.9% of the stocks in the dataset are still listed in April 2020. Firms that went bankrupt or disappeared are simply not there, so a monkey picking stocks in 1995 can only pick future survivors. We come back to this in "Is it all real?".
@@ -339,6 +337,14 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 *To be written: the answer to Part 3.*
 
 ## Conclusion: so, can a monkey beat Wall Street?
+
+At first glance, some rules seemed to work: buy-the-dip and momentum beat most monkeys over short holds, while low volatility did not. Yet none of them landed clearly in the upper tail of what pure chance produces, the bar we set for real skill.
+
+Looking closer, success depended less on the rule than on the market it met. Low volatility turned out to be a bear-market strategy: over 12-month holds it beat 87.5% of the monkeys when the market fell, but only 26.1% when it rose. Momentum behaved the opposite way and collapsed in long downturns. But since our long bear markets come from just two crises, these patterns may say more about the dot-com crash and 2008 than about downturns in general.
+
+The results of the strategies got even worse we corrected for this survivorship bias. Buy-the-dip dropped from beating 61% of the monkeys to only 20% at 6 months, momentum fell to between 4% and 17%, and low volatility stayed near the middle of the pack. The only edge left, buy-the-dip over 36 months, has a confidence interval so wide that it could easily be luck.
+
+**So, can a monkey beat Wall Street?** Against these three rules, it at least holds its own. None of them clearly beats random picking once failed companies are included. What a rule really gives you is not skill but a bet on a certain kind of market: low volatility protects you in a crash, and momentum rides a rising market. The biggest lesson may be about the data rather than the strategies. A backtest can only be as honest as its dataset, and a dataset that forgets the companies that failed will always make investing look easier than it is.
 
 > **Plot (static): verdict heatmap**
 >
