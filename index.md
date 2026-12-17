@@ -209,72 +209,56 @@ The six-month view shows why the distinction between mean and median matters. In
 
 **So when did the rules win?** In rising markets, no rule had much of an edge over six months. Over three years, buy the dip pulled ahead. When the market fell, low volatility had the strongest results. The catch is that we only know which way the market went after the holding period ends. These patterns describe our sample, and the missing firms give us another reason to be cautious.
 
-## Is it statistically significant ?
+### Is it statistically significant?
 
-A thousand monkeys help us measure how well a rule did on one purchase date. They can't give us a thousand different versions of 2008. We picked new portfolios every five months, so consecutive 12-month windows share seven months of market history. One crash can affect several results.
+A thousand monkeys help us measure how well a rule did on one purchase date. They can’t give us a thousand different versions of 2008. We picked new portfolios every five months, so consecutive 12-month windows share about seven months of market history. One crash can affect several results.
 
-For each rule and holding period, we compared the average share of monkeys beaten on total return in bear and bull markets. We used Newey–West standard errors to account for overlapping windows and Holm's correction for testing nine differences at once. Four of the nine differences were statistically significant at the 5% level.
-<iframe
-  src="{{ '/assets/figures/bull_bear_significance.html' | relative_url }}"
-  title="Differences in the share of monkeys beaten in bear and bull markets, by rule and holding period"
-  width="100%"
-  height="620"
-  style="border:none; display:block;"
-  loading="lazy">
-</iframe>
-Low volatility ranked significantly higher in bear markets at all three horizons. Over 12 months, it beat 87.5% of the monkeys on average when the market fell, compared with 26.1% when it rose. That's a gap of 61.4 percentage points.
+We compared each rule’s average total return rank in bear and bull markets. A dot to the right of zero means the rule beat a larger share of the monkeys when the market fell. A dot to the left means it did better when the market rose.
 
-Does the gap survive if we remove the overlap? Switch to Non-overlapping windows. By keeping every third purchase date, we spaced our 12-month portfolios 15 months apart. Across the three possible starting dates, the gap for low volatility ranged from 49.0 to 70.3 points.
+{% include plotly.html file="bull_bear_significance.html" height=620 title="Differences in average rank between bear and bull markets" caption="Choose All windows and select a row to see both averages. The Holm p column accounts for all nine comparisons. Filled dots mark differences that pass the 5% threshold." %}
 
-Momentum ranked lower in bear markets. Only the 36-month gap of −36.0 points was significant in our main test. At 6 and 12 months, both adjusted p-values were 0.056, just above 0.05. Those two results were sensitive to how many neighbouring windows we included in the uncertainty estimate.
+**Four of the nine differences were statistically significant.** Low volatility ranked higher in bear markets at all three horizons. At 12 months, it beat **87.5%** of the monkeys on average when the market fell, compared with **26.1%** when it rose. That’s a gap of **61.4 percentage points**.
 
-For buy the dip, the average rank was lower in bear markets at all three horizons, but none of the differences was statistically significant.
+Does that gap survive if we remove the overlap? Switch to **Non-overlapping windows**. Keeping every third purchase spaces our 12-month portfolios 15 months apart. Depending on which of the first three purchases we start with, low volatility’s gap ranges from **+49.0 to +70.3 points**. The size changes, but the direction stays the same.
 
-How far can we generalise the 36-month results? All ten bear windows overlapped either 2002 or 2008. Once we set those years aside, we had no falling 36-month windows left to compare.
+**Momentum** ranked lower in bear markets. Only the 36-month gap of **−36.0 points** passed the test. At 6 and 12 months, both adjusted p-values were 0.056, just above 0.05. For **buy the dip**, none of the three gaps passed the test.
 
-## How did the portfolios react to the 2008 market crash ?
+<details class="behind" markdown="1">
+<summary><span class="behind-kind">Behind the maths</span> Why can a line miss zero while its dot stays hollow?</summary>
 
-Of those ten 36-month bear windows, six overlapped 2008. In those six, momentum beat just 5.4% of the monkeys on average, while low volatility beat 94.1%.
+Each line shows a 95% confidence interval for one comparison. We used Newey–West standard errors to account for the way results from nearby purchases can move together. We included up to 2, 3 and 8 previous purchase dates for the 6-, 12- and 36-month tests, respectively.
 
-Why did momentum struggle so much? One possible explanation is that since this strategy selects assets based on their strong past performance, it leaves it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
+With three rules and three holding periods, we have nine chances to flag a difference by accident. Holm’s correction accounts for all nine tests. For 12-month momentum, the p-value rose from 0.011 to 0.056 after adjustment, so the dot stays hollow. At 6 and 12 months, changing how many nearby purchases we included in the uncertainty estimate could move momentum across the 5% threshold.
 
-Low volatility's stronger showing is consistent with a more defensive portfolio whose assets may have suffered smaller losses during the crash. But strong relative performance does not necessarily mean that the portfolio made a profit.
+In the non-overlapping view, each dot shows the gap for one starting schedule with both bull and bear windows. The line spans the smallest and largest gaps across those schedules.
 
-This suggest that the competitiveness of random selection is sensitive to the investment window but also the strategy it is compared with.
+</details>
 
-{% include plotly.html file="momentum_low_volatility_timeline.html" height=600 %}
+How much of this pattern comes from just two downturns? All ten three-year bear windows included trading days in either 2002 or 2008. Once we set those years aside, we have no three-year bear windows left to compare. Let’s look at each crash separately.
 
-> **Plot (interactive): heatmap timeline**
->
-> **Shows:** when each rule beats the monkeys.
->
-> **Axes:** x = purchase date, y = rule (one row each). Colour = percentile among the monkeys (darker = beats more monkeys). Red bands = crashes, market line on top.
->
-> **Interaction:** hover a cell to see the date, the percentile and the market return.
+### What changed during the dot-com crash?
 
-> **Plot (interactive): scatter with trend line (one panel per rule)**
->
-> **Shows:** whether the direction of the market explains the result.
->
-> **Axes:** x = market return during the holding period, y = percentile of the rule among the monkeys. One dot per purchase date. A rising cloud = the rule wins when the market goes up.
->
-> **Interaction:** dropdown to choose the rule, hover to see the date. Spearman correlation shown on the plot.
+The shaded band marks purchases whose holding periods included at least one trading day of the crash, from **March 2000 to December 2002**. At **12 months**, the band includes both 1999 purchases. Switch to **6 months** and they drop out because we sold before the crash began.
 
-> **Plot (interactive): raincloud plot (half violin + dots)**
->
-> **Shows:** which rule wins in bull markets, bear markets and crises.
->
-> **Axes:** x = market regime (bull, bear, crisis), y = percentile among the monkeys. One half violin and one dot per purchase date for each rule.
->
-> **Interaction:** hover a dot to see the date.
+{% include plotly.html file="crisis_timeline_dotcom.html" height=520 title="Low volatility and momentum around the dot-com crash, 1999–2002" caption="Each point shows the share of monkeys beaten on total return. Hover over a purchase date to compare the rules. The dashed line marks 50%." %}
 
-> **Plot (interactive): animated line chart (small multiples)**
->
-> **Shows:** what happens to each rule during a crash.
->
-> **Axes:** x = months since the start of the crash, y = portfolio value. One panel per crash (dot-com, 2008, Covid), one line per rule, grey band = monkeys.
->
-> **Interaction:** play button to animate month by month, menu to choose the crash.
+**Five months were enough to reverse the ranking.** With **12 months** selected, look at **2 August 1999**. Momentum beat **95.8%** of the monkeys and low volatility beat just **7.3%**. At the next purchase, on **3 January 2000**, momentum beat **none** and low volatility beat **77.4%**.
+
+The market **rose 12.3%** over the year starting in August and **fell 14.2%** over the year starting in January. Both windows touched the crash, but only one ended with the market down.
+
+### How did the portfolios react to the 2008 market crash?
+
+This time we focus on **January to December 2008**. With **12 months** selected, follow the five shaded purchase dates. Three are in 2007 because those portfolios were still invested in 2008.
+
+{% include plotly.html file="crisis_timeline_2008.html" height=520 title="Low volatility and momentum around the financial crisis, 2005–2010" caption="Hover over a date to compare the two rules. At 36 months, even the portfolio bought in January 2005 was still invested on the first trading day of 2008." %}
+
+**Low volatility led on all five dates.** The market fell over each of those one-year windows. Low volatility beat **93.5%** of the monkeys on average, while momentum beat just **0.2%**. A rule can rank near the top simply by losing less than the monkeys.
+
+Look at the last shaded purchase and the first one after it. Over the year following **2 October 2008**, low volatility beat **98.6%** of the monkeys. Over the year following **2 March 2009**, it beat **none**. Momentum went from 0% to 1.5%. The two lines came together because low volatility lost its lead while momentum stayed near the bottom.
+
+At **36 months**, ten purchases in the chart overlap 2008. The market fell over the full three years in six of them. In those six, low volatility beat **94.1%** of the monkeys on average and momentum beat **5.4%**. These windows give us several views of the same crisis.
+
+Momentum buys past winners, which may struggle when market trends change sharply. Low volatility may have picked stocks that lost less ground. To check either explanation, we’d need to look at what the portfolios held. That brings us back to the monkeys’ dartboard. **Which companies were missing from it?**
 
 ## Part 3: Is it all real? Survivorship bias
 
