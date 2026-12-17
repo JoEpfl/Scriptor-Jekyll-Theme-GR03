@@ -52,7 +52,7 @@ For the financial professionals, they apply one of the following strategy:
 So, are monkey better ? Let's find out.
 Here is how many stocks the monkeys and the rules can pick from at each purchase date, after the liquidity and history filters.
 
-{% include plotly.html file="available_assets.html" height=560 title="Total return of strategy and monkeys over periods" %}
+{% include plotly.html file="available_assets.html" height=560 title="Number of available stocks over time" %}
 
 
 
