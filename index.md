@@ -98,22 +98,21 @@ The following plot shows us how often each strategy beats 90% of the monkeys, co
 
 {% include plotly.html file="beat_rate_forest.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
 
+### Skill or luck ? 
 
-> **Plot (interactive): ECDF (cumulative distribution)**
->
-> **Shows:** whether the rules look like skill or luck. Pure luck gives a straight diagonal.
->
-> **Axes:** x = percentile of the rule among the monkeys (0 to 100), y = share of purchase dates below that percentile. One curve per rule, dashed diagonal = luck.
->
-> **Interaction:** dropdown for the holding period, hover to read the values.
+whether the rules look like skill or luck. Pure luck gives a straight diagonal.
 
-> **Plot (interactive): slope chart**
->
-> **Shows:** whether holding the stocks longer helps a rule.
->
-> **Axes:** x = holding period (6, 12, 36 months), y = median percentile among the monkeys. One line per rule with a confidence band, dashed line at 50 = median monkey.
->
-> **Interaction:** hover, click the legend to hide a rule.
+
+{% include plotly.html file="percentile_ecdf.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
+
+
+### Holding or not Holding ? 
+
+whether holding the stocks longer helps a rule.
+
+
+{% include plotly.html file="median_percentile_slope.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
+
 
 > **Plot (interactive): scatter with marginal histograms (jointplot)**
 >
