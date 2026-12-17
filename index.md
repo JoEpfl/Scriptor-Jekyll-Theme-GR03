@@ -135,43 +135,75 @@ The following plot shows us how often each strategy beats 90% of the monkeys, co
 
 ## Part 2: When do the rules win?
 
-### What does  the market look like ?
-As we can see on the plot below, the market has a general upward trend, with more bull (rising) periods than bear (falling) periods. 
+Does a rule’s edge over the monkeys depend on what the market does after we buy? We compared each rule with random portfolios bought on the same date and held for the same 6, 12 or 36 months. We call the percentage of monkeys a rule beats its **rank**. A rank of 70% means the rule beat 70% of the random portfolios in that window.
 
-{% include plotly.html file="market.html" height=420 title="How did the US market change?" caption="The index starts at 100. Hover over the line to see the market level on a trading day." %}
+### What does the market look like?
 
-We computed, for each  date on which we pick a portfolio, if the holding period results in a bull period or a bear period (showed in the table below).
-As shown on the graph, there are much more bull (upward) holding periods.
+To tell whether the market rose or fell, we need a benchmark independent of our simulation. We used the [Fama–French daily factors](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) to track what would have happened to 100 dollars invested in the US market on our first purchase date, with dividends reinvested.
 
-| Holding period | Bear | Bull |
-|:---------------|:----:|:----:|
-| 6 months       | 18   | 54   |
-| 12 months      | 13   | 58   |
-| 36 months      | 10   | 56   |
+{% include plotly.html file="market.html" height=420 title="The US market since 1990" caption="The index starts at 100. A level of 150 means the investment has grown by 50%." %}
 
-### So, does the market animal changes the affinity between monkey and humans ?
+The market rose over the simulation period, but two steep falls stand out. The first followed the bursting of the dot-com bubble in 2000 and continued into 2002. The second came during the financial crisis of 2008, when Lehman Brothers collapsed.
 
-{% include plotly.html file="bull_bear_raincloud_horizontal.html" height=572 title="How often did each rule beat the monkeys?" caption="Each dot represents one purchase date. A rank of 75% means the rule beat three quarters of the random portfolios. Use the menu to change the holding period." %}
+<details class="behind" markdown="1">
+<summary><span class="behind-kind">Behind the maths</span> How did we build the market index?</summary>
 
-From the graph above, we can see that during bear periods, the low-volatility strategy outperforms all the others.
+The Fama–French series reports the market’s excess return and the risk-free rate in percentage points. We add them together and divide by 100 to get the daily market return, <i>r</i><sub>t</sub> = [(Mkt − RF)<sub>t</sub> + RF<sub>t</sub>] / 100.
 
-{% include plotly.html file="bull_bear.html" height=630 title="Which rules gained ground in bear markets?" caption="Read across each row to compare bull and bear markets. Choose By strategy to see how each rule performed over 6, 12 and 36 months." %}
+We compound daily returns by multiplying the previous day’s wealth by (1 + <i>r</i><sub>t</sub>). Dividing each day’s wealth by its value at the first purchase close and multiplying by 100 gives us the index.
 
-Looking at the graph above, some interesting results arise. First of all, buy-the-dip strategy and momentum strategy work better in bull market, regardless of the holding period. When grouping them by strategy, the buy-the-dip performs better when the holding period increases, which is the exact opposite of the momentum porfolio. This can be explained by the fact that buy-the-dip relies on the fact that the assets will rise again, which can take some time and so since the market is globally rising, the more time we hold onto the assets, the more chances we have that it will rise. 
-On the contrary, momentum is based on currently well performing stocks, which the longer you hold, the bigger the risk is that those stocks perform as good as at the beginning.
+</details>
 
-Now, we see that low-volatility strategy actually performs much better in bear markets, and the difference between a bull market and bear market is big. This strategy, in a bear market, is actually the only case where, regardless of the holding time, the strategy substantially outperforms the monkeys. From this, we can see that the when the market is not doing well, having a defensive strategy is better than random picking. 
+For each holding window, we divide the closing index level on the sale date by its level on the purchase date and subtract one. We call the window **bull** if that return is positive and **bear** if it is negative. A window can include a crash and still count as bull if the market recovers before we sell.
 
-Lastly, it seems that the momentum strategy is quite bad compared to random picking, as in no scenario except one (and barely) is it doing better than the monkeys.
+Falling markets were less common over longer holding periods in our sample. The market fell in 18 of 72 six-month windows (25%), 13 of 71 twelve-month windows (18%) and 10 of 66 three-year windows (15%).
 
-{% include plotly.html file="sharpe.html" height=570 title="Mean Sharpe ranks in rising and falling markets" %}
+### Does market direction matter?
 
-Let us now look at the sharpe ratio metrics instead of the return. The Sharpe ratio, intuitively, measures how much excess return an investment generates per unit of risk taken. So by looking at the plot and grouping by strategies, we clearly see that the low-volatility strategy is outpoerforms the monkeys as well as the other strategies, and it still performs better when the market is falling over the period (bear period). This tells us that when accounting for the risk taken, monkey's portfolios are worse than the ones made with the low-volatility strategy.
-Also here, it seems that the 2 other strategies do not really do better than monkeys.
+Each dot below represents one purchase date. Read across to see the market return over the holding period and up to see the share of monkeys the rule beat. The fitted line shows the linear trend. Spearman’s ρ tells us whether higher market returns tend to go with higher or lower ranks.
 
-{% include plotly.html file="market_scatter.html" height=520 title="How closely did each rule’s rank track the market?" caption="Each point pairs the market return with the share of monkeys beaten over the same period. Select a single rule for a closer look." %}
+{% include plotly.html file="market_scatter.html" height=520 title="Market returns and the share of monkeys beaten" caption="Choose a holding period to compare all three rules, or select one rule for a closer look." %}
 
-Let us now look at the graph above. The $\rho$ value is the spearman correlation. As disscussed previously, the low-volatilty strategy is negatively corellated with the market. Interstingly, it seems that the buy-the-dip strategy is either doing very good or very bad, few points are in the middle. This suggests that it is a risky strategy, and not very reliable in this simulation.
+At 12 months, **low volatility** stands out. Its rank tends to fall as the market rises (ρ = −0.66). One possible explanation is that stocks with smaller price swings lose less ground in downturns. A portfolio can lose money and still beat most of the monkeys if they lose more.
+
+**Momentum** (ρ = +0.37) and **buy the dip** (ρ = +0.33) show weaker relationships in the opposite direction. Many of their dots sit near 0% or 100%. Depending on when we bought, the same rule could beat almost every monkey or almost none.
+
+<details class="behind" markdown="1">
+<summary><span class="behind-kind">Behind the maths</span> How do we calculate Spearman’s ρ?</summary>
+
+For each rule and holding period, we rank the windows twice, first by market return and then by the percentage of monkeys beaten. Tied observations receive their average rank.
+
+We subtract the mean rank from each set of ranks to get two sets of deviations, <i>x</i> and <i>y</i>. Spearman’s ρ is Σ(<i>xy</i>) / √[Σ(<i>x</i>²) × Σ(<i>y</i>²)], with each sum taken over all windows for that holding period. Because we use ranks, the relationship can be curved and still show a strong association.
+
+</details>
+
+### How do bull and bear windows differ?
+
+Start with **Mean** and **Return**. Each row compares the same rule over the same holding period in rising and falling markets. The dashed line marks 50%, where the rule beats half the monkeys.
+
+{% include plotly.html file="bull_bear.html" height=630 title="How each rule ranks in bull and bear markets" caption="The mean averages the ranks across windows. The median is the middle rank. Choose By strategy to compare holding periods within each rule." %}
+
+**Low volatility** shows the largest gap. Over 36 months, it beat an average of 79.8% of the monkeys in falling markets and just 13.4% in rising markets. It beat more than half the monkeys on average at all three horizons when the market fell.
+
+**Buy the dip** improved with time. In bull markets, its average rank rose from 53.6% at six months to 70.1% at three years. Buying last year’s losers gives a portfolio a chance to benefit if those stocks recover, and a longer holding period gives them more time to do so. Even in bear markets, its average rank reached 54.6% at three years.
+
+**Momentum** barely cleared the halfway mark in its best case, averaging 51.2% over six months in bull markets. In bear markets, its average rank fell from 25.5% at six months to 3.2% at three years. Our sample leaves out firms that disappeared before 2020. That may have spared the monkeys some costly picks, a possibility we examine in Part 3.
+
+Now switch to **Sharpe ratio**. This measure compares excess return with the risk taken to earn it. Low volatility now beats more than half the monkeys on average even in bull markets, at all three horizons. Its advantage in falling markets remains, but the gap narrows.
+
+Buy the dip flips direction. Its average Sharpe rank is higher in bear markets than in bull markets at every horizon. At 36 months in rising markets, its average rank drops from 70.1% on total return to 44.6% on the Sharpe ratio. The extra return came with enough volatility to change how the rule compared with the monkeys.
+
+### How much variation do the averages hide?
+
+Each dot shows the total return rank for one window. We keep windows that overlap the dot-com crash or the 2008 financial crisis and classify them by the market’s return over the full holding period.
+
+{% include plotly.html file="bull_bear_raincloud_horizontal.html" height=572 title="The spread of ranks across purchase dates" caption="The black mark shows the median and the gold diamond shows the mean. The grey segment spans the middle half of the ranks, from the 25th to the 75th percentile." %}
+
+At 12 months, buy the dip has a wide spread of ranks in bull markets. Low volatility in bear markets is more consistent, with ranks clustered near the top. Switch to 36 months and look at momentum in bear markets. Its median rank is just 0.1%.
+
+The six-month view shows why the distinction between mean and median matters. In bear markets, buy the dip beat 33.5% of the monkeys on average, yet its median rank was only 1.3%. Momentum shows a similar split, with a mean of 25.5% and a median of 1.8%. A few strong windows pulled both averages up.
+
+**So when did the rules win?** In rising markets, no rule had much of an edge over six months. Over three years, buy the dip pulled ahead. When the market fell, low volatility had the strongest results. The catch is that we only know which way the market went after the holding period ends. These patterns describe our sample, and the missing firms give us another reason to be cautious.
 
 ## Is it statistically significant ?
 
