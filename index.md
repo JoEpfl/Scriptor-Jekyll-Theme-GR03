@@ -47,12 +47,12 @@ For the financial professionals, they apply one of the following strategy:
 </details>
 
 So, are monkey better ? Let's find out.
+Here is how many stocks the monkeys and the rules can pick from at each purchase date, after the liquidity and history filters.
 
-> **Plot (static): line chart**
->
-> **Shows:** how many stocks the monkeys and the rules can pick from at each purchase date, after the liquidity and history filters.
->
-> **Axes:** x = purchase date (1990 to 2020), y = number of stocks in the pool.
+{% include plotly.html file="available_assets.html" height=560 title="Total return of strategy and monkeys over periods" %}
+
+
+
 
 > **Plot (interactive): line chart with shaded crashes**
 >
