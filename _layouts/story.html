@@ -28,6 +28,8 @@
   {%- assign body = body | replace: from, '">' -%}
 {%- endfor -%}
 {%- assign body = body | replace: '<p><strong>Plot (', '<p class="plot-tag"><strong>Plot (' | replace: '<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>' | replace: '</table>', '</table></div>' -%}
+{%- comment -%} Rule names in bold get an underline in their figure colour (the words stay the same). {%- endcomment -%}
+{%- assign body = body | replace: '<strong>Momentum</strong>', '<strong class="rule rule-momentum">Momentum</strong>' | replace: '<strong>Low volatility</strong>', '<strong class="rule rule-lowvol">Low volatility</strong>' | replace: '<strong>Buy the dip</strong>', '<strong class="rule rule-dip">Buy the dip</strong>' | replace: '<strong>buy the dip</strong>', '<strong class="rule rule-dip">buy the dip</strong>' -%}
 
 {%- comment -%} Chapters: each h2 gets its number (CSS) and the one-line kicker from _data/story.yml. {%- endcomment -%}
 {%- assign parts = body | split: '<h2 id="' -%}
@@ -174,6 +176,7 @@
     <div>{{ site.footer.content | markdownify }}</div>
     <a href="{{ story.repo }}">GitHub repository</a>
     <a href="#top">Back to the top</a>
+    <button class="poll-reset" type="button" hidden>Reset my answers</button>
   </div>
 </footer>
 

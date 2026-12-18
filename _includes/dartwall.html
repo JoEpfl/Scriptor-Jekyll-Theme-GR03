@@ -1,0 +1,62 @@
+{%- comment -%}
+The monkey's dartboard. Darts fly from the monkey to the wall of stocks.
+Usage:
+  {% include dartwall.html mode="game" %}       real tickers of our data on 2 January 1990; the reader throws the darts
+  {% include dartwall.html mode="survivors" %}  1990: all US firms (French) against the stocks of our data
+Numbers and tickers come from site.data.story.dartwall. Without JavaScript the wall is shown, without darts.
+{%- endcomment -%}
+{%- assign wall = site.data.story.dartwall -%}
+{%- assign pixel = '/assets/img/pixel/' | relative_url -%}
+{%- if include.mode == "survivors" -%}
+{%- assign s = wall.survivors -%}
+{%- assign squares = s.market | divided_by: s.per_square -%}
+{%- assign alive = s.ours | plus: 5 | divided_by: s.per_square -%}
+<figure class="screen is-wide wall wall-survivors" data-wall="survivors" data-alive="{{ alive }}" data-market="{{ s.market }}" data-ours="{{ s.ours }}" data-dart="{{ pixel }}dart.svg">
+  <figcaption class="screen-bar">
+    <span class="screen-led" aria-hidden="true"></span>
+    <span class="screen-title">1990: the whole market against the stocks we have</span>
+  </figcaption>
+  <div class="wall-top">
+    <div class="wall-steps" role="group" aria-label="What the wall shows" hidden>
+      <button class="wall-step" type="button" data-step="market" aria-pressed="true">All US firms</button>
+      <button class="wall-step" type="button" data-step="ours" aria-pressed="false">Only those in our data</button>
+    </div>
+    <p class="wall-readout"><span class="wall-led" data-led>{{ s.market | divided_by: 1000 }},{{ s.market | modulo: 1000 | prepend: '00' | slice: -3, 3 }}</span> <span class="wall-unit" data-unit>US firms in 1990</span></p>
+  </div>
+  <div class="wall-stage">
+    <div class="wall-dots" role="img" aria-label="{{ squares }} squares, one per {{ s.per_square }} firms. In our data, only {{ alive }} of them are left.">
+      {%- for i in (1..squares) %}<i></i>{% endfor -%}
+    </div>
+    <div class="wall-controls">
+      <img class="wall-monkey" src="{{ pixel }}monkey.svg" alt="" width="56" height="54">
+    </div>
+  </div>
+  <p class="screen-caption">One square is {{ s.per_square }} firms. In 1990, French's data counts {{ s.market | divided_by: 1000 }},{{ s.market | modulo: 1000 | prepend: '00' | slice: -3, 3 }} US firms. Ours has only {{ s.ours }} stocks for that year: the firms that disappeared before 2020 are not there, so the monkey's darts can only land on survivors.</p>
+  <p class="wall-status visually-hidden" role="status" aria-live="polite"></p>
+</figure>
+{%- else -%}
+{%- assign g = wall.game -%}
+{%- assign tickers = g.tickers | split: "|" -%}
+<figure class="screen is-wide wall wall-game" data-wall="game" data-picks="{{ g.picks }}" data-dart="{{ pixel }}dart.svg">
+  <figcaption class="screen-bar">
+    <span class="screen-led" aria-hidden="true"></span>
+    <span class="screen-title">The monkey's wall</span>
+  </figcaption>
+  <div class="wall-stage">
+    <div class="wall-paper">
+      <p class="wall-paper-head"><span>Financial pages</span><span>{{ g.date }}</span></p>
+      <ol class="wall-tickers" aria-label="Stocks on the wall">
+        {%- for t in tickers %}<li>{{ t }}</li>{% endfor -%}
+      </ol>
+    </div>
+    <div class="wall-controls">
+      <img class="wall-monkey" src="{{ pixel }}monkey.svg" alt="" width="56" height="54">
+      <button class="wall-throw" type="button" hidden>Throw a dart</button>
+      <button class="wall-fill" type="button" hidden>Fill the portfolio</button>
+      <p class="wall-count" hidden><span class="wall-led" data-count>0</span> / {{ g.picks }} stocks picked</p>
+    </div>
+  </div>
+  <p class="screen-caption">Real stocks of our data, drawn at random among those with a price on 2 January 1990. A stock already hit cannot be picked again.</p>
+  <p class="wall-status visually-hidden" role="status" aria-live="polite"></p>
+</figure>
+{%- endif -%}

@@ -6,8 +6,14 @@ Usage:
 answer = number of the right option (1, 2, 3...). Leave it out for a bet with no right answer.
 reveal = text shown after the click (Markdown allowed). Only use facts already written in the text.
 {%- endcomment -%}
+{%- comment -%}
+variant="margin": on wide screens the poll slides into the left margin next to the
+paragraphs that follow it (put it before a long run of text, not before a figure).
+On narrow screens it is an ordinary poll in the text.
+{%- endcomment -%}
 {%- assign opts = include.options -%}
 {%- if opts contains "|" -%}{%- assign opts = opts | split: "|" -%}{%- endif -%}
+{%- if include.variant == "margin" %}<div class="poll-anchor">{% endif -%}
 <div class="poll{% if include.variant %} poll-{{ include.variant }}{% endif %}" data-poll="{{ include.id }}"{% if include.answer %} data-answer="{{ include.answer }}"{% endif %}>
   <p class="poll-q" id="poll-{{ include.id }}-q"><img src="{{ '/assets/img/pixel/banana.svg' | relative_url }}" alt="" width="22" height="20">{{ include.question }}</p>
   <div class="poll-options" role="group" aria-labelledby="poll-{{ include.id }}-q">
@@ -19,3 +25,4 @@ reveal = text shown after the click (Markdown allowed). Only use facts already w
   <p class="poll-status visually-hidden" role="status" aria-live="polite"></p>
   <noscript><details class="poll-noscript"><summary>Show the answer</summary>{{ include.reveal | markdownify }}</details></noscript>
 </div>
+{%- if include.variant == "margin" %}</div>{% endif %}

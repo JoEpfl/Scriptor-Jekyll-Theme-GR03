@@ -2,14 +2,16 @@
 Interactive Plotly figure, framed like a screen on the trading floor.
 Usage: {% include plotly.html file="my_figure.html" height=500 title="What the figure shows" %}
 Optional: caption="One line under the figure",
-          source="results.ipynb" section="6.2" (link to the notebook that makes the figure).
+          source="results.ipynb" section="6.2" (link to the notebook that makes the figure),
+          wide=true (spread past the text column, only for figures that need the room).
 {%- endcomment -%}
 {%- capture fallback -%}Interactive figure: {{ include.file | remove: ".html" | replace: "_", " " }}{%- endcapture -%}
-<figure class="screen">
+<figure class="screen{% if include.wide %} is-wide{% endif %}">
   <figcaption class="screen-bar">
     <span class="screen-led" aria-hidden="true"></span>
     <span class="screen-title">{{ include.title | default: "Interactive figure" }}</span>
-    <button class="screen-full" type="button" hidden>Full screen</button>
+    <a class="screen-open" href="{{ '/assets/figures/' | append: include.file | relative_url }}" target="_blank" rel="noopener">Open figure<span class="visually-hidden"> in a new tab</span></a>
+    <button class="screen-full" type="button" hidden><span class="visually-hidden">Full screen</span></button>
   </figcaption>
   <div class="screen-glass">
     <iframe src="{{ '/assets/figures/' | append: include.file | relative_url }}"

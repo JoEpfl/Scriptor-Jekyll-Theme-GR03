@@ -134,3 +134,36 @@ team:
     role: "Liquidity filter, simulation grid, bootstrap"
   - name: "Tim"
     role: "Simulation, compare between portfolios"
+
+# The monkey's dartboard (_includes/dartwall.html).
+# game: 96 tickers drawn at random (seed 93) among the stocks of our data
+#       that have a price on 2 January 1990; the rules pick 25 stocks.
+# survivors: numbers from Part 3 ("The companies that vanished").
+dartwall:
+  game:
+    date: "Tuesday, 2 January 1990"
+    picks: 25
+    tickers: "AAPL|ADBE|AIN|AMAT|ANIX|AOS|APD|BBVA|BBY|BLFS|BPT|BRT|CAG|CAL|CCEP|CHD|CI|CIK|CMCL|CMD|CRH|CSX|CTB|CTG|CTL|CVR|D|DLHC|DUK|EBF|EFX|EXC|FLO|FSS|FTR|GFI|GNTX|GROW|HAS|HMG|HRB|ICAD|ITW|JWN|KMB|LEO|LM|MCS|MFM|MO|MOS|MTH|MTSC|NBN|NBR|NSSC|ORCL|OSUR|PFIN|PGR|PMM|R|RAD|RGEN|ROG|ROK|RPM|RRD|SCX|SJI|SJT|SLB|SO|SOR|SPGI|SRCE|SWK|SYK|TCF|TIF|TPC|TR|TRMK|TURN|TWN|UG|UNH|USA|UTL|VGZ|VLO|VMC|VSH|WHR|WMT|YRCW"
+  survivors:
+    market: 5357
+    ours: 905
+    per_square: 10
+
+# Final score board (_includes/verdict.html), in the conclusion.
+# Median share of the monkeys each rule beats (percentile, 1990-2020),
+# raw and corrected for survivorship: results_RQ3_survivorship_bias.ipynb, section 6.
+verdict:
+  holdings: [6, 12, 36]
+  rules:
+    - name: "Momentum"
+      key: momentum
+      raw: [30, 12, 26]
+      corrected: [17, 4, 6]
+    - name: "Low volatility"
+      key: lowvol
+      raw: [26, 30, 7]
+      corrected: [51, 48, 38]
+    - name: "Buy the dip"
+      key: dip
+      raw: [61, 64, 88]
+      corrected: [20, 40, 73]

@@ -1,0 +1,35 @@
+{%- comment -%}
+Final score board: for each rule and holding period, the share of the monkeys
+it beats (median over purchase dates), raw -> corrected for survivorship.
+Numbers in _data/story.yml (verdict). Usage: {% include verdict.html %}
+{%- endcomment -%}
+{%- assign v = site.data.story.verdict -%}
+{%- assign pixel = '/assets/img/pixel/' | relative_url -%}
+<figure class="screen verdict" data-verdict>
+  <figcaption class="screen-bar">
+    <span class="screen-led" aria-hidden="true"></span>
+    <span class="screen-title">Final score: share of the monkeys beaten</span>
+  </figcaption>
+  <div class="verdict-board">
+    <table>
+      <thead>
+        <tr><th scope="col">Rule</th>{% for h in v.holdings %}<th scope="col">{{ h }} months</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {%- for r in v.rules %}
+        <tr class="verdict-{{ r.key }}">
+          <th scope="row">{{ r.name }}</th>
+          {%- for h in v.holdings %}
+          {%- assign i = forloop.index0 -%}
+          {%- assign a = r.raw[i] -%}{%- assign b = r.corrected[i] -%}
+          {%- if b < a %}{% assign dir = "down" %}{% else %}{% assign dir = "up" %}{% endif %}
+          <td class="verdict-{{ dir }}"><span class="verdict-raw">{{ a }}%</span><img src="{{ pixel }}{{ dir }}.svg" alt="" width="12" height="8"><span class="visually-hidden"> then, corrected, </span><b class="verdict-new" data-from="{{ a }}" data-to="{{ b }}">{{ b }}%</b></td>
+          {%- endfor %}
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="screen-caption">On a typical purchase date (median), before → after adding back the firms that disappeared. 50% is the median monkey.</p>
+  <p class="screen-source">Data: <a href="{{ site.data.story.repo }}/blob/main/results_RQ3_survivorship_bias.ipynb">results_RQ3_survivorship_bias.ipynb, section 6</a></p>
+</figure>

@@ -118,9 +118,14 @@ a {
   font: 700 1rem/1 var(--font-pixel);
   text-decoration: none;
   &:focus { top: 12px; }
+  // Keeps its dark ink on hover (the global link hover would turn it pale yellow)
+  &:hover { color: var(--ink-on-led); }
 }
 
 // Shared button look (poll, ticker pause, full screen)
+// "hidden" always wins over a component's display (buttons, links, recalls)
+[hidden] { display: none !important; }
+
 %led-button {
   font: 500 .9375rem/1.2 var(--font-pixel);
   color: var(--text);
@@ -279,7 +284,8 @@ a {
   letter-spacing: .03em;
   text-transform: uppercase;
   img { width: 12px; height: auto; }
-  b { color: var(--text); font-weight: 900; }
+  // Labels read in Atkinson; the LED digits keep the numbers
+  b { color: var(--text); font: 700 .9375rem/1 var(--font-read); letter-spacing: .04em; }
 }
 .tk-up span { color: var(--led-up); text-shadow: var(--glow-up); }
 .tk-down span { color: var(--led-down); text-shadow: var(--glow-down); }
@@ -367,7 +373,8 @@ h1 {
   padding-bottom: 4px;
   border-bottom: 2px solid #1a1a1a;
   color: #1a1a1a;
-  font: 700 .625rem/1 var(--font-pixel);
+  font: 700 .6875rem/1 var(--font-read);
+  letter-spacing: .06em;
   text-transform: uppercase;
   letter-spacing: .08em;
 }
@@ -420,6 +427,43 @@ h1 {
 .seat-name { font: 700 1rem/1.2 var(--font-pixel); }
 .seat-rule { color: var(--text-2); font-size: .9375rem; line-height: 1.4; }
 
+// Final score board (conclusion)
+.story .verdict-board {
+  overflow-x: auto;
+  background: var(--dots), var(--board);
+  border-radius: 4px;
+  table { margin: 0; }
+  th, td { padding: 14px 16px; }
+  tbody th {
+    color: var(--text);
+    font: 700 1rem/1.3 var(--font-read);
+    letter-spacing: 0;
+    text-transform: none;
+    background: none;
+    border-left: 4px solid var(--line);
+    white-space: nowrap;
+  }
+  .verdict-momentum th { border-left-color: var(--rule-momentum); }
+  .verdict-lowvol th { border-left-color: var(--rule-lowvol); }
+  .verdict-dip th { border-left-color: var(--rule-dip); }
+  td { white-space: nowrap; }
+  td img { width: 12px; height: auto; margin: 0 8px; vertical-align: middle; }
+}
+.verdict-raw { color: var(--text-2); font: 700 1rem/1 var(--font-led); }
+.verdict-new { font: 900 1.75rem/1 var(--font-led); font-variant-numeric: tabular-nums; }
+.verdict-up .verdict-new { color: var(--led-up); text-shadow: var(--glow-up); }
+.verdict-down .verdict-new { color: var(--led-down); text-shadow: var(--glow-down); }
+
+// Rule names in the text carry the same colour as their curves
+.story strong.rule {
+  text-decoration: underline 3px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+.story .rule-momentum { text-decoration-color: var(--rule-momentum); }
+.story .rule-lowvol { text-decoration-color: var(--rule-lowvol); }
+.story .rule-dip { text-decoration-color: var(--rule-dip); }
+
 /* ==========================================================================
    Polls
    ========================================================================== */
@@ -438,7 +482,7 @@ h1 {
   align-items: center;
   gap: 12px;
   margin: 0 0 14px;
-  font: 700 1.125rem/1.35 var(--font-pixel);
+  font: 700 1.125rem/1.35 var(--font-read);
   img { flex: none; width: 22px; height: auto; }
 }
 
@@ -449,7 +493,15 @@ h1 {
   &:disabled { cursor: default; }
   &[aria-pressed="true"] { color: var(--ink-on-led); background: var(--banana); border-color: var(--banana); }
   &.is-right { color: var(--ink-on-led); background: var(--led-up); border-color: var(--led-up); }
-  &.is-wrong { color: var(--led-down); border-color: var(--led-down); }
+  &.is-wrong { color: var(--led-down); background: var(--panel); border-color: var(--led-down); }
+  // Right and wrong also read without colour
+  &.is-right::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+  &.is-wrong::before { content: "\2717\00a0"; content: "\2717\00a0" / ""; }
+}
+
+.poll-reset {
+  @extend %led-button;
+  font-size: .875rem;
 }
 
 .poll-reveal {
@@ -471,7 +523,7 @@ h1 {
   margin: 0 auto 1.25em;
   padding: 10px 14px;
   border: 1px dashed var(--banana);
-  font: 500 1rem/1.4 var(--font-pixel);
+  font: 400 1rem/1.4 var(--font-read);
   b { color: var(--banana); }
 }
 
@@ -495,11 +547,11 @@ h1 {
   margin-right: auto;
 }
 
+// Figures sit at text width so the sentence and the chart share the screen;
+// only boards, the two walls and the figures that need room (wide=true) spread.
 .story > h2,
-.story > .screen,
+.story > .screen.is-wide,
 .story > .stats,
-.story > .findings,
-.story > .table-scroll,
 .story > p:has(> iframe),
 .story > iframe,
 .story > blockquote:has(> .plot-tag) {
@@ -553,7 +605,7 @@ h1 {
 
 // One line under each chapter title (from _data/story.yml)
 .story > .kicker {
-  max-width: var(--wide);
+  max-width: var(--col);
   margin-top: -20px;
   margin-bottom: 36px;
   padding-left: 16px;
@@ -577,11 +629,30 @@ h1 {
 }
 
 .story > h3 {
+  position: relative;
   margin-top: 64px;
   margin-bottom: 14px;
-  color: var(--banana);
+  padding-left: 20px;
+  color: var(--text);
   font: 700 1.5rem/1.25 var(--font-pixel);
   text-wrap: balance;
+  // A banana pixel marks the subsection; yellow stays for what you can click
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .42em;
+    width: 8px;
+    height: 8px;
+    background: var(--banana);
+  }
+}
+
+.story > h4 {
+  margin-top: 40px;
+  margin-bottom: 10px;
+  color: var(--text);
+  font: 700 1.1875rem/1.3 var(--font-read);
 }
 
 // Lists get banana bullets
@@ -626,7 +697,7 @@ h1 {
     display: block;
     margin-top: 10px;
     color: var(--banana);
-    font: 500 .9375rem/1.3 var(--font-pixel);
+    font: 700 .9375rem/1.3 var(--font-read);
     font-style: normal;
   }
 }
@@ -658,7 +729,7 @@ h1 {
     background: url("../img/pixel/monkey.svg") 0 50% / 26px auto no-repeat;
   }
   p { color: var(--text-2); }
-  strong { color: var(--banana); font: 500 1rem/1.4 var(--font-pixel); }
+  strong { color: var(--banana); font: 700 1rem/1.4 var(--font-read); }
   .plot-tag strong { color: var(--text); font: 700 1.25rem/1.3 var(--font-pixel); }
 }
 
@@ -675,7 +746,7 @@ h1 {
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
   th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
-  th { color: var(--banana); font: 500 .9375rem/1.3 var(--font-pixel); background: var(--board); }
+  th { color: var(--banana); font: 700 .875rem/1.3 var(--font-read); letter-spacing: .04em; text-transform: uppercase; background: var(--board); }
   tr:last-child td { border-bottom: 0; }
 }
 
@@ -707,7 +778,7 @@ h1 {
   align-items: center;
   gap: 12px;
   padding: 2px 6px 10px;
-  font: 500 .9375rem/1.3 var(--font-pixel);
+  font: 700 .9375rem/1.3 var(--font-read);
 }
 
 .screen-led {
@@ -720,18 +791,59 @@ h1 {
 
 .screen-title { flex: 1; }
 
+// Full screen: an icon-sized LED key (its label stays for screen readers)
 .screen-full {
   @extend %led-button;
   flex: none;
-  padding: 7px 12px;
-  font-size: .875rem;
+  width: 44px;
+  padding: 0;
+  background-image: url("../img/pixel/expand.svg");
+  background-position: 50% 50%;
+  background-size: 14px 14px;
+  background-repeat: no-repeat;
+  &.is-on { border-color: var(--banana); }
 }
 
+// Phones without the Fullscreen API get a plain link to the figure
+.screen-open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+
+// Dark glass with a "loading" line until the figure has drawn
 .screen-glass {
+  position: relative;
   overflow: hidden;
   border-radius: 4px;
-  background: #fff;
-  iframe { display: block; width: 100%; border: 0; }
+  background: var(--ground);
+  iframe { position: relative; display: block; width: 100%; border: 0; }
+  &::before {
+    content: "Loading figure\2026";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text-2);
+    font: 700 1rem/1 var(--font-led);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+}
+.screen.is-loaded .screen-glass::before { content: none; }
+
+// The LED lights up when the figure has arrived
+.js .screen:not(.is-loaded) .screen-led { background: var(--line); box-shadow: none; }
+.screen-led { transition: background-color .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.js .screen:not(.is-loaded) iframe { opacity: 0; }
+.screen iframe { transition: opacity .3s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-led, .screen iframe { transition: none; }
 }
 
 .screen-caption {
@@ -800,7 +912,7 @@ h1 {
   gap: 12px;
   padding: 15px 18px;
   color: var(--banana);
-  font: 500 1rem/1.3 var(--font-pixel);
+  font: 700 1rem/1.3 var(--font-read);
   list-style: none;
   cursor: pointer;
   transition: background-color .15s ease;
@@ -867,7 +979,7 @@ h1 {
 .screen-source {
   margin: 8px 6px 0;
   color: var(--text-2);
-  font: 500 .875rem/1.4 var(--font-pixel);
+  font: 400 .875rem/1.4 var(--font-read);
 }
 
 /* ==========================================================================
@@ -910,7 +1022,7 @@ h1 {
 .finding-down .finding-value { color: var(--led-down); text-shadow: var(--glow-down); }
 .finding-flat .finding-value { color: var(--banana); text-shadow: var(--glow-banana); }
 
-.story .finding-title { margin: 0 0 6px; font: 700 1.0625rem/1.35 var(--font-pixel); }
+.story .finding-title { margin: 0 0 6px; font: 700 1.0625rem/1.35 var(--font-read); }
 .story .finding-text { margin: 0; color: var(--text-2); font-size: .9375rem; line-height: 1.45; }
 
 /* ==========================================================================
@@ -1004,7 +1116,7 @@ h1 {
     gap: 12px;
     min-height: 52px;
     padding: 12px 18px;
-    font: 700 1.0625rem/1.3 var(--font-pixel);
+    font: 700 1.0625rem/1.3 var(--font-read);
     list-style: none;
     cursor: pointer;
     &::-webkit-details-marker { display: none; }
@@ -1080,7 +1192,7 @@ h1 {
 .team-sign {
   margin: 0;
   color: var(--text-2);
-  font: 500 .9375rem/1.4 var(--font-pixel);
+  font: 700 .9375rem/1.4 var(--font-read);
 }
 
 /* ==========================================================================
@@ -1101,9 +1213,12 @@ h1 {
   .trader { order: -1; justify-self: end; width: 150px; margin: 0 8px 0 0; }
   .newspaper { display: none; }
   .hero-lede { font-size: 1.1875rem; }
+  .hero-in { padding-top: 40px; }
+  .trader { width: 104px; }
   .cast { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .seat { padding: 14px 12px 12px; }
-  .seat-led { font-size: 1.625rem; }
+  .seat { gap: 2px; padding: 10px 10px 10px; }
+  .seat-led { margin-bottom: 2px; font-size: 1.375rem; }
+  .seat-rule { font-size: .875rem; line-height: 1.35; }
 
   .story { padding: 40px 14px 72px; }
   .story > h2 { margin-top: 88px; padding: 22px 18px 18px; }
@@ -1137,4 +1252,252 @@ h1 {
   .poll-option:active, .ticker-toggle:active, .screen-full:active { transform: none; }
   .poll-reveal { transition: opacity .22s ease; }
   .story summary::before, .source-group summary::before { transition: none; }
+}
+
+/* ==========================================================================
+   The monkey's dartboard (_includes/dartwall.html, behaviour in story.js)
+   ========================================================================== */
+
+.wall-stage {
+  position: relative;
+  padding: 18px 18px 14px;
+  background: var(--dots), var(--panel);
+  border-radius: 4px;
+}
+
+.wall-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wall-monkey { flex: none; width: 56px; height: auto; margin-right: 6px; }
+
+.wall-throw,
+.wall-fill,
+.wall-step {
+  @extend %led-button;
+  &:disabled { opacity: .45; cursor: default; }
+  &[aria-pressed="true"] { color: var(--ink-on-led); background: var(--banana); border-color: var(--banana); }
+}
+.wall-throw { color: var(--ink-on-led); background: var(--banana); border-color: var(--banana); }
+
+.story .wall-count {
+  margin: 0 0 0 auto;
+  align-self: center;
+  color: var(--text-2);
+  font: 400 .9375rem/1.2 var(--font-read);
+}
+
+.wall-led {
+  color: var(--banana);
+  text-shadow: var(--glow-banana);
+  font: 900 1.75rem/1 var(--font-led);
+  font-variant-numeric: tabular-nums;
+}
+
+// Flying and stuck darts: the tip is the transform origin, so it lands exactly on the target.
+.wall-dart,
+.wall-pin {
+  position: absolute;
+  width: 24px;
+  max-width: none;
+  height: auto;
+  transform-origin: 100% 50%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.wall-dart { left: 0; top: 0; z-index: 3; }
+.wall-pin { z-index: 2; transform: translate(-100%, -50%) rotate(var(--a, 0rad)); }
+
+// Game: the financial pages of the newspaper the monkey throws at.
+.wall-paper {
+  padding: 12px 14px 14px;
+  background: #e9e4d2;
+  color: #1a1a1a;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .45);
+}
+
+.story .wall-paper-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #1a1a1a;
+  font: 700 .8125rem/1.2 var(--font-read);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.wall-tickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: 0 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    position: relative;
+    margin: 0;
+    padding: 5px 6px 4px;
+    border-bottom: 1px dotted #8d8775;
+    font: 700 .875rem/1.2 var(--font-read);
+    letter-spacing: .03em;
+    transition: background-color .2s ease;
+  }
+  li.is-hit { background: var(--banana); animation: wall-thunk .22s var(--ease-out); }
+}
+
+@keyframes wall-thunk {
+  0% { transform: scale(.92); }
+  100% { transform: scale(1); }
+}
+
+// Survivors: one square per ten firms; the firms that vanished go dark.
+.wall-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 6px 12px;
+}
+
+.story .wall-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  .wall-led { font-size: clamp(2rem, 3.2vw, 2.75rem); }
+}
+.wall-unit { color: var(--text-2); font: 400 1rem/1.2 var(--font-read); }
+
+.wall-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.wall-dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10px, 1fr));
+  gap: 4px;
+  i {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    background: var(--monkey);
+    transition: background-color .35s ease, box-shadow .35s ease;
+  }
+  .wall-pin, .wall-dart { width: 22px; }
+}
+
+.wall-survivors.is-ours .wall-dots {
+  // Survivors light up once the vanished firms have gone dark.
+  i { background: var(--banana); transition-delay: .9s; }
+  i.is-gone {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+    animation: wall-vanish .7s var(--d, 0ms) both;
+  }
+}
+
+@keyframes wall-vanish {
+  0% { background: var(--monkey); box-shadow: inset 0 0 0 1px transparent; }
+  30% { background: var(--led-down); }
+  100% { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+}
+
+@media (max-width: 760px) {
+  .wall-stage { padding: 12px 10px 10px; }
+  .wall-tickers { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; }
+  .wall-tickers li { padding-inline: 3px; font-size: .8125rem; }
+  .wall-tickers li:nth-child(n+61) { display: none; }
+  .wall-dots { gap: 3px; grid-template-columns: repeat(auto-fill, minmax(8px, 1fr)); }
+  .story .wall-count { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-tickers li.is-hit { animation: none; }
+  .wall-survivors.is-ours .wall-dots i { transition-delay: 0s; }
+  .wall-survivors.is-ours .wall-dots i.is-gone { animation: none; }
+}
+
+// A key finding on its own stays in the reading column.
+
+.story .wall-tickers { padding: 0; }
+.story .wall-tickers li::before { content: none; }
+.story .wall .screen-caption { margin-bottom: 0; }
+.story .wall .wall-status { margin: 0; }
+
+/* ==========================================================================
+   Polls in the margin (poll.html, variant="margin")
+   Wide screens: the poll slides into the left margin next to the text that
+   follows it. Narrow screens: an ordinary poll in the text.
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  .story > .poll-anchor {
+    position: relative;
+    height: 0;
+    max-width: var(--wide);
+  }
+
+  .poll-anchor .poll-margin {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    z-index: 2;
+    width: unquote("min(15rem, calc((100% - var(--col)) / 2 - 28px))");
+    margin: 0;
+    padding: 14px 14px 16px;
+    background: var(--dots), var(--panel);
+    border-color: var(--bezel-edge);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .5);
+  }
+
+  .poll-margin .poll-q { align-items: flex-start; gap: 10px; font-size: 1rem; }
+  .poll-margin .poll-q img { width: 18px; margin-top: 2px; }
+  .poll-margin .poll-options { flex-direction: column; }
+  .poll-margin .poll-option { width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; font-size: .875rem; }
+  .poll-margin .poll-reveal { font-size: .9375rem; line-height: 1.45; }
+
+  // With JavaScript, the card slides in the first time its text comes on screen.
+  .js .poll-anchor:not(.is-in) .poll-margin { opacity: 0; transform: translateX(-16px); }
+  .js .poll-anchor .poll-margin { transition: opacity .3s ease, transform .5s var(--ease-out); }
+}
+
+@media (max-width: 1199px) {
+  .story > .poll-anchor { max-width: var(--col); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .poll-anchor:not(.is-in) .poll-margin { transform: none; }
+}
+
+/* ==========================================================================
+   Small motions that explain (find-animation-opportunities pass)
+   ========================================================================== */
+
+// After an internal link, the heading you land on blinks once
+@keyframes target-blink {
+  from { outline-color: var(--banana); }
+  to { outline-color: transparent; }
+}
+.story > h2:target,
+.story > h3:target {
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  animation: target-blink 1.2s var(--ease-out) .15s both;
+}
+
+// Drawer content settles in instead of snapping open
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.story details[open] > :not(summary) { animation: drawer-in .22s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .story > h2:target, .story > h3:target { animation: none; outline-color: var(--banana); }
+  .story details[open] > :not(summary) { animation: none; }
 }
