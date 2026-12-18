@@ -184,6 +184,13 @@ For each holding window, we divide the closing index level on the sale date by i
 
 Falling markets were less common over longer holding periods in our sample. The market fell in 18 of 72 six-month windows (25%), 13 of 71 twelve-month windows (18%) and 10 of 66 three-year windows (15%).
 
+<details class="behind" style="max-width: var(--wide)">
+<summary><span class="behind-kind">View chart</span> When did the market rise or fall?</summary>
+
+{% include plotly.html file="purchase_regimes.html" height=355 title="Market direction by purchase date and holding period" %}
+
+</details>
+
 ### Does market direction matter?
 
 Each dot below represents one purchase date. Read across to see the market return over the holding period and up to see the share of monkeys the rule beat. The fitted line shows the linear trend. Spearman’s correlation (ρ) tells us whether higher market returns tend to go with higher or lower ranks.
