@@ -346,11 +346,4 @@ Accounting for [survivorship bias](#part-3-is-it-all-real-survivorship-bias) fur
 **So, can a monkey beat Wall Street?** Against these three rules, it at least holds its own. None of the three strategies clearly beats random picking once failed companies are included. Each strategy has its strengths and weaknesses, and knowing which one to pick would require knowing what the market will do next. Perhaps the biggest lesson is about the data itself. A backtest can only be as honest as its dataset, and forgetting the companies that failed can make investing look much easier than it actually is.
 
 
-> **Plot (static): verdict heatmap**
->
-> **Shows:** the whole story in one picture.
->
-> **Axes:** rows = rules, columns = questions (beats the monkeys? after risk? after the bias? in bull markets? in bear markets?). Blue = the rule beats the monkeys, red = it loses, intensity = by how much.
-
-
 *Curious about the methods? Everything (code, statistical tests, details) is in our [GitHub repository](https://github.com/epfl-ada/ada2026-ada-2026-project-group-93).*
