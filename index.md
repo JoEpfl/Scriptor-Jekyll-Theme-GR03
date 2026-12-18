@@ -10,26 +10,29 @@ feature_image: images/Chimpanzee.png
 
 > "A blindfolded monkey throwing darts at a newspaper's financial pages could select a portfolio that would do just as well as one carefully selected by experts." <cite>Burton Malkiel, A Random Walk Down Wall Street (1973)</cite>
 
-## Introduction 
+## Introduction  
 
-Investment advice is full of simple rules: buy what has been rising, buy what is calm, buy what has just fallen. We put three of these rules against a thousand monkeys that pick stocks at random. A rule only shows skill if it ends up in the upper tail of what pure chance produces.
+Investment advice is full of simple rules: buy what has been rising, buy what is calm, buy what has just fallen. To test whether any of them actually work, we pit three such rules against a thousand monkeys picking stocks at random. A rule only shows real skill if it lands in the upper tail of what pure chance produces.
 
-*To be written: the three questions of the story (do the rules beat the monkeys, does survivorship bias change the answer, when do the rules win) and what the reader will discover.*
+Our analysis follows three questions:
 
-The first question is: Can simple stock-picking rules (momentum, low volatility, buy-the-dip) beat random portfolios ("monkeys") drawn from the same universe, and over which holding periods? 
-Multiple random portfolio have been drawn at a fixed date, as well as 3 portfolios with the 3 strategies, then were held for a fixed amount of time, and then compared.
-This was done at different picking dates, as well as different holding duration.
+1. **Can simple rules beat the monkeys?** We compare each strategy's performance with the full distribution of random portfolios.
+2. **When and why do they win or lose?** A strategy may beat chance in some market conditions and fall behind it in others, so we look at where each one's advantage comes from.
+3. **Is it all real?** Our dataset contains only stocks that survived, which can make some strategies look better than they are. We estimate how large this survivorship bias is and which strategy it inflates the most.
 
-The second question is: How much of what we observe is caused by survivorship bias in the dataset, and which strategy does it inflate most? 
+### Exploring the playground
+Monkeys and rules all shop in the same market: the Kaggle *Stock Market Dataset*, daily Yahoo Finance prices of the stocks and ETFs traded on NASDAQ, up to April 2020. We only use the stocks: 5,884 of them, some going back to 1962, about 24 million stock-days in total.
 
-The final reasearch question is how and when do the strategies outperfom the monkeys. Indeed, monkeys might win in some scenarios, while the strategies might outperfom the monkeys in other situations.
+Although some prices go back to 1962, the dataset holds too few stocks before the 1980s to draw many different portfolios. To give both monkeys and the rules enough stocks to pick from, we decided to limit the dataset from 1990 on, so that the pool has at least about 550 stocks to choose from.
 
-## The game
+One thing no cleaning can fix: 99.9% of the stocks in the dataset are still listed in April 2020. Firms that went bankrupt or disappeared are simply not there, so a monkey picking stocks in 1995 can only pick future survivors. We come back to this in "Is it all real?".
 
-*To be written: the dataset (daily prices of US stocks up to April 2020), how a monkey and a rule build a portfolio, and the holding periods we test.*
+
+### The game
 
 The monkey's process to construct a portfolio is very straight forward: On the given date, put all the stocks available on a wall, the throw a dart blindfolded on the wall, and pick the stock on which the dart landed. He repeats this until he picked enough stocks for his porfolio. 
 Of course, we do not possess a monkey, therefore this was done with a computer, which randomly draws a fixed number of stocks among the available ones. A picked stock cannot be picked again.
+
 
 For the financial professionals, they apply one of the following strategy:
 - The momentum strategy: Over the year preceeding the picking date, calculate and find the stocks with the highest return, and pick them.
@@ -49,7 +52,7 @@ For the financial professionals, they apply one of the following strategy:
 ### So, are monkeys better? Let’s find out.
 Here is how many stocks the monkeys and the rules can pick from at each purchase date, after the liquidity and history filters.
 
-{% include plotly.html file="available_assets.html" height=560 title="Total return of strategy and monkeys over periods" %}
+{% include plotly.html file="available_assets.html" height=560 title="Number of available stocks over time" %}
 
 
 
@@ -98,22 +101,38 @@ The following plot shows us how often each strategy beats 90% of the monkeys, co
 
 {% include plotly.html file="beat_rate_forest.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
 
+### Skill or luck ? 
 
-> **Plot (interactive): ECDF (cumulative distribution)**
->
-> **Shows:** whether the rules look like skill or luck. Pure luck gives a straight diagonal.
->
-> **Axes:** x = percentile of the rule among the monkeys (0 to 100), y = share of purchase dates below that percentile. One curve per rule, dashed diagonal = luck.
->
-> **Interaction:** dropdown for the holding period, hover to read the values.
+Below the diagonal, strategy finishes higher more often than luck. Above, it finishes low more often. 
 
-> **Plot (interactive): slope chart**
->
-> **Shows:** whether holding the stocks longer helps a rule.
->
-> **Axes:** x = holding period (6, 12, 36 months), y = median percentile among the monkeys. One line per rule with a confidence band, dashed line at 50 = median monkey.
->
-> **Interaction:** hover, click the legend to hide a rule.
+
+The shape stay the same and amplified as holding increase.
+
+
+The picture is clear at 36 months : 
+- Buy the dip : land high more often than luck almos everywhere. Only 27% dates are in the bottom half and 48% of them in top 5%. 
+- Momentum :  above, in the top 5% we have 42% of dates
+- Low volatility : well above the luck diagonal, 70% of dates in the bottom 25%. This fits the low-beta behaviour in a mostly rising market.
+
+
+The curves jump at both ends and are fairly flat in the middle. The rules are concentrated bets that behave very differently from a random portfolio. Many dates sit around 0 or 100, meaning the rule did worse or better than all monkeys.
+So every rule is extreme much more often than luck. 
+
+{% include plotly.html file="percentile_ecdf.html" height=560 title="ECDF (cumulative distribution)" %}
+
+
+### Holding or not Holding ? 
+
+At 6 months, nothing is significant. All CIs contain 50 and overlap, so the rules can't be told apart from luck or from each other.
+
+And about each strategy : 
+- Buy the dip : Only rule above 50 at every horizon, but it is significant only at 36 months.
+- Low volatility : Below 50 everywhere and significantly below at 12 and 36 months. This is consistent with a low-beta portfolio (on Sharpe ratio it ranks near the top).
+- Momentum : Same as low volatility, below 50 everywhere and significantly below at 12 and 36 months
+
+
+{% include plotly.html file="median_percentile_slope.html" height=560 title="whether holding the stocks longer helps a rule" %}
+
 
 > **Plot (interactive): scatter with marginal histograms (jointplot)**
 >
@@ -131,7 +150,14 @@ The following plot shows us how often each strategy beats 90% of the monkeys, co
 >
 > **Interaction:** slider to choose the start year, click the legend to hide a rule.
 
-*To be written: the answer to Part 1.*
+### Conclusion 
+
+So, overall, at the question :  Can simple rules beat the monkeys ? :
+- Over short holds periods (6,12 mounths), not really. Any of the 3 strategy can be told apart from a random portfolio. 
+- Over 36 mounths, it's better. But we have to take in count the survivor ship bias. Which will be discuss in Q4. 
+
+Our simple strategy can beat random on some measurement and horizons. But this advantage can be seen as a compensation to risk exposure rather than financial genius skills.
+
 
 ## Part 2: When do the rules win?
 
@@ -205,72 +231,56 @@ The six-month view shows why the distinction between mean and median matters. In
 
 In conclusion of this part, the results indicate that in a bull market, for short holding periods (6 months), no strategy is very good, and a monkey performs as well on average. For longer holding period, in a bull market it could be interesting to apply a buy the dip strategy. lastly, when the market is falling, so a bear period, it is advantageous to apply the low volatility strategy, especially if one holds onto the porfolio for a longer period of time. The only problem is, no one knows if the market is gonna rise or fall in the future, so this makes it more complicated to pick. Lastly, as we will see later, the dataset on which this simulation was performed is biased, so these results do not hold in a more general setting.
 
-## Is it statistically significant ?
+### Is it statistically significant?
 
-A thousand monkeys help us measure how well a rule did on one purchase date. They can't give us a thousand different versions of 2008. We picked new portfolios every five months, so consecutive 12-month windows share seven months of market history. One crash can affect several results.
+A thousand monkeys help us measure how well a rule did on one purchase date. They can’t give us a thousand different versions of 2008. We picked new portfolios every five months, so consecutive 12-month windows share about seven months of market history. One crash can affect several results.
 
-For each rule and holding period, we compared the average share of monkeys beaten on total return in bear and bull markets. We used Newey–West standard errors to account for overlapping windows and Holm's correction for testing nine differences at once. Four of the nine differences were statistically significant at the 5% level.
-<iframe
-  src="{{ '/assets/figures/bull_bear_significance.html' | relative_url }}"
-  title="Differences in the share of monkeys beaten in bear and bull markets, by rule and holding period"
-  width="100%"
-  height="620"
-  style="border:none; display:block;"
-  loading="lazy">
-</iframe>
-Low volatility ranked significantly higher in bear markets at all three horizons. Over 12 months, it beat 87.5% of the monkeys on average when the market fell, compared with 26.1% when it rose. That's a gap of 61.4 percentage points.
+We compared each rule’s average total return rank in bear and bull markets. A dot to the right of zero means the rule beat a larger share of the monkeys when the market fell. A dot to the left means it did better when the market rose.
 
-Does the gap survive if we remove the overlap? Switch to Non-overlapping windows. By keeping every third purchase date, we spaced our 12-month portfolios 15 months apart. Across the three possible starting dates, the gap for low volatility ranged from 49.0 to 70.3 points.
+{% include plotly.html file="bull_bear_significance.html" height=620 title="Differences in average rank between bear and bull markets" caption="Choose All windows and select a row to see both averages. The Holm p column accounts for all nine comparisons. Filled dots mark differences that pass the 5% threshold." %}
 
-Momentum ranked lower in bear markets. Only the 36-month gap of −36.0 points was significant in our main test. At 6 and 12 months, both adjusted p-values were 0.056, just above 0.05. Those two results were sensitive to how many neighbouring windows we included in the uncertainty estimate.
+**Four of the nine differences were statistically significant.** Low volatility ranked higher in bear markets at all three horizons. At 12 months, it beat **87.5%** of the monkeys on average when the market fell, compared with **26.1%** when it rose. That’s a gap of **61.4 percentage points**.
 
-For buy the dip, the average rank was lower in bear markets at all three horizons, but none of the differences was statistically significant.
+Does that gap survive if we remove the overlap? Switch to **Non-overlapping windows**. Keeping every third purchase spaces our 12-month portfolios 15 months apart. Depending on which of the first three purchases we start with, low volatility’s gap ranges from **+49.0 to +70.3 points**. The size changes, but the direction stays the same.
 
-How far can we generalise the 36-month results? All ten bear windows overlapped either 2002 or 2008. Once we set those years aside, we had no falling 36-month windows left to compare.
+**Momentum** ranked lower in bear markets. Only the 36-month gap of **−36.0 points** passed the test. At 6 and 12 months, both adjusted p-values were 0.056, just above 0.05. For **buy the dip**, none of the three gaps passed the test.
 
-## How did the portfolios react to the 2008 market crash ?
+<details class="behind" markdown="1">
+<summary><span class="behind-kind">Behind the maths</span> Why can a line miss zero while its dot stays hollow?</summary>
 
-Of those ten 36-month bear windows, six overlapped 2008. In those six, momentum beat just 5.4% of the monkeys on average, while low volatility beat 94.1%.
+Each line shows a 95% confidence interval for one comparison. We used Newey–West standard errors to account for the way results from nearby purchases can move together. We included up to 2, 3 and 8 previous purchase dates for the 6-, 12- and 36-month tests, respectively.
 
-Why did momentum struggle so much? One possible explanation is that since this strategy selects assets based on their strong past performance, it leaves it vulnerable when market trends change sharply. However, we would need to examine its holdings to confirm this explanation.
+With three rules and three holding periods, we have nine chances to flag a difference by accident. Holm’s correction accounts for all nine tests. For 12-month momentum, the p-value rose from 0.011 to 0.056 after adjustment, so the dot stays hollow. At 6 and 12 months, changing how many nearby purchases we included in the uncertainty estimate could move momentum across the 5% threshold.
 
-Low volatility's stronger showing is consistent with a more defensive portfolio whose assets may have suffered smaller losses during the crash. But strong relative performance does not necessarily mean that the portfolio made a profit.
+In the non-overlapping view, each dot shows the gap for one starting schedule with both bull and bear windows. The line spans the smallest and largest gaps across those schedules.
 
-This suggest that the competitiveness of random selection is sensitive to the investment window but also the strategy it is compared with.
+</details>
 
-{% include plotly.html file="momentum_low_volatility_timeline.html" height=600 %}
+How much of this pattern comes from just two downturns? All ten three-year bear windows included trading days in either 2002 or 2008. Once we set those years aside, we have no three-year bear windows left to compare. Let’s look at each crash separately.
 
-> **Plot (interactive): heatmap timeline**
->
-> **Shows:** when each rule beats the monkeys.
->
-> **Axes:** x = purchase date, y = rule (one row each). Colour = percentile among the monkeys (darker = beats more monkeys). Red bands = crashes, market line on top.
->
-> **Interaction:** hover a cell to see the date, the percentile and the market return.
+### What changed during the dot-com crash?
 
-> **Plot (interactive): scatter with trend line (one panel per rule)**
->
-> **Shows:** whether the direction of the market explains the result.
->
-> **Axes:** x = market return during the holding period, y = percentile of the rule among the monkeys. One dot per purchase date. A rising cloud = the rule wins when the market goes up.
->
-> **Interaction:** dropdown to choose the rule, hover to see the date. Spearman correlation shown on the plot.
+The shaded band marks purchases whose holding periods included at least one trading day of the crash, from **March 2000 to December 2002**. At **12 months**, the band includes both 1999 purchases. Switch to **6 months** and they drop out because we sold before the crash began.
 
-> **Plot (interactive): raincloud plot (half violin + dots)**
->
-> **Shows:** which rule wins in bull markets, bear markets and crises.
->
-> **Axes:** x = market regime (bull, bear, crisis), y = percentile among the monkeys. One half violin and one dot per purchase date for each rule.
->
-> **Interaction:** hover a dot to see the date.
+{% include plotly.html file="crisis_timeline_dotcom.html" height=520 title="Low volatility and momentum around the dot-com crash, 1999–2002" caption="Each point shows the share of monkeys beaten on total return. Hover over a purchase date to compare the rules. The dashed line marks 50%." %}
 
-> **Plot (interactive): animated line chart (small multiples)**
->
-> **Shows:** what happens to each rule during a crash.
->
-> **Axes:** x = months since the start of the crash, y = portfolio value. One panel per crash (dot-com, 2008, Covid), one line per rule, grey band = monkeys.
->
-> **Interaction:** play button to animate month by month, menu to choose the crash.
+**Five months were enough to reverse the ranking.** With **12 months** selected, look at **2 August 1999**. Momentum beat **95.8%** of the monkeys and low volatility beat just **7.3%**. At the next purchase, on **3 January 2000**, momentum beat **none** and low volatility beat **77.4%**.
+
+The market **rose 12.3%** over the year starting in August and **fell 14.2%** over the year starting in January. Both windows touched the crash, but only one ended with the market down.
+
+### How did the portfolios react to the 2008 market crash?
+
+This time we focus on **January to December 2008**. With **12 months** selected, follow the five shaded purchase dates. Three are in 2007 because those portfolios were still invested in 2008.
+
+{% include plotly.html file="crisis_timeline_2008.html" height=520 title="Low volatility and momentum around the financial crisis, 2005–2010" caption="Hover over a date to compare the two rules. At 36 months, even the portfolio bought in January 2005 was still invested on the first trading day of 2008." %}
+
+**Low volatility led on all five dates.** The market fell over each of those one-year windows. Low volatility beat **93.5%** of the monkeys on average, while momentum beat just **0.2%**. A rule can rank near the top simply by losing less than the monkeys.
+
+Look at the last shaded purchase and the first one after it. Over the year following **2 October 2008**, low volatility beat **98.6%** of the monkeys. Over the year following **2 March 2009**, it beat **none**. Momentum went from 0% to 1.5%. The two lines came together because low volatility lost its lead while momentum stayed near the bottom.
+
+At **36 months**, ten purchases in the chart overlap 2008. The market fell over the full three years in six of them. In those six, low volatility beat **94.1%** of the monkeys on average and momentum beat **5.4%**. These windows give us several views of the same crisis.
+
+Momentum buys past winners, which may struggle when market trends change sharply. Low volatility may have picked stocks that lost less ground. To check either explanation, we’d need to look at what the portfolios held. That brings us back to the monkeys’ dartboard. **Which companies were missing from it?**
 
 ## Part 3: Is it all real? Survivorship bias
 
@@ -280,7 +290,7 @@ How much does this flatter How much does this flatter the returns of monkeys and
 
 ### The companies that vanished
 
-{% include plotly.html file="survivorship_firms.html" height=500 title="Going back in time, our data loses most of the market" source="results_RQ2_survivorship_bias.ipynb" section="6" %}
+{% include plotly.html file="survivorship_firms.html" height=500 title="Going back in time, our data loses most of the market" source="results_RQ3_survivorship_bias.ipynb" section="1" %}
 
 In 1990, French's data counts 5,357 US firms. Ours has only 905 stocks for that year: **at most 17% of the market**. The real market peaked at about 6,650 firms at the end of 1997, then lost half of them by 2020: the dot-com crash, the 2008 crisis, mergers and fewer new listings. None of the firms that disappeared along the way are in our data. Our count, on the other hand, grows steadily towards 2020, because survivors accumulate.
 
@@ -288,7 +298,7 @@ In 1990, French's data counts 5,357 US firms. Ours has only 905 stocks for that 
 
 Not all stocks are affected equally. Each month, we rank stocks into ten groups (deciles), either by their return over the past year or by how much their price moves (volatility), and compare the average return of each group in both datasets.
 
-{% include plotly.html file="survivorship_deciles.html" height=500 title="Survivors look richer than the market really was" source="results_RQ2_survivorship_bias.ipynb" section="6.2" %}
+{% include plotly.html file="survivorship_deciles.html" height=500 title="Survivors look richer than the market really was" source="results_RQ3_survivorship_bias.ipynb" section="1" %}
 
 The bias sits at the **extremes**. Among last year's losers, survivors earn 14.0% per year against 3.8% for all firms: **+10 points**. Among last year's winners, 25.8% against 15.3%: **+11 points**. In the middle deciles, the two datasets differ by only 0 to 2 points. This makes sense: the firms that crash and disappear are mostly found among the big losers, and many past stars later fall and vanish too.
 
@@ -296,13 +306,13 @@ Switch to volatility and the most volatile stocks show the largest gap of all (+
 
 ### The further back, the bigger the problem
 
-{% include plotly.html file="survivorship_start_year.html" height=510 title="The further back we start, the bigger the survivorship bias" source="results_RQ2_survivorship_bias.ipynb" section="6.3" %}
+{% include plotly.html file="survivorship_start_year.html" height=510 title="The further back we start, the bigger the survivorship bias" source="results_RQ3_survivorship_bias.ipynb" section="2" %}
 
 The filter "still listed in 2020" is harsh for 1990 and almost harmless for 2015. Start investing in 1990 and survivors inflate the returns of past losers and past winners by about 10 points per year until 2020. Start in 2010 and the gap falls to about 5 points for losers and 2 points for winners.
 
 ### Our rules shop exactly where the bias is
 
-{% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" source="results_RQ2_survivorship_bias.ipynb" section="6.5" %}
+{% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" source="results_RQ3_survivorship_bias.ipynb" section="5" %}
 
 Look at the first column. Momentum spends 83% of its time in the winners decile, buy-the-dip 89% in the losers decile, and low volatility 94% in the calmest decile. The monkeys spread evenly, about 10% in each decile. So momentum and buy-the-dip sit right where the bias is largest, while low volatility sits in the only decile where it is negative.
 
@@ -314,7 +324,7 @@ The numbers in each panel give the resulting bias per year. Held for 6 months, m
 
 We now remove from every portfolio, rules and monkeys alike, the extra return its stocks owe to survivorship, and rank each rule among the 1000 monkeys again.
 
-{% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" source="results_RQ2_survivorship_bias.ipynb" section="6.6" %}
+{% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" source="results_RQ3_survivorship_bias.ipynb" section="6" %}
 
 - **Buy-the-dip falls the most.** Held 6 months, it went from beating 61% of the monkeys to only 20%. Held 36 months, from 88% to 73%. That last result was the only one of Part 1 clearly above the median monkey (95% confidence interval: 68 to 98). Once corrected, the interval becomes 28 to 93: it could be luck.
 - **Momentum gets even worse**, beating only 17%, 4% and 6% of the monkeys (6, 12 and 36 months).
@@ -348,9 +358,17 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 
 **In short:** buy-the-dip looked like the best rule, but much of its edge came from buying the losers that happened to survive. Once the dead firms are taken into account, no rule clearly beats the monkeys.
 
-*To be written: the answer to Part 3.*
 
 ## Conclusion: so, can a monkey beat Wall Street?
+
+At first glance, some rules seemed to work: buy-the-dip and momentum beat most monkeys over short holds, while low volatility did not. Yet none of them landed clearly in the upper tail of what pure chance produces, the bar we set for real skill. 
+
+Looking closer, success depended less on the rule than on the market it met. Low volatility turned out to be a bear-market strategy: over 12-month holds it beat 87.5% of the monkeys when the market fell, but only 26.1% when it rose. Momentum behaved the opposite way and collapsed in long downturns. But since our long bear markets come from just two crises, these patterns may say more about the dot-com crash and 2008 than about downturns in general.
+
+The results of the strategies got even worse we corrected for this survivorship bias. Buy-the-dip dropped from beating 61% of the monkeys to only 20% at 6 months, momentum fell to between 4% and 17%, and low volatility stayed near the middle of the pack. The only edge left, buy-the-dip over 36 months, has a confidence interval so wide that it could easily be luck.
+
+**So, can a monkey beat Wall Street?** Against these three rules, it at least holds its own. None of the three strategies clearly beats random picking once failed companies are included. What a rule really gives you is not skill but a bet on a certain kind of market: low volatility protects you in a crash, and momentum rides a rising market. The biggest lesson may be about the data rather than the strategies. A backtest can only be as honest as its dataset, and a dataset that forgets the companies that failed will always make investing look easier than it is.
+
 
 > **Plot (static): verdict heatmap**
 >
@@ -358,7 +376,5 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 >
 > **Axes:** rows = rules, columns = questions (beats the monkeys? after risk? after the bias? in bull markets? in bear markets?). Blue = the rule beats the monkeys, red = it loses, intensity = by how much.
 
-
-*To be written: the take-home message.*
 
 *Curious about the methods? Everything (code, statistical tests, details) is in our [GitHub repository](https://github.com/epfl-ada/ada2026-ada-2026-project-group-93).*
