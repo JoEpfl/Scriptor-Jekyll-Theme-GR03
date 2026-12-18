@@ -69,7 +69,7 @@ It's a great new ! It's show us the signature of pure luck in stock picking. Wit
 We the only times we see a non hat curve is around crisis period, [dot com bubble in 2000](#what-changed-during-the-dot-com-crash) and [subprime in 2008](#how-did-the-portfolios-react-to-the-2008-market-crash). Buy the dip strategy also has very good results in those period. But keep head cool, were going to talk about it later... 
 
 
-{% include plotly.html file="hist_monkey_total_return.html" height=560 title="Total return of strategy and monkeys over periods" %}
+{% include plotly.html file="hist_monkey_total_return.html" height=620 title="Total return of strategy and monkeys over periods" %}
 
 ### On the sharp ratio
 
@@ -79,7 +79,7 @@ The values are the luck distribution of risk-adjusted performance, meaning retur
 Also the distribution is more wider with longer holding periods. Meaning the noise shrinks with larger holding periods. And the distribution is more symmetrical than the return as the sharp ratio average the mean return with standard deviation of returns.
 
 
-{% include plotly.html file="hist_monkey_sharp.html" height=560 title="Sharp of strategy and monkeys over periods" %}
+{% include plotly.html file="hist_monkey_sharp.html" height=620 title="Sharp of strategy and monkeys over periods" %}
 
 ### How often strategy wins 
 
