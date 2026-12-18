@@ -128,11 +128,12 @@ And about each strategy :
 
 ### Conclusion 
 
-So, overall, at the question :  Can simple rules beat the monkeys ? :
-- Over short holds periods (6,12 mounths), not really. Any of the 3 strategy can be told apart from a random portfolio. 
-- Over 36 mounths, it's better. But we have to take into account the survivorship bias discussed in [Part 3](#part-3-is-it-all-real-survivorship-bias). 
+So, overall, to the question "Can simple rules beat the monkeys?":
 
-Our simple strategy can beat random on some measurement and horizons. But this advantage can be seen as a compensation to risk exposure rather than financial genius skills.
+- Over short holding periods (6 and 12 months), not really. None of the 3 strategies can be told apart from a random portfolio.
+- Over 36 months, the results are better. However, we have to take into account survivorship bias, which will be discussed in [Part 3](#part-3-is-it-all-real-survivorship-bias).
+
+Our simple strategies can beat random portfolios on some measures and horizons. However, this advantage looks more like compensation for risk exposure than genuine skill.
 
 
 ## Part 2: When do the rules win?
