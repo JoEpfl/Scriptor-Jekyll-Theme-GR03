@@ -30,7 +30,7 @@ One thing no cleaning can fix: 99.9% of the stocks in the dataset are still list
 
 ### The game
 
-The monkey's process to construct a portfolio is very straight forward: On the given date, put all the stocks available on a wall, the throw a dart blindfolded on the wall, and pick the stock on which the dart landed. He repeats this until he picked enough stocks for his porfolio. 
+The monkey's process to construct a portfolio is very straight forward: On the given date, put all the stocks available on a wall, then throw a dart blindfolded on the wall, and pick the stock on which the dart landed. He repeats this until he picked enough stocks for his porfolio. 
 Of course, we do not possess a monkey, therefore this was done with a computer, which randomly draws a fixed number of stocks among the available ones. A picked stock cannot be picked again.
 
 
@@ -70,7 +70,7 @@ Here is how many stocks the monkeys and the rules can pick from at each purchase
 *To be written: what "beating the monkeys" means (the percentile of a rule among the 1000 monkeys) and what we expect by pure luck.*
 
 ### Histograms of monkeys with strategy results** 
-Hopes you are a indiana jones fans, there gonna be a lots of hats ! 
+Hopes you are a indiana jones fans, there's gonna be a lots of hats ! 
 #### On the total return
 As we can see on this plots, the total return of the monkeys follows a hat shape on most of time period, relatively Gaussian. 
 It's a great new ! It's show us the signature of pure luck in stock picking. Witch is the objective of the the portfolio of monkeys. 
@@ -161,7 +161,7 @@ Our simple strategy can beat random on some measurement and horizons. But this a
 
 ## Part 2: When do the rules win?
 
-Does a rule’s edge over the monkeys depend on what the market does after we buy? We compared each rule with random portfolios bought on the same date and held for the same 6, 12 or 36 months. We call the percentage of monkeys a rule beats its **rank**. A rank of 70% means the rule beat 70% of the random portfolios in that window.
+Does a rule’s edge over the monkeys depend on what the market does after we buy? We compared each rule with random portfolios bought on the same date and held for the same 6, 12 or 36 months. We call the percentage of monkeys a rule beats its **rank**. A rank of 70% means the rule beat 70% of the random portfolios in the corresponding time window.
 
 ### What does the market look like?
 
@@ -185,7 +185,7 @@ For each holding window, we divide the closing index level on the sale date by i
 Falling markets were less common over longer holding periods in our sample. The market fell in 18 of 72 six-month windows (25%), 13 of 71 twelve-month windows (18%) and 10 of 66 three-year windows (15%).
 
 <details class="behind" style="max-width: var(--wide)">
-<summary><span class="behind-kind">View chart</span> When did the market rise or fall?</summary>
+<summary><span class="behind-kind">View chart</span> Detailed chart </summary>
 
 {% include plotly.html file="purchase_regimes.html" height=355 title="Market direction by purchase date and holding period" %}
 
@@ -197,18 +197,9 @@ Each dot below represents one purchase date. Read across to see the market retur
 
 {% include plotly.html file="market_scatter.html" height=520 title="Market returns and the share of monkeys beaten" caption="Choose a holding period to compare all three rules, or select one rule for a closer look." %}
 
-**Low volatility** stands out at 12 months (ρ = −0.66) and even more at six months (ρ = −0.76), when rising market returns are more closely associated with lower ranks.
+**Low volatility** stands out at 12 months (ρ = −0.66) and even more at six months (ρ = −0.76), when falling market returns are more closely associated with higher ranks.
 
 **Momentum** (ρ = +0.37) and **buy the dip** (ρ = +0.33) show weaker relationships in the opposite direction. Many of their dots sit near 0% or 100%. Depending on when we bought, the same rule could beat almost every monkey or almost none.
-
-<details class="behind" markdown="1">
-<summary><span class="behind-kind">Behind the maths</span> How do we calculate Spearman’s correlation (ρ)?</summary>
-
-For each rule and holding period, we rank the windows twice, first by market return and then by the percentage of monkeys beaten. Tied observations receive their average rank.
-
-We subtract the mean rank from each set of ranks to get two sets of deviations, <i>x</i> and <i>y</i>. Spearman’s correlation (ρ) is Σ(<i>xy</i>) / √[Σ(<i>x</i>²) × Σ(<i>y</i>²)], with each sum taken over all windows for that holding period. Because we use ranks, the relationship can be curved and still show a strong association.
-
-</details>
 
 ### How do bull and bear windows differ?
 
