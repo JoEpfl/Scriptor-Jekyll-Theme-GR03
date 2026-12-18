@@ -291,11 +291,11 @@ The filter "still listed in 2020" is harsh for 1990 and almost harmless for 2015
 
 {% include plotly.html file="survivorship_shopping.html" height=700 title="The rules buy where the bias is, then their stocks drift back" source="results_RQ3_survivorship_bias.ipynb" section="5" %}
 
-Look at the first column. Momentum spends 83% of its time in the winners decile, buy-the-dip 89% in the losers decile, and low volatility 94% in the calmest decile. The monkeys spread evenly, about 10% in each decile. So momentum and buy-the-dip sit right where the bias is largest, while low volatility sits in the only decile where it is negative.
+Each row is one rule and one holding period. On the left, where the portfolio spends its time: momentum 83% in the winners decile, buy-the-dip 89% in the losers decile, low volatility 94% in the calmest decile, while the monkeys spread evenly, about 10% in each. So momentum and buy-the-dip sit right where the bias is largest, and low volatility in the only decile where it is negative.
 
-Now move right. The longer a portfolio is held, the more its stocks drift back towards the middle: after 36 months, momentum spends only 29% of its time among the winners and buy-the-dip 39% among the losers. Low volatility barely moves: calm stocks stay calm.
+Read down each group: the longer a portfolio is held, the more its stocks drift back towards the middle. After 36 months, momentum spends only 29% of its time among the winners and buy-the-dip 39% among the losers. Calm stocks stay calm.
 
-The numbers in each panel give the resulting bias per year. Held for 6 months, momentum and buy-the-dip get about **+8.5% per year** from survivorship, three times more than the monkeys (+2.9%). Low volatility gets −2.3%.
+On the right, the resulting bias per year: open circle for a random monkey, filled dot for the rule. The grey bar between them is the head start that survivor-only data gives the rule over the monkeys it is ranked against. Held for 6 months, momentum and buy-the-dip get about **+8.4% per year**, against +2.9% for the monkeys. Low volatility gets −2.3%: the data handicap it. None of the whiskers (95% confidence intervals) reaches the monkey's circle.
 
 ### So, does the verdict survive?
 
