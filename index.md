@@ -16,9 +16,9 @@ Investment advice is full of simple rules: buy what has been rising, buy what is
 
 Our analysis follows three questions:
 
-1. **Can simple rules beat the monkeys?** We compare each strategy's performance with the full distribution of random portfolios.
-2. **When and why do they win or lose?** A strategy may beat chance in some market conditions and fall behind it in others, so we look at where each one's advantage comes from.
-3. **Is it all real?** Our dataset contains only stocks that survived, which can make some strategies look better than they are. We estimate how large this survivorship bias is and which strategy it inflates the most.
+1. **[Can simple rules beat the monkeys?](#part-1-can-simple-rules-beat-the-monkeys)** We compare each strategy's performance with the full distribution of random portfolios.
+2. **[When and why do they win or lose?](#part-2-when-do-the-rules-win)** A strategy may beat chance in some market conditions and fall behind it in others, so we look at where each one's advantage comes from.
+3. **[Is it all real?](#part-3-is-it-all-real-survivorship-bias)** Our dataset contains only stocks that survived, which can make some strategies look better than they are. We estimate how large this survivorship bias is and which strategy it inflates the most.
 
 ### Exploring the playground
 Monkeys and rules all shop in the same market: the Kaggle *Stock Market Dataset*, daily Yahoo Finance prices of the stocks and ETFs traded on NASDAQ, up to April 2020. We only use the stocks: 5,884 of them, some going back to 1962, about 24 million stock-days in total.
@@ -76,7 +76,7 @@ As we can see on this plots, the total return of the monkeys follows a hat shape
 It's a great new ! It's show us the signature of pure luck in stock picking. Witch is the objective of the the portfolio of monkeys. 
 
 
-We the only times we see a non hat curve is around crisis period, dot com bubble in 2000 and subprime in 2008. Buy the dip strategy also has very good results in those period. But keep head cool, were going to talk about it later... 
+We the only times we see a non hat curve is around crisis period, [dot com bubble in 2000](#what-changed-during-the-dot-com-crash) and [subprime in 2008](#how-did-the-portfolios-react-to-the-2008-market-crash). Buy the dip strategy also has very good results in those period. But keep head cool, were going to talk about it later... 
 
 
 {% include plotly.html file="hist_monkey_total_return.html" height=560 title="Total return of strategy and monkeys over periods" %}
@@ -94,7 +94,7 @@ Also the distribution is more wider with longer holding periods. Meaning the noi
 ### How often strategy wins 
 The following plot shows us how often each strategy beats 90% of the monkeys, compared with the 10% that pure luck gives. The remarkable points are :
 - The 36-month intervals are very wide, so the data can't say much at that horizon.
-- Buy the dip is clearly a good strategy for now, but we will talk about his bias later. 
+- Buy the dip is clearly a good strategy for now, but we will talk about [this bias](#part-3-is-it-all-real-survivorship-bias) later. 
 - Momentum and low volatility works better with small holdings periods. 
 - Low volatility don't really beat the monkeys. 
 
@@ -154,7 +154,7 @@ And about each strategy :
 
 So, overall, at the question :  Can simple rules beat the monkeys ? :
 - Over short holds periods (6,12 mounths), not really. Any of the 3 strategy can be told apart from a random portfolio. 
-- Over 36 mounths, it's better. But we have to take in count the survivor ship bias. Which will be discuss in Q4. 
+- Over 36 mounths, it's better. But we have to take into account the survivorship bias discussed in [Part 3](#part-3-is-it-all-real-survivorship-bias). 
 
 Our simple strategy can beat random on some measurement and horizons. But this advantage can be seen as a compensation to risk exposure rather than financial genius skills.
 
@@ -169,7 +169,7 @@ To tell whether the market rose or fell, we need a benchmark independent of our 
 
 {% include plotly.html file="market.html" height=420 title="The US market since 1990" caption="The index starts at 100. A level of 150 means the investment has grown by 50%." %}
 
-The market rose over the simulation period, but two steep falls stand out. The first followed the bursting of the dot-com bubble in 2000 and continued into 2002. The second came during the financial crisis of 2008, when Lehman Brothers collapsed.
+The market rose over the simulation period, but two steep falls stand out. The first followed the bursting of the [dot-com bubble](#what-changed-during-the-dot-com-crash) in 2000 and continued into 2002. The second came during the [financial crisis of 2008](#how-did-the-portfolios-react-to-the-2008-market-crash), when Lehman Brothers collapsed.
 
 <details class="behind" markdown="1">
 <summary><span class="behind-kind">Behind the maths</span> How did we build the market index?</summary>
@@ -211,7 +211,7 @@ Start with **Mean** and **Return**. Each row compares the same rule over the sam
 
 **Buy the dip** improved with time. In bull markets, its average rank rose from 53.6% at six months to 70.1% at three years. Buying last year’s losers gives a portfolio a chance to benefit if those stocks recover, and a longer holding period gives them more time to do so. Even in bear markets, its average rank reached 54.6% at three years.
 
-**Momentum** barely cleared the halfway mark in its best case, averaging 51.2% over six months in bull markets. In bear markets, its average rank fell from 25.5% at six months to 3.2% at three years. Our sample leaves out firms that disappeared before 2020. That may have spared the monkeys some costly picks, a possibility we examine in Part 3.
+**Momentum** barely cleared the halfway mark in its best case, averaging 51.2% over six months in bull markets. In bear markets, its average rank fell from 25.5% at six months to 3.2% at three years. Our sample leaves out firms that disappeared before 2020. That may have spared the monkeys some costly picks, a possibility we examine in [Part 3](#part-3-is-it-all-real-survivorship-bias).
 
 Now switch to **Sharpe ratio**. This measure compares excess return with the risk taken to earn it. Low volatility now beats more than half the monkeys on average even in bull markets, at all three horizons. Its advantage in falling markets remains, but the gap between bull and bear markets narrows.
 
@@ -219,7 +219,7 @@ Now switch to **Sharpe ratio**. This measure compares excess return with the ris
 
 ### How much variation do the averages hide?
 
-Each dot shows the total return rank for one window. We keep windows that overlap the dot-com crash or the 2008 financial crisis and classify them by the market’s return over the full holding period.
+Each dot shows the total return rank for one window. We keep windows that overlap the [dot-com crash](#what-changed-during-the-dot-com-crash) or the [2008 financial crisis](#how-did-the-portfolios-react-to-the-2008-market-crash) and classify them by the market’s return over the full holding period.
 
 {% include plotly.html file="bull_bear_raincloud_horizontal.html" height=572 title="The spread of ranks across purchase dates" caption="The black mark shows the median and the gold diamond shows the mean. The grey segment spans the middle half of the ranks, from the 25th to the 75th percentile." %}
 
@@ -227,7 +227,7 @@ At 12 months, buy the dip has a wide spread of ranks in bull markets. Low volati
 
 The six-month view shows why the distinction between mean and median matters. In bear markets, buy the dip beat 33.5% of the monkeys on average, yet its median rank was only 1.3%. Momentum shows a similar split, with a mean of 25.5% and a median of 1.8%. A few strong windows pulled both averages up.
 
-In conclusion of this part, the results indicate that in a bull market, for short holding periods (6 months), no strategy is very good, and a monkey performs as well on average. For longer holding period, in a bull market it could be interesting to apply a buy the dip strategy. lastly, when the market is falling, so a bear period, it is advantageous to apply the low volatility strategy, especially if one holds onto the porfolio for a longer period of time. The only problem is, no one knows if the market is gonna rise or fall in the future, so this makes it more complicated to pick. Lastly, as we will see later, the dataset on which this simulation was performed is biased, so these results do not hold in a more general setting.
+In bull markets, the monkeys did about as well as any strategy over six months, but buying the dip gained an edge over longer periods. In bear markets, low volatility performed best, especially over longer holds. The catch is that we can’t predict which way the market will go. As [Part 3](#part-3-is-it-all-real-survivorship-bias) shows, survivorship bias also limits how far we can generalise these results.
 
 ### Is it statistically significant?
 
@@ -254,7 +254,7 @@ In the non-overlapping view, each dot shows the gap for one starting schedule wi
 
 </details>
 
-How much of this pattern comes from just two downturns? All ten three-year bear windows included trading days in either 2002 or 2008. Once we set those years aside, we have no three-year bear windows left to compare. Let’s look at each crash separately.
+How much of this pattern comes from just two downturns? All ten three-year bear windows included trading days in either [2002](#what-changed-during-the-dot-com-crash) or [2008](#how-did-the-portfolios-react-to-the-2008-market-crash). Once we set those years aside, we have no three-year bear windows left to compare. Let’s look at each crash separately.
 
 ### What changed during the dot-com crash?
 
@@ -278,7 +278,7 @@ Look at the last shaded purchase and the first one after it. Over the year follo
 
 At **36 months**, ten purchases in the chart overlap 2008. The market fell over the full three years in six of them. In those six, low volatility beat **94.1%** of the monkeys on average and momentum beat **5.4%**. These windows give us several views of the same crisis.
 
-Momentum buys past winners, which may struggle when market trends change sharply. Low volatility may have picked stocks that lost less ground. To check either explanation, we’d need to look at what the portfolios held. That brings us back to the monkeys’ dartboard. **Which companies were missing from it?**
+Momentum buys past winners, which may struggle when market trends change sharply. Low volatility may have picked stocks that lost less ground. To check either explanation, we’d need to look at what the portfolios held. That brings us back to the monkeys’ dartboard. **[Which companies were missing from it?](#the-companies-that-vanished)**
 
 ## Part 3: Is it all real? Survivorship bias
 
@@ -324,7 +324,7 @@ We now remove from every portfolio, rules and monkeys alike, the extra return it
 
 {% include plotly.html file="survivorship_verdict.html" height=520 title="Corrected for survivorship: who still beats the monkeys?" source="results_RQ3_survivorship_bias.ipynb" section="6" %}
 
-- **Buy-the-dip falls the most.** Held 6 months, it went from beating 61% of the monkeys to only 20%. Held 36 months, from 88% to 73%. That last result was the only one of Part 1 clearly above the median monkey (95% confidence interval: 68 to 98). Once corrected, the interval becomes 28 to 93: it could be luck.
+- **Buy-the-dip falls the most.** Held 6 months, it went from beating 61% of the monkeys to only 20%. Held 36 months, from 88% to 73%. That last result was the only one of [Part 1](#part-1-can-simple-rules-beat-the-monkeys) clearly above the median monkey (95% confidence interval: 68 to 98). Once corrected, the interval becomes 28 to 93: it could be luck.
 - **Momentum gets even worse**, beating only 17%, 4% and 6% of the monkeys (6, 12 and 36 months).
 - **Low volatility climbs back** towards the median monkey: 51%, 48% and 38%. Its poor raw result was partly caused by the survivorship bias working *against* it.
 
@@ -359,11 +359,11 @@ The monkeys are not spared either: their stocks are survivors too. Corrected, th
 
 ## Conclusion: so, can a monkey beat Wall Street?
 
-At first glance, some rules seemed to work: buy-the-dip and momentum beat most monkeys over short holds, while low volatility did not. Yet none of them landed clearly in the upper tail of what pure chance produces, the bar we set for real skill. 
+At first glance, some rules seemed to work: buy-the-dip and momentum beat most monkeys over short holds, while low volatility did not. Yet none of them landed clearly in the [upper tail of what pure chance produces](#part-1-can-simple-rules-beat-the-monkeys), the bar we set for real skill. 
 
-Looking closer, success depended less on the rule than on the market it met. Low volatility turned out to be a bear-market strategy: over 12-month holds it beat 87.5% of the monkeys when the market fell, but only 26.1% when it rose. Momentum behaved the opposite way and collapsed in long downturns. But since our long bear markets come from just two crises, these patterns may say more about the dot-com crash and 2008 than about downturns in general.
+Looking closer, success depended less on the rule than on [the market it met](#part-2-when-do-the-rules-win). Low volatility turned out to be a bear-market strategy: over 12-month holds it beat 87.5% of the monkeys when the market fell, but only 26.1% when it rose. Momentum behaved the opposite way and collapsed in long downturns. But since our long bear markets come from just two crises, these patterns may say more about the [dot-com crash](#what-changed-during-the-dot-com-crash) and [2008](#how-did-the-portfolios-react-to-the-2008-market-crash) than about downturns in general.
 
-The results of the strategies got even worse we corrected for this survivorship bias. Buy-the-dip dropped from beating 61% of the monkeys to only 20% at 6 months, momentum fell to between 4% and 17%, and low volatility stayed near the middle of the pack. The only edge left, buy-the-dip over 36 months, has a confidence interval so wide that it could easily be luck.
+The results of the strategies got even worse we corrected for this [survivorship bias](#part-3-is-it-all-real-survivorship-bias). Buy-the-dip dropped from beating 61% of the monkeys to only 20% at 6 months, momentum fell to between 4% and 17%, and low volatility stayed near the middle of the pack. The only edge left, buy-the-dip over 36 months, has a confidence interval so wide that it could easily be luck.
 
 **So, can a monkey beat Wall Street?** Against these three rules, it at least holds its own. None of the three strategies clearly beats random picking once failed companies are included. What a rule really gives you is not skill but a bet on a certain kind of market: low volatility protects you in a crash, and momentum rides a rising market. The biggest lesson may be about the data rather than the strategies. A backtest can only be as honest as its dataset, and a dataset that forgets the companies that failed will always make investing look easier than it is.
 
