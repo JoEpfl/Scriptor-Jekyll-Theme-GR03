@@ -127,7 +127,7 @@ sources:
 team_name: "TheDevilWearsPrADA"
 team:
   - name: "Jonathan"
-    role: "Liquidity filter, survivorship bias"
+    role: "Portfolio creation, market and time period analysis"
   - name: "Lisa-Marie"
     role: "Survivorship bias, data story design"
   - name: "Ondřej"
