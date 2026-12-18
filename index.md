@@ -169,7 +169,7 @@ To tell whether the market rose or fell, we need a benchmark independent of our 
 
 {% include plotly.html file="market.html" height=420 title="The US market since 1990" caption="The index starts at 100. A level of 150 means the investment has grown by 50%." %}
 
-The market rose over the simulation period, but two steep falls stand out. The first followed the bursting of the [dot-com bubble](#what-changed-during-the-dot-com-crash) in 2000 and continued into 2002. The second came during the [financial crisis of 2008](#how-did-the-portfolios-react-to-the-2008-market-crash), when Lehman Brothers collapsed.
+The market followed a general upward trend since 1990, but two steep falls stand out. The first followed the bursting of the [dot-com bubble](#what-changed-during-the-dot-com-crash) in 2000 and continued into 2002. The second came during the [financial crisis of 2008](#how-did-the-portfolios-react-to-the-2008-market-crash), when Lehman Brothers collapsed, causing massive financial troubles around the world.
 
 <details class="behind" markdown="1">
 <summary><span class="behind-kind">Behind the maths</span> How did we build the market index?</summary>
@@ -197,9 +197,9 @@ Each dot below represents one purchase date. Read across to see the market retur
 
 {% include plotly.html file="market_scatter.html" height=520 title="Market returns and the share of monkeys beaten" caption="Choose a holding period to compare all three rules, or select one rule for a closer look." %}
 
-**Low volatility** stands out at 12 months (ρ = −0.66) and even more at six months (ρ = −0.76), when falling market returns are more closely associated with higher ranks.
+**Low volatility** stands out at 12 months (ρ = −0.66) and even more at six months (ρ = −0.76), when falling market returns are more closely associated with higher ranks. This makes sense, as less volatile stocks tend to fall less when the market drops.
 
-**Momentum** (ρ = +0.37) and **buy the dip** (ρ = +0.33) show weaker relationships in the opposite direction. Many of their dots sit near 0% or 100%. Depending on when we bought, the same rule could beat almost every monkey or almost none.
+**Momentum** (ρ = +0.37) and **buy the dip** (ρ = +0.33) show weaker positive correlations. Depending on when we bought, the same rule could beat almost every monkey or almost none.
 
 ### How do bull and bear windows differ?
 
@@ -207,27 +207,27 @@ Start with **Mean** and **Return**. Each row compares the same rule over the sam
 
 {% include plotly.html file="bull_bear.html" height=630 title="How each rule ranks in bull and bear markets" caption="The mean averages the ranks across windows. The median is the middle rank. Choose By strategy to compare holding periods within each rule." %}
 
-**Low volatility** shows the largest gap. Over 36 months, it beat an average of 79.8% of the monkeys in falling markets and just 13.4% in rising markets. It beat more than half the monkeys on average at all three horizons when the market fell.
+**Low volatility** shows the largest gap. Over 36 months, it beat an average of 79.8% of the monkeys in falling markets and just 13.4% in rising markets. In bear markets, it beat over half the monkeys on average across all holding periods. **Keep in mind that outperforming the monkeys does not necessarily mean making a profit. It may simply mean losing less.**
 
-**Buy the dip** improved with time. In bull markets, its average rank rose from 53.6% at six months to 70.1% at three years. Buying last year’s losers gives a portfolio a chance to benefit if those stocks recover, and a longer holding period gives them more time to do so. Even in bear markets, its average rank reached 54.6% at three years.
+**Buy the dip** improved with time. In bull markets, its average rank rose from 53.6% at six months to 70.1% at three years. Given the market’s general upward trend, longer holding periods give last year’s losers more time to recover. Even in bear markets, its average rank reached 54.6% at three years.
 
-**Momentum** barely cleared the halfway mark in its best case, averaging 51.2% over six months in bull markets. In bear markets, its average rank fell from 25.5% at six months to 3.2% at three years. Our sample leaves out firms that disappeared before 2020. That may have spared the monkeys some costly picks, a possibility we examine in [Part 3](#part-3-is-it-all-real-survivorship-bias).
+**Momentum** barely cleared the halfway mark in its best case, averaging 51.2% over six months in bull markets. In bear markets, its average rank fell from 25.5% at six months to 3.2% at three years. Excluding firms that disappeared before 2020 may have spared the monkeys some costly picks, making them harder to beat. More on this in [Part 3](#part-3-is-it-all-real-survivorship-bias).
 
-Now switch to **Sharpe ratio**. This measure compares excess return with the risk taken to earn it. Low volatility now beats more than half the monkeys on average even in bull markets, at all three horizons. Its advantage in falling markets remains, but the gap between bull and bear markets narrows.
+Now switch to **Sharpe ratio**. This measure compares excess return with the risk taken to earn it. Once we account for risk, low volatility beats more than half the monkeys on average even in bull markets, at all three holding periods. Its advantage in falling markets remains, but the gap between bull and bear markets narrows for all three strategies.
 
-**Buy the dip** flips direction. Its average Sharpe rank is higher in bear markets than in bull markets at every horizon. At 36 months in rising markets, its average rank drops from 70.1% on total return to 44.6% on the Sharpe ratio. The extra return came with enough volatility to change how the rule compared with the monkeys.
+**Buy the dip** flips direction. Its average Sharpe rank is higher in bear markets than in bull markets across all holding periods. At 36 months in rising markets, its average rank drops from 70.1% on total return to 44.6% on the Sharpe ratio. This suggests that higher returns in bull markets come at the cost of taking on more risk.
 
 ### How much variation do the averages hide?
 
-Each dot shows the total return rank for one window. We keep windows that overlap the [dot-com crash](#what-changed-during-the-dot-com-crash) or the [2008 financial crisis](#how-did-the-portfolios-react-to-the-2008-market-crash) and classify them by the market’s return over the full holding period.
+Averages alone may not tell the whole story. Each dot shows the total return rank for one window. We keep windows that overlap the [dot-com crash](#what-changed-during-the-dot-com-crash) or the [2008 financial crisis](#how-did-the-portfolios-react-to-the-2008-market-crash) and classify them by the market’s return over the full holding period.
 
 {% include plotly.html file="bull_bear_raincloud_horizontal.html" height=572 title="The spread of ranks across purchase dates" caption="The black mark shows the median and the gold diamond shows the mean. The grey segment spans the middle half of the ranks, from the 25th to the 75th percentile." %}
 
-At 12 months, buy the dip has a wide spread of ranks in bull markets. Low volatility in bear markets is more consistent, with ranks clustered near the top. Switch to 36 months and look at momentum in bear markets. Its median rank is just 0.1%.
+At 12 months, buy the dip has a wide spread of ranks in bull markets. Low volatility in bear markets is more consistent, with ranks clustered near the top. Momentum performs particularly poorly over longer holding periods, with a median rank of just 0.1% in bear markets at 36 months.
 
-The six-month view shows why the distinction between mean and median matters. In bear markets, buy the dip beat 33.5% of the monkeys on average, yet its median rank was only 1.3%. Momentum shows a similar split, with a mean of 25.5% and a median of 1.8%. A few strong windows pulled both averages up.
+The six-month view shows why the distinction between mean and median matters. In bear markets, buy the dip beat 33.5% of the monkeys on average, yet its median rank was only 1.3%. Momentum shows a similar split, with a mean of 25.5% and a median of 1.8%. A few strong windows pulled both averages up, masking how poorly these strategies typically performed.
 
-In bull markets, the monkeys did about as well as any strategy over six months, but buying the dip gained an edge over longer periods. In bear markets, low volatility performed best, especially over longer holds. The catch is that we can’t predict which way the market will go. As [Part 3](#part-3-is-it-all-real-survivorship-bias) shows, survivorship bias also limits how far we can generalise these results.
+In bull markets, the monkeys did about as well as any strategy over six months, but buying the dip gained an edge over longer periods. In bear markets, low volatility performed best, especially over longer holding periods. The catch is that we can’t predict which way the market will go, making it much harder to choose a strategy. As [Part 3](#part-3-is-it-all-real-survivorship-bias) shows, survivorship bias also limits how far we can generalise these results.
 
 ### Is it statistically significant?
 
