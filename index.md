@@ -12,7 +12,7 @@ feature_image: images/Chimpanzee.png
 
 ## Introduction  
 
-Investment advice is full of simple rules: buy what has been rising, buy what is calm, buy what has just fallen. To test whether any of them actually work, we pit three such rules against a thousand monkeys picking stocks at random. A rule only shows real skill if it lands in the upper tail of what pure chance produces.
+Investment advice is full of simple rules: buy what has been rising, buy what is calm, buy what has just fallen. To test whether any of them actually work, we put three such rules against a thousand monkeys picking stocks at random. A rule only shows real skill if it lands in the upper tail of what pure chance produces.
 
 Our analysis follows three questions:
 
