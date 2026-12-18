@@ -118,7 +118,7 @@ The picture is clear at 36 months :
 The curves jump at both ends and are fairly flat in the middle. The rules are concentrated bets that behave very differently from a random portfolio. Many dates sit around 0 or 100, meaning the rule did worse or better than all monkeys.
 So every rule is extreme much more often than luck. 
 
-{% include plotly.html file="percentile_ecdf.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
+{% include plotly.html file="percentile_ecdf.html" height=560 title="ECDF (cumulative distribution)" %}
 
 
 ### Holding or not Holding ? 
@@ -131,7 +131,7 @@ And about each strategy :
 - Momentum : Same as low volatility, below 50 everywhere and significantly below at 12 and 36 months
 
 
-{% include plotly.html file="median_percentile_slope.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
+{% include plotly.html file="median_percentile_slope.html" height=560 title="whether holding the stocks longer helps a rule" %}
 
 
 > **Plot (interactive): scatter with marginal histograms (jointplot)**
@@ -150,7 +150,14 @@ And about each strategy :
 >
 > **Interaction:** slider to choose the start year, click the legend to hide a rule.
 
-*To be written: the answer to Part 1.*
+### Conclusion 
+
+So, overall, at the question :  Can simple rules beat the monkeys ? :
+- Over short holds periods (6,12 mounths), not really. Any of the 3 strategy can be told apart from a random portfolio. 
+- Over 36 mounths, it's better. But we have to take in count the survivor ship bias. Which will be discuss in Q4. 
+
+Our simple strategy can beat random on some measurement and horizons. But this advantage can be seen as a compensation to risk exposure rather than financial genius skills.
+
 
 ## Part 2: When do the rules win?
 
