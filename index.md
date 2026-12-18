@@ -55,20 +55,10 @@ Here is how many stocks the monkeys and the rules can pick from at each purchase
 {% include plotly.html file="available_assets.html" height=560 title="Number of available stocks over time" %}
 
 
-
-
-> **Plot (interactive): line chart with shaded crashes**
->
-> **Shows:** what the whole US market did over 30 years (French market return, dead firms included), and the bull, bear and crisis periods used later.
->
-> **Axes:** x = year, y = growth of $1 invested in the market. Red bands = dot-com crash, 2008 and Covid.
->
-> **Interaction:** hover to see the date and the crash name, range slider to zoom on a period.
-
 ## Part 1: Can simple rules beat the monkeys?
-
+<!--
 *To be written: what "beating the monkeys" means (the percentile of a rule among the 1000 monkeys) and what we expect by pure luck.*
-
+-->
 ### Histograms of monkeys with strategy results** 
 Hopes you are a indiana jones fans, there's gonna be a lots of hats ! 
 #### On the total return
@@ -92,11 +82,14 @@ Also the distribution is more wider with longer holding periods. Meaning the noi
 {% include plotly.html file="hist_monkey_sharp.html" height=560 title="Sharp of strategy and monkeys over periods" %}
 
 ### How often strategy wins 
+
+
 The following plot shows us how often each strategy beats 90% of the monkeys, compared with the 10% that pure luck gives. The remarkable points are :
-- The 36-month intervals are very wide, so the data can't say much at that horizon.
 - Buy the dip is clearly a good strategy for now, but we will talk about [this bias](#part-3-is-it-all-real-survivorship-bias) later. 
-- Momentum and low volatility works better with small holdings periods. 
+- Momentum and low volatility works better with small holdings periods. It's the opposit for the buy the dip 
 - Low volatility don't really beat the monkeys. 
+
+So, overall, the strategy seems to be a bit better than the monkeky on individual purchase dates. But we will have to take in count the survivorship bias (RQ3)
 
 
 {% include plotly.html file="beat_rate_forest.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
@@ -108,12 +101,10 @@ Below the diagonal, strategy finishes higher more often than luck. Above, it fin
 
 The shape stay the same and amplified as holding increase.
 
-
 The picture is clear at 36 months : 
-- Buy the dip : land high more often than luck almos everywhere. Only 27% dates are in the bottom half and 48% of them in top 5%. 
-- Momentum :  above, in the top 5% we have 42% of dates
+- Buy the dip : land high more often than luck almos everywhere. Only 27% dates are in the bottom half and 45% of them in top 5%. 
+- Momentum :  above, in the bottom 5% we have 44% of dates
 - Low volatility : well above the luck diagonal, 70% of dates in the bottom 25%. This fits the low-beta behaviour in a mostly rising market.
-
 
 The curves jump at both ends and are fairly flat in the middle. The rules are concentrated bets that behave very differently from a random portfolio. Many dates sit around 0 or 100, meaning the rule did worse or better than all monkeys.
 So every rule is extreme much more often than luck. 
@@ -134,21 +125,6 @@ And about each strategy :
 {% include plotly.html file="median_percentile_slope.html" height=560 title="whether holding the stocks longer helps a rule" %}
 
 
-> **Plot (interactive): scatter with marginal histograms (jointplot)**
->
-> **Shows:** whether taking risk into account changes the verdict.
->
-> **Axes:** x = percentile on return, y = percentile on Sharpe ratio. One dot per purchase date, coloured by rule, dashed diagonal. Below the diagonal = good return but too risky.
->
-> **Interaction:** hover to see the date, click the legend to show one rule only.
-
-> **Plot (interactive): line chart with a monkey band**
->
-> **Shows:** how much money you would have made by following each rule.
->
-> **Axes:** x = year, y = value of $1000 reinvested every 12 months. One line per rule, grey line = median monkey, grey band = 5% to 95% of the monkeys.
->
-> **Interaction:** slider to choose the start year, click the legend to hide a rule.
 
 ### Conclusion 
 
