@@ -46,7 +46,7 @@ For the financial professionals, they apply one of the following strategy:
 
 </details>
 
-So, are monkey better ? Let's find out.
+### So, are monkeys better? Let’s find out.
 Here is how many stocks the monkeys and the rules can pick from at each purchase date, after the liquidity and history filters.
 
 {% include plotly.html file="available_assets.html" height=560 title="Total return of strategy and monkeys over periods" %}
@@ -160,20 +160,20 @@ Falling markets were less common over longer holding periods in our sample. The 
 
 ### Does market direction matter?
 
-Each dot below represents one purchase date. Read across to see the market return over the holding period and up to see the share of monkeys the rule beat. The fitted line shows the linear trend. Spearman’s ρ tells us whether higher market returns tend to go with higher or lower ranks.
+Each dot below represents one purchase date. Read across to see the market return over the holding period and up to see the share of monkeys the rule beat. The fitted line shows the linear trend. Spearman’s correlation (ρ) tells us whether higher market returns tend to go with higher or lower ranks.
 
 {% include plotly.html file="market_scatter.html" height=520 title="Market returns and the share of monkeys beaten" caption="Choose a holding period to compare all three rules, or select one rule for a closer look." %}
 
-At 12 months, **low volatility** stands out. Its rank tends to fall as the market rises (ρ = −0.66). One possible explanation is that stocks with smaller price swings lose less ground in downturns. A portfolio can lose money and still beat most of the monkeys if they lose more.
+**Low volatility** stands out at 12 months (ρ = −0.66) and even more at six months (ρ = −0.76), when rising market returns are more closely associated with lower ranks.
 
 **Momentum** (ρ = +0.37) and **buy the dip** (ρ = +0.33) show weaker relationships in the opposite direction. Many of their dots sit near 0% or 100%. Depending on when we bought, the same rule could beat almost every monkey or almost none.
 
 <details class="behind" markdown="1">
-<summary><span class="behind-kind">Behind the maths</span> How do we calculate Spearman’s ρ?</summary>
+<summary><span class="behind-kind">Behind the maths</span> How do we calculate Spearman’s correlation (ρ)?</summary>
 
 For each rule and holding period, we rank the windows twice, first by market return and then by the percentage of monkeys beaten. Tied observations receive their average rank.
 
-We subtract the mean rank from each set of ranks to get two sets of deviations, <i>x</i> and <i>y</i>. Spearman’s ρ is Σ(<i>xy</i>) / √[Σ(<i>x</i>²) × Σ(<i>y</i>²)], with each sum taken over all windows for that holding period. Because we use ranks, the relationship can be curved and still show a strong association.
+We subtract the mean rank from each set of ranks to get two sets of deviations, <i>x</i> and <i>y</i>. Spearman’s correlation (ρ) is Σ(<i>xy</i>) / √[Σ(<i>x</i>²) × Σ(<i>y</i>²)], with each sum taken over all windows for that holding period. Because we use ranks, the relationship can be curved and still show a strong association.
 
 </details>
 
@@ -189,9 +189,9 @@ Start with **Mean** and **Return**. Each row compares the same rule over the sam
 
 **Momentum** barely cleared the halfway mark in its best case, averaging 51.2% over six months in bull markets. In bear markets, its average rank fell from 25.5% at six months to 3.2% at three years. Our sample leaves out firms that disappeared before 2020. That may have spared the monkeys some costly picks, a possibility we examine in Part 3.
 
-Now switch to **Sharpe ratio**. This measure compares excess return with the risk taken to earn it. Low volatility now beats more than half the monkeys on average even in bull markets, at all three horizons. Its advantage in falling markets remains, but the gap narrows.
+Now switch to **Sharpe ratio**. This measure compares excess return with the risk taken to earn it. Low volatility now beats more than half the monkeys on average even in bull markets, at all three horizons. Its advantage in falling markets remains, but the gap between bull and bear markets narrows.
 
-Buy the dip flips direction. Its average Sharpe rank is higher in bear markets than in bull markets at every horizon. At 36 months in rising markets, its average rank drops from 70.1% on total return to 44.6% on the Sharpe ratio. The extra return came with enough volatility to change how the rule compared with the monkeys.
+**Buy the dip** flips direction. Its average Sharpe rank is higher in bear markets than in bull markets at every horizon. At 36 months in rising markets, its average rank drops from 70.1% on total return to 44.6% on the Sharpe ratio. The extra return came with enough volatility to change how the rule compared with the monkeys.
 
 ### How much variation do the averages hide?
 
@@ -203,7 +203,7 @@ At 12 months, buy the dip has a wide spread of ranks in bull markets. Low volati
 
 The six-month view shows why the distinction between mean and median matters. In bear markets, buy the dip beat 33.5% of the monkeys on average, yet its median rank was only 1.3%. Momentum shows a similar split, with a mean of 25.5% and a median of 1.8%. A few strong windows pulled both averages up.
 
-**So when did the rules win?** In rising markets, no rule had much of an edge over six months. Over three years, buy the dip pulled ahead. When the market fell, low volatility had the strongest results. The catch is that we only know which way the market went after the holding period ends. These patterns describe our sample, and the missing firms give us another reason to be cautious.
+In conclusion of this part, the results indicate that in a bull market, for short holding periods (6 months), no strategy is very good, and a monkey performs as well on average. For longer holding period, in a bull market it could be interesting to apply a buy the dip strategy. lastly, when the market is falling, so a bear period, it is advantageous to apply the low volatility strategy, especially if one holds onto the porfolio for a longer period of time. The only problem is, no one knows if the market is gonna rise or fall in the future, so this makes it more complicated to pick. Lastly, as we will see later, the dataset on which this simulation was performed is biased, so these results do not hold in a more general setting.
 
 ## Is it statistically significant ?
 
