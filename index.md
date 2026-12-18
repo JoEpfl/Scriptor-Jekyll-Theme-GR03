@@ -103,15 +103,32 @@ The following plot shows us how often each strategy beats 90% of the monkeys, co
 
 ### Skill or luck ? 
 
-whether the rules look like skill or luck. Pure luck gives a straight diagonal.
+Below the diagonal, strategy finishes higher more often than luck. Above, it finishes low more often. 
 
+
+The shape stay the same and amplified as holding increase.
+
+
+The picture is clear at 36 months : 
+- Buy the dip : land high more often than luck almos everywhere. Only 27% dates are in the bottom half and 48% of them in top 5%. 
+- Momentum :  above, in the top 5% we have 42% of dates
+- Low volatility : well above the luck diagonal, 70% of dates in the bottom 25%. This fits the low-beta behaviour in a mostly rising market.
+
+
+The curves jump at both ends and are fairly flat in the middle. The rules are concentrated bets that behave very differently from a random portfolio. Many dates sit around 0 or 100, meaning the rule did worse or better than all monkeys.
+So every rule is extreme much more often than luck. 
 
 {% include plotly.html file="percentile_ecdf.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
 
 
 ### Holding or not Holding ? 
 
-whether holding the stocks longer helps a rule.
+At 6 months, nothing is significant. All CIs contain 50 and overlap, so the rules can't be told apart from luck or from each other.
+
+And about each strategy : 
+- Buy the dip : Only rule above 50 at every horizon, but it is significant only at 36 months.
+- Low volatility : Below 50 everywhere and significantly below at 12 and 36 months. This is consistent with a low-beta portfolio (on Sharpe ratio it ranks near the top).
+- Momentum : Same as low volatility, below 50 everywhere and significantly below at 12 and 36 months
 
 
 {% include plotly.html file="median_percentile_slope.html" height=560 title="How often each rule beats 90% of the monkeys, compared with the 10% that pure luck gives" %}
