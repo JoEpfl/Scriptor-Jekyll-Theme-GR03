@@ -131,7 +131,7 @@ team:
   - name: "Ondřej"
     role: "Liquidity filter, survivorship bias"
   - name: "Sandro"
-    role: "Liquidity filter, simulation grid, bootstrap"
+    role: "Monkey generation, price filling, statistical and crash analysis"
   - name: "Tim"
     role: "Simulation, compare between portfolios"
 
