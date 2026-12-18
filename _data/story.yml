@@ -133,4 +133,4 @@ team:
   - name: "Sandro"
     role: "Liquidity filter, simulation grid, bootstrap"
   - name: "Tim"
-    role: "Simulation grid, bootstrap, heatmaps"
+    role: "Simulation, compare between portfolios"
