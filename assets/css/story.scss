@@ -454,16 +454,6 @@ h1 {
 .verdict-up .verdict-new { color: var(--led-up); text-shadow: var(--glow-up); }
 .verdict-down .verdict-new { color: var(--led-down); text-shadow: var(--glow-down); }
 
-// Rule names in the text carry the same colour as their curves
-.story strong.rule {
-  text-decoration: underline 3px;
-  text-underline-offset: 4px;
-  text-decoration-skip-ink: none;
-}
-.story .rule-momentum { text-decoration-color: var(--rule-momentum); }
-.story .rule-lowvol { text-decoration-color: var(--rule-lowvol); }
-.story .rule-dip { text-decoration-color: var(--rule-dip); }
-
 /* ==========================================================================
    Polls
    ========================================================================== */

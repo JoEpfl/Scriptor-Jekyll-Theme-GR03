@@ -15,7 +15,7 @@ Optional: caption="One line under the figure",
   </figcaption>
   <div class="screen-glass">
     <iframe src="{{ '/assets/figures/' | append: include.file | relative_url }}"
-            title="{{ include.title | default: fallback }}" width="100%" height="{{ include.height | default: 500 }}"
+            aria-label="{{ include.title | default: fallback }}" width="100%" height="{{ include.height | default: 500 }}"
             loading="lazy" style="--fig-h: {{ include.height | default: 500 }}px"></iframe>
   </div>
   {% if include.caption %}<p class="screen-caption">{{ include.caption }}</p>{% endif %}
