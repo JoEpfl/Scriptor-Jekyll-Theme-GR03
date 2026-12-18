@@ -81,11 +81,7 @@ chapters:
 
 # Links used by the figure sources and the "Behind the story" section.
 repo: "https://github.com/epfl-ada/ada2026-ada-2026-project-group-93"
-notebooks:
-  - label: "Results notebook"
-    file: "results.ipynb"
-  - label: "Survivorship bias notebook"
-    file: "results_RQ2_survivorship_bias.ipynb"
+notebooks: []
 
 # Sources, grouped by theme (all DOIs checked on Crossref).
 sources:
@@ -93,6 +89,8 @@ sources:
     items:
       - text: "Stock Market Dataset (daily prices of NASDAQ-traded stocks and ETFs, up to April 2020), Kaggle."
         url: "https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset"
+      - text: "Fama–French daily factors (RQ2), Kenneth R. French Data Library. We add the risk-free rate (RF) to the market excess return (Mkt−RF) to determine whether the US market rose or fell over each holding period."
+        url: "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
       - text: "Kenneth R. French Data Library: monthly decile portfolios built from all US stocks, delisted firms included."
         url: "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
   - group: "The monkey"
